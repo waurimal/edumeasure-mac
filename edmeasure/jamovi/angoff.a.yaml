@@ -1,0 +1,98 @@
+---
+name:  angoff
+title: Angoff 준거설정
+menuGroup: EduMeasure
+
+version: '1.0.0'
+jas: '1.2'
+
+description:
+    main: >-
+        한 행에 문항 하나, 한 열에 전문가 한 명의 판정(경계선 피험자의 정답 확률 0~1, 예/아니오 0/1,
+        서답형은 기대 점수)이 들어 있는 자료로 전문가별 추천 합격선, 패널 합격선(평균·중앙값),
+        표준편차와 표준오차를 구한다. 라운드 변수가 있으면 라운드별로 비교하고(수정된 Angoff),
+        실제 정답률 변수가 있으면 판정과 실제 자료를 문항별로 대조한다.
+    R:
+        dontrun: true
+        usage: |
+            angoff(data, raters = c("r1", "r2", "r3", "r4", "r5"), item = "item")
+
+options:
+    - name: data
+      type: Data
+
+    - name: raters
+      title: 전문가 판정 (전문가마다 한 변수)
+      type: Variables
+      suggested: [continuous]
+      permitted: [numeric]
+
+    - name: item
+      title: 문항 이름 (선택)
+      type: Variable
+      default: null
+
+    - name: round
+      title: 라운드 (선택)
+      type: Variable
+      suggested: [nominal, ordinal]
+      permitted: [factor, numeric]
+      default: null
+
+    - name: weight
+      title: 문항 배점·가중치 (선택)
+      type: Variable
+      suggested: [continuous]
+      permitted: [numeric]
+      default: null
+
+    - name: pvalue
+      title: 실제 정답률 (선택)
+      type: Variable
+      suggested: [continuous]
+      permitted: [numeric]
+      default: null
+
+    - name: center
+      title: 패널 합격선
+      type: List
+      options:
+        - title: 평균
+          name: mean
+        - title: 중앙값
+          name: median
+      default: mean
+
+    - name: sdFlag
+      title: 판단이 엇갈린 문항 기준 (전문가 간 SD)
+      type: Number
+      min: 0
+      default: 0.15
+
+    - name: raterTable
+      title: 전문가별 합격선
+      type: Bool
+      default: true
+
+    - name: itemTable
+      title: 문항별 판정 요약
+      type: Bool
+      default: true
+
+    - name: plot
+      title: 전문가별 합격선 그래프
+      type: Bool
+      default: true
+
+    - name: apaOut
+      title: 논문용 결과 (APA 표·그림·결과 기술)
+      type: Bool
+      default: false
+
+    - name: apaNum
+      title: 표·그림 시작 번호
+      type: Integer
+      min: 1
+      max: 99
+      default: 1
+...

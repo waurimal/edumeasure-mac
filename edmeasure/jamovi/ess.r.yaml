@@ -1,0 +1,159 @@
+---
+name:  ess
+title: 내재적 준거설정 (ESS)
+jrs:   '1.1'
+
+items:
+    - name: align
+      title: 목표 수준과 문항 위치의 정렬
+      type: Table
+      rows: 0
+      clearWith: [b, a, c, label, target, rp, D]
+      columns:
+        - name: k
+          title: 문항 수
+          type: integer
+        - name: levels
+          title: 수준별 문항 수
+          type: text
+        - name: rloc
+          title: ρ(목표, θ_RP)
+          type: number
+          format: zto
+        - name: rb
+          title: ρ(목표, b)
+          type: number
+          format: zto
+
+    - name: cuts
+      title: ESS 합격선
+      type: Table
+      rows: 0
+      clearWith: [b, a, c, label, target, rp, D, criterion, tol]
+      columns:
+        - name: boundary
+          title: 경계
+          type: text
+        - name: theta
+          title: θ 합격선
+          type: number
+        - name: item
+          title: 후보 문항
+          type: text
+        - name: n
+          title: 불일치 수
+          type: integer
+        - name: dist
+          title: 거리 합
+          type: number
+        - name: incons
+          title: 불일치 문항
+          type: text
+        - name: tcc
+          title: 기대 원점수
+          type: number
+
+    - name: cand
+      title: 후보 합격선별 불일치 문항
+      type: Table
+      rows: 0
+      visible: (candidates)
+      clearWith: [b, a, c, label, target, rp, D, tol]
+      columns:
+        - name: boundary
+          title: 경계
+          type: text
+          combineBelow: true
+        - name: theta
+          title: 후보 θ
+          type: number
+        - name: item
+          title: 후보 문항
+          type: text
+        - name: n
+          title: 불일치 수
+          type: integer
+        - name: dist
+          title: 거리 합
+          type: number
+        - name: incons
+          title: 불일치 문항
+          type: text
+        - name: tcc
+          title: 기대 원점수
+          type: number
+        - name: best
+          title: 최소
+          type: text
+
+    - name: items
+      title: 문항별 위치와 목표 수준
+      type: Table
+      rows: 0
+      clearWith: [b, a, c, label, target, rp, D, criterion, tol]
+      columns:
+        - name: rank
+          title: 위치 순
+          type: integer
+        - name: item
+          title: 문항
+          type: text
+        - name: loc
+          title: θ_RP
+          type: number
+        - name: target
+          title: 목표 수준
+          type: text
+        - name: emp
+          title: 경험적 수준
+          type: text
+        - name: agree
+          title: 일치
+          type: text
+
+    - name: plotImg
+      title: 문항 위치·목표 수준과 ESS 합격선
+      type: Image
+      width: 600
+      height: 380
+      renderFun: .plot
+      visible: (plot)
+      clearWith: [b, a, c, label, target, rp, D, criterion, tol]
+
+    - name: apa
+      title: 논문용 결과 (APA 양식)
+      type: Group
+      visible: (apaOut)
+      items:
+        - name: tabs
+          title: ''
+          type: Html
+        - name: cap1
+          title: ''
+          type: Html
+        - name: fig1
+          title: ''
+          type: Image
+          width: 560
+          height: 420
+          renderFun: .plotApa
+        - name: note1
+          title: ''
+          type: Html
+        - name: cap2
+          title: ''
+          type: Html
+        - name: fig2
+          title: ''
+          type: Image
+          width: 560
+          height: 420
+          renderFun: .plotApa
+        - name: note2
+          title: ''
+          type: Html
+        - name: text
+          title: ''
+          type: Html
+
+...

@@ -1,0 +1,256 @@
+---
+name:  cfavalid
+title: CFA 타당도·측정동일성
+jrs:   '1.1'
+
+items:
+    - name: syntax
+      title: lavaan 모형
+      type: Preformatted
+
+    - name: fit
+      title: 모형 적합도
+      type: Table
+      rows: 0
+      clearWith: [f1, f2, f3, f4, f5, f1name, f2name, f3name, f4name, f5name, estimator, onefactor]
+      columns:
+        - name: model
+          title: 모형
+          type: text
+        - name: chisq
+          title: χ²
+          type: number
+        - name: df
+          title: df
+          type: integer
+        - name: p
+          title: p
+          type: number
+          format: zto,pvalue
+        - name: cfi
+          title: CFI
+          type: number
+          format: zto
+        - name: tli
+          title: TLI
+          type: number
+          format: zto
+        - name: rmsea
+          title: RMSEA
+          type: number
+          format: zto
+        - name: rlo
+          title: 하한
+          superTitle: RMSEA 90% CI
+          type: number
+          format: zto
+        - name: rhi
+          title: 상한
+          superTitle: RMSEA 90% CI
+          type: number
+          format: zto
+        - name: srmr
+          title: SRMR
+          type: number
+          format: zto
+        - name: aic
+          title: AIC
+          type: number
+        - name: bic
+          title: BIC
+          type: number
+
+    - name: comp
+      title: 모형 비교 (χ² 차이 검정)
+      type: Table
+      rows: 0
+      visible: (onefactor)
+      clearWith: [f1, f2, f3, f4, f5, estimator]
+      columns:
+        - name: comp
+          title: 비교
+          type: text
+        - name: dchisq
+          title: Δχ²
+          type: number
+        - name: ddf
+          title: Δdf
+          type: integer
+        - name: p
+          title: p
+          type: number
+          format: zto,pvalue
+
+    - name: loads
+      title: 표준화 요인부하량
+      type: Table
+      rows: 0
+      visible: (loadings)
+      clearWith: [f1, f2, f3, f4, f5, f1name, f2name, f3name, f4name, f5name, estimator]
+      columns:
+        - name: factor
+          title: 요인
+          type: text
+          combineBelow: true
+        - name: item
+          title: 문항
+          type: text
+        - name: est
+          title: λ
+          type: number
+          format: zto
+        - name: se
+          title: SE
+          type: number
+          format: zto
+        - name: p
+          title: p
+          type: number
+          format: zto,pvalue
+        - name: r2
+          title: R²
+          type: number
+          format: zto
+
+    - name: conv
+      title: 수렴 타당도 (AVE·CR)
+      type: Table
+      rows: 0
+      visible: (avecr)
+      clearWith: [f1, f2, f3, f4, f5, f1name, f2name, f3name, f4name, f5name, estimator]
+      columns:
+        - name: factor
+          title: 요인
+          type: text
+        - name: k
+          title: 문항 수
+          type: integer
+        - name: ave
+          title: AVE
+          type: number
+          format: zto
+        - name: sqave
+          title: √AVE
+          type: number
+          format: zto
+        - name: cr
+          title: CR
+          type: number
+          format: zto
+        - name: alpha
+          title: α
+          type: number
+          format: zto
+        - name: judge
+          title: 판정
+          type: text
+
+    - name: fl
+      title: Fornell-Larcker 기준 (대각 = √AVE, 아래 = 요인 간 상관)
+      type: Table
+      rows: 0
+      visible: (fornell)
+      clearWith: [f1, f2, f3, f4, f5, f1name, f2name, f3name, f4name, f5name, estimator]
+      columns:
+        - name: factor
+          title: ''
+          type: text
+
+    - name: ht
+      title: HTMT (이질 특성-단일 특성 비율)
+      type: Table
+      rows: 0
+      visible: (htmt)
+      clearWith: [f1, f2, f3, f4, f5, f1name, f2name, f3name, f4name, f5name]
+      columns:
+        - name: factor
+          title: ''
+          type: text
+
+    - name: inv
+      title: 측정동일성 검증
+      type: Table
+      rows: 0
+      visible: (group)
+      clearWith: [f1, f2, f3, f4, f5, group, estimator, strict, partial, dcfi, drmsea]
+      columns:
+        - name: model
+          title: 모형
+          type: text
+        - name: chisq
+          title: χ²
+          type: number
+        - name: df
+          title: df
+          type: integer
+        - name: cfi
+          title: CFI
+          type: number
+          format: zto
+        - name: rmsea
+          title: RMSEA
+          type: number
+          format: zto
+        - name: srmr
+          title: SRMR
+          type: number
+          format: zto
+        - name: dchisq
+          title: Δχ²
+          type: number
+        - name: ddf
+          title: Δdf
+          type: integer
+        - name: p
+          title: p
+          type: number
+          format: zto,pvalue
+        - name: dcfi
+          title: ΔCFI
+          type: number
+          format: zto
+        - name: drmsea
+          title: ΔRMSEA
+          type: number
+          format: zto
+        - name: judge
+          title: 판정
+          type: text
+
+    - name: apa
+      title: 논문용 결과 (APA 양식)
+      type: Group
+      visible: (apaOut)
+      items:
+        - name: tabs
+          title: ''
+          type: Html
+        - name: cap1
+          title: ''
+          type: Html
+        - name: fig1
+          title: ''
+          type: Image
+          width: 560
+          height: 420
+          renderFun: .plotApa
+        - name: note1
+          title: ''
+          type: Html
+        - name: cap2
+          title: ''
+          type: Html
+        - name: fig2
+          title: ''
+          type: Image
+          width: 560
+          height: 420
+          renderFun: .plotApa
+        - name: note2
+          title: ''
+          type: Html
+        - name: text
+          title: ''
+          type: Html
+
+...

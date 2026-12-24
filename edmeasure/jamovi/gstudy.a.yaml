@@ -1,0 +1,90 @@
+---
+name:  gstudy
+title: G 연구·D 연구 (일반화가능도 이론)
+menuGroup: EduMeasure
+
+version: '1.0.0'
+jas: '1.2'
+
+description:
+    main: >-
+        측정 대상(p)과 1~2개 국면(채점자 r, 과제 t)이 모두 교차된 무선 설계에서
+        lme4로 분산성분을 추정하고(G 연구), 국면 수준 수를 바꾸었을 때의
+        G계수·Φ계수를 계산한다(D 연구). 자료는 한 행에 점수 하나가 있는 긴 형식이다.
+    R:
+        dontrun: true
+        usage: |
+            gstudy(data, person = "person", facet1 = "rater", facet2 = "task", score = "score")
+
+options:
+    - name: data
+      type: Data
+
+    - name: person
+      title: 측정 대상 (p)
+      type: Variable
+      suggested: [nominal]
+      permitted: [factor, numeric]
+
+    - name: facet1
+      title: "국면 1 (예: 채점자)"
+      type: Variable
+      suggested: [nominal]
+      permitted: [factor, numeric]
+
+    - name: facet2
+      title: "국면 2 (예: 과제, 선택)"
+      type: Variable
+      default: null
+      suggested: [nominal]
+      permitted: [factor, numeric]
+
+    - name: score
+      title: 점수
+      type: Variable
+      suggested: [continuous]
+      permitted: [numeric]
+
+    - name: max1
+      title: 국면 1 최대 수준 수
+      type: Integer
+      min: 1
+      max: 30
+      default: 5
+
+    - name: max2
+      title: 국면 2 최대 수준 수
+      type: Integer
+      min: 1
+      max: 30
+      default: 5
+
+    - name: target
+      title: 목표 계수
+      type: Number
+      min: 0
+      max: 1
+      default: 0.80
+
+    - name: showPhi
+      title: Φ계수 D 연구 표
+      type: Bool
+      default: true
+
+    - name: plotD
+      title: D 연구 그래프
+      type: Bool
+      default: true
+
+    - name: apaOut
+      title: 논문용 결과 (APA 표·그림·결과 기술)
+      type: Bool
+      default: false
+
+    - name: apaNum
+      title: 표·그림 시작 번호
+      type: Integer
+      min: 1
+      max: 99
+      default: 1
+...

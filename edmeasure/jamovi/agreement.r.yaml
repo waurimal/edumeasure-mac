@@ -1,0 +1,162 @@
+---
+name:  agreement
+title: 채점자 일치도
+jrs:   '1.1'
+
+items:
+    - name: pairs
+      title: 기준 채점자와의 일치도
+      type: Table
+      rows: 0
+      clearWith: [ref, comps, weight, adj]
+      columns:
+        - name: comp
+          title: 비교 채점자
+          type: text
+        - name: n
+          title: N
+          type: integer
+        - name: exact
+          title: 정확 일치 %
+          type: number
+        - name: adj
+          title: 인접 일치 %
+          type: number
+        - name: kappa
+          title: κ
+          type: number
+          format: zto
+        - name: wkappa
+          title: 가중 κ
+          type: number
+          format: zto
+        - name: r
+          title: r
+          type: number
+          format: zto
+
+    - name: bias
+      title: 평균 차이 (비교 − 기준)
+      type: Table
+      rows: 0
+      clearWith: [ref, comps]
+      columns:
+        - name: comp
+          title: 비교 채점자
+          type: text
+        - name: mref
+          title: 기준 평균
+          type: number
+        - name: mcomp
+          title: 비교 평균
+          type: number
+        - name: diff
+          title: 차이
+          type: number
+        - name: t
+          title: t
+          type: number
+        - name: df
+          title: df
+          type: integer
+        - name: p
+          title: p
+          type: number
+          format: zto,pvalue
+        - name: d
+          title: Cohen's d
+          type: number
+
+    - name: icctab
+      title: 급내상관계수 (전체 채점자)
+      type: Table
+      rows: 0
+      visible: (icc)
+      clearWith: [ref, comps]
+      columns:
+        - name: type
+          title: 형태
+          type: text
+        - name: desc
+          title: 설명
+          type: text
+        - name: icc
+          title: ICC
+          type: number
+          format: zto
+        - name: f
+          title: F
+          type: number
+        - name: df1
+          title: df1
+          type: integer
+        - name: df2
+          title: df2
+          type: integer
+        - name: p
+          title: p
+          type: number
+          format: zto,pvalue
+        - name: lo
+          title: 하한
+          superTitle: 95% CI
+          type: number
+          format: zto
+        - name: hi
+          title: 상한
+          superTitle: 95% CI
+          type: number
+          format: zto
+
+    - name: xtabs
+      title: 교차표
+      type: Array
+      items: (comps)
+      visible: (crosstab)
+      clearWith: [ref, comps]
+      template:
+          title: $key
+          type: Table
+          rows: 0
+          columns:
+            - name: ref
+              title: 기준 \ 비교
+              type: text
+
+    - name: apa
+      title: 논문용 결과 (APA 양식)
+      type: Group
+      visible: (apaOut)
+      items:
+        - name: tabs
+          title: ''
+          type: Html
+        - name: cap1
+          title: ''
+          type: Html
+        - name: fig1
+          title: ''
+          type: Image
+          width: 560
+          height: 420
+          renderFun: .plotApa
+        - name: note1
+          title: ''
+          type: Html
+        - name: cap2
+          title: ''
+          type: Html
+        - name: fig2
+          title: ''
+          type: Image
+          width: 560
+          height: 420
+          renderFun: .plotApa
+        - name: note2
+          title: ''
+          type: Html
+        - name: text
+          title: ''
+          type: Html
+
+...

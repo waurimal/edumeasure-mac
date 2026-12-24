@@ -1,0 +1,108 @@
+---
+name:  bookmark
+title: Bookmark 준거설정
+menuGroup: EduMeasure
+
+version: '1.0.0'
+jas: '1.2'
+
+description:
+    main: >-
+        문항 모수(b, 선택 a·c)로 응답 확률(RP) 위치 θ_RP를 계산해 문항순서집(OIB) 순서를 만들고,
+        전문가가 꽂은 책갈피 쪽 번호를 θ 합격선과 기대 원점수(검사특성곡선 값)로 바꾼다.
+        책갈피 변수는 한 행에 전문가 한 명이며, 문항 행 수보다 짧아도 된다(빈 칸은 무시).
+        책갈피 변수를 여러 개 넣으면 라운드나 성취수준별로 따로 계산한다.
+    R:
+        dontrun: true
+        usage: |
+            bookmark(data, b = "b", bookmarks = "bm_round3")
+
+options:
+    - name: data
+      type: Data
+
+    - name: b
+      title: 난이도 b
+      type: Variable
+      suggested: [continuous]
+      permitted: [numeric]
+
+    - name: a
+      title: 변별도 a (선택)
+      type: Variable
+      suggested: [continuous]
+      permitted: [numeric]
+      default: null
+
+    - name: c
+      title: 추측도 c (선택)
+      type: Variable
+      suggested: [continuous]
+      permitted: [numeric]
+      default: null
+
+    - name: label
+      title: 문항 이름 (선택)
+      type: Variable
+      default: null
+
+    - name: bookmarks
+      title: 책갈피 쪽 번호 (전문가별)
+      type: Variables
+      suggested: [continuous, ordinal]
+      permitted: [numeric]
+      default: null
+
+    - name: rp
+      title: 응답 확률 RP
+      type: Number
+      min: 0.5
+      max: 0.95
+      default: 0.67
+
+    - name: D
+      title: 척도 상수 D
+      type: Number
+      min: 1
+      max: 1.702
+      default: 1
+
+    - name: rule
+      title: 책갈피 → θ 변환 규칙
+      type: List
+      options:
+        - title: 책갈피 바로 앞 문항(마지막 숙달 문항)의 위치
+          name: before
+        - title: 책갈피를 꽂은 문항의 위치
+          name: at
+        - title: 두 위치의 중간값
+          name: mid
+      default: before
+
+    - name: center
+      title: 패널 합격선
+      type: List
+      options:
+        - title: 중앙값
+          name: median
+        - title: 평균
+          name: mean
+      default: median
+
+    - name: plot
+      title: 문항 위치 그래프
+      type: Bool
+      default: true
+
+    - name: apaOut
+      title: 논문용 결과 (APA 표·그림·결과 기술)
+      type: Bool
+      default: false
+
+    - name: apaNum
+      title: 표·그림 시작 번호
+      type: Integer
+      min: 1
+      max: 99
+      default: 1
+...

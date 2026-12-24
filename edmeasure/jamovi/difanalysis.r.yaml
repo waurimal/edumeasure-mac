@@ -1,0 +1,139 @@
+---
+name:  difanalysis
+title: DIF 분석
+jrs:   '1.1'
+
+items:
+    - name: mhtab
+      title: Mantel-Haenszel DIF
+      type: Table
+      rows: 0
+      visible: (mh && itemType:dich)
+      clearWith: [items, itemType, group, focal, purify, correct, alpha, padjust]
+      columns:
+        - name: item
+          title: 문항
+          type: text
+        - name: stat
+          title: MH χ²
+          type: number
+        - name: p
+          title: p
+          type: number
+          format: zto,pvalue
+        - name: padj
+          title: 보정 p
+          type: number
+          format: zto,pvalue
+          visible: (padjust:BH || padjust:holm || padjust:bonferroni)
+        - name: alpha
+          title: α_MH
+          type: number
+        - name: delta
+          title: MH D-DIF
+          type: number
+        - name: ets
+          title: ETS
+          type: text
+        - name: flag
+          title: DIF
+          type: text
+
+    - name: lrtab
+      title: 로지스틱 회귀 DIF
+      type: Table
+      rows: 0
+      visible: (lr)
+      clearWith: [items, itemType, group, focal, lrType, r2crit, purify, alpha, padjust]
+      columns:
+        - name: item
+          title: 문항
+          type: text
+        - name: stat
+          title: LR χ²
+          type: number
+        - name: df
+          title: df
+          type: integer
+        - name: p
+          title: p
+          type: number
+          format: zto,pvalue
+        - name: padj
+          title: 보정 p
+          type: number
+          format: zto,pvalue
+          visible: (padjust:BH || padjust:holm || padjust:bonferroni)
+        - name: r2
+          title: ΔR²
+          type: number
+          format: zto
+        - name: cls
+          title: 효과 크기
+          type: text
+        - name: flag
+          title: DIF
+          type: text
+
+    - name: summary
+      title: 요약
+      type: Table
+      rows: 0
+      clearWith: [items, itemType, group, focal, mh, lr, lrType, r2crit, purify, correct, alpha, padjust]
+      columns:
+        - name: method
+          title: 방법
+          type: text
+        - name: items
+          title: DIF 문항
+          type: text
+        - name: note
+          title: 비고
+          type: text
+
+    - name: plot
+      title: MH D-DIF (ETS 기준선 ±1, ±1.5)
+      type: Image
+      width: 600
+      height: 380
+      renderFun: .plot
+      visible: (mh && plotMH && itemType:dich)
+      clearWith: [items, itemType, group, focal, purify, correct, alpha, padjust]
+
+    - name: apa
+      title: 논문용 결과 (APA 양식)
+      type: Group
+      visible: (apaOut)
+      items:
+        - name: tabs
+          title: ''
+          type: Html
+        - name: cap1
+          title: ''
+          type: Html
+        - name: fig1
+          title: ''
+          type: Image
+          width: 560
+          height: 420
+          renderFun: .plotApa
+        - name: note1
+          title: ''
+          type: Html
+        - name: cap2
+          title: ''
+          type: Html
+        - name: fig2
+          title: ''
+          type: Image
+          width: 560
+          height: 420
+          renderFun: .plotApa
+        - name: note2
+          title: ''
+          type: Html
+        - name: text
+          title: ''
+          type: Html
+
+...

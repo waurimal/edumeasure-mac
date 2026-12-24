@@ -1,0 +1,146 @@
+---
+name:  gstudy
+title: G 연구·D 연구
+jrs:   '1.1'
+
+items:
+    - name: vc
+      title: 분산성분 (G 연구)
+      type: Table
+      rows: 0
+      clearWith: [person, facet1, facet2, score]
+      columns:
+        - name: source
+          title: 분산원
+          type: text
+        - name: var
+          title: 분산성분
+          type: number
+        - name: pct
+          title: 기여율(%)
+          type: number
+          format: zto
+
+    - name: coef
+      title: 현재 설계의 신뢰도 계수
+      type: Table
+      rows: 1
+      clearWith: [person, facet1, facet2, score]
+      columns:
+        - name: np
+          title: 측정 대상 수
+          type: integer
+        - name: n1
+          title: 국면 1 수준
+          type: integer
+        - name: n2
+          title: 국면 2 수준
+          type: integer
+          visible: (facet2)
+        - name: relErr
+          title: 상대오차 분산
+          type: number
+        - name: absErr
+          title: 절대오차 분산
+          type: number
+        - name: g
+          title: G계수
+          type: number
+          format: zto
+        - name: phi
+          title: Φ계수
+          type: number
+          format: zto
+
+    - name: dg
+      title: D 연구 — G계수 (행 = 국면 1 수준 수, 열 = 국면 2 수준 수)
+      type: Table
+      rows: 0
+      clearWith: [person, facet1, facet2, score, max1, max2]
+      columns:
+        - name: n1
+          title: 국면 1
+          type: integer
+
+    - name: dphi
+      title: D 연구 — Φ계수 (행 = 국면 1 수준 수, 열 = 국면 2 수준 수)
+      type: Table
+      rows: 0
+      visible: (showPhi)
+      clearWith: [person, facet1, facet2, score, max1, max2]
+      columns:
+        - name: n1
+          title: 국면 1
+          type: integer
+
+    - name: meets
+      title: 목표 계수를 넘는 가장 경제적인 조건
+      type: Table
+      rows: 0
+      clearWith: [person, facet1, facet2, score, max1, max2, target]
+      columns:
+        - name: n1
+          title: 국면 1 수준
+          type: integer
+        - name: n2
+          title: 국면 2 수준
+          type: integer
+          visible: (facet2)
+        - name: obs
+          title: 1인당 관찰 수
+          type: integer
+        - name: g
+          title: G계수
+          type: number
+          format: zto
+        - name: phi
+          title: Φ계수
+          type: number
+          format: zto
+
+    - name: plot
+      title: D 연구 — 국면 수준 수에 따른 G계수
+      type: Image
+      width: 550
+      height: 380
+      renderFun: .plot
+      visible: (plotD)
+      clearWith: [person, facet1, facet2, score, max1, max2, target]
+
+    - name: apa
+      title: 논문용 결과 (APA 양식)
+      type: Group
+      visible: (apaOut)
+      items:
+        - name: tabs
+          title: ''
+          type: Html
+        - name: cap1
+          title: ''
+          type: Html
+        - name: fig1
+          title: ''
+          type: Image
+          width: 560
+          height: 420
+          renderFun: .plotApa
+        - name: note1
+          title: ''
+          type: Html
+        - name: cap2
+          title: ''
+          type: Html
+        - name: fig2
+          title: ''
+          type: Image
+          width: 560
+          height: 420
+          renderFun: .plotApa
+        - name: note2
+          title: ''
+          type: Html
+        - name: text
+          title: ''
+          type: Html
+
+...

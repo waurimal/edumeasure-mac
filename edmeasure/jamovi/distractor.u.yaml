@@ -1,0 +1,63 @@
+---
+title: 오답지 분석
+name: distractor
+jus: '3.0'
+stage: 0
+compilerMode: tame
+children:
+- type: VariableSupplier
+  persistentItems: false
+  stretchFactor: 1
+  children:
+  - type: TargetLayoutBox
+    label: 학생이 고른 선택지
+    children:
+    - type: VariablesListBox
+      name: items
+      isTarget: true
+  - type: TargetLayoutBox
+    label: 그래프를 그릴 문항
+    children:
+    - type: VariablesListBox
+      name: plotItems
+      isTarget: true
+- type: LayoutBox
+  margin: large
+  children:
+  - type: TextBox
+    name: key
+    format: string
+    width: largest
+- type: CollapseBox
+  label: 기준
+  collapsed: false
+  stretchFactor: 1
+  children:
+  - type: LayoutBox
+    margin: large
+    children:
+    - type: TextBox
+      name: prop
+      format: number
+    - type: TextBox
+      name: minSel
+      format: number
+    - type: TextBox
+      name: nGroups
+      format: number
+- type: CollapseBox
+  label: 논문용 결과 (APA)
+  collapsed: true
+  stretchFactor: 1
+  children:
+  - type: LayoutBox
+    margin: large
+    children:
+    - type: CheckBox
+      name: apaOut
+      children:
+      - type: TextBox
+        name: apaNum
+        format: number
+        enable: (apaOut)
+...

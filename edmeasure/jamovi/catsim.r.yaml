@@ -1,0 +1,188 @@
+---
+name:  catsim
+title: CAT 시뮬레이션
+jrs:   '1.1'
+
+items:
+    - name: bank
+      title: 문항 풀
+      type: Table
+      rows: 0
+      clearWith: [items, calib]
+      columns:
+        - name: par
+          title: 모수
+          type: text
+        - name: mean
+          title: 평균
+          type: number
+        - name: sd
+          title: SD
+          type: number
+        - name: min
+          title: 최소
+          type: number
+        - name: max
+          title: 최대
+          type: number
+
+    - name: one
+      title: 한 명의 CAT 결과
+      type: Table
+      rows: 1
+      clearWith: [items, calib, startTheta, randomesque, select, estimator, seThr, maxItems, trueTheta, seed1]
+      columns:
+        - name: truth
+          title: 참 능력
+          type: number
+        - name: est
+          title: 최종 추정값
+          type: number
+        - name: se
+          title: SE
+          type: number
+        - name: n
+          title: 실시 문항 수
+          type: integer
+
+    - name: steps
+      title: 문항별 진행 과정
+      type: Table
+      rows: 0
+      clearWith: [items, calib, startTheta, randomesque, select, estimator, seThr, maxItems, trueTheta, seed1]
+      columns:
+        - name: step
+          title: 순서
+          type: integer
+        - name: item
+          title: 문항
+          type: text
+        - name: b
+          title: b
+          type: number
+        - name: resp
+          title: 응답
+          type: integer
+        - name: theta
+          title: 잠정 θ
+          type: number
+        - name: se
+          title: SE
+          type: number
+
+    - name: conv
+      title: 능력 추정값 수렴 과정
+      type: Image
+      width: 550
+      height: 350
+      renderFun: .plotConv
+      clearWith: [items, calib, startTheta, randomesque, select, estimator, seThr, maxItems, trueTheta, seed1]
+
+    - name: sim
+      title: 다수 피험자 시뮬레이션
+      type: Table
+      rows: 0
+      clearWith: [items, calib, startTheta, randomesque, select, estimator, seThr, maxItems, nSim, simMean, simSD, seed, fixedLen, seedFixed]
+      columns:
+        - name: method
+          title: 검사
+          type: text
+        - name: items
+          title: 평균 문항 수
+          type: number
+        - name: itemsSd
+          title: 문항 수 SD
+          type: number
+        - name: range
+          title: 문항 수 범위
+          type: text
+        - name: se
+          title: 평균 SE
+          type: number
+          format: zto
+        - name: r
+          title: r(참, 추정)
+          type: number
+          format: zto
+        - name: rmse
+          title: RMSE
+          type: number
+          format: zto
+        - name: bias
+          title: 편향
+          type: number
+          format: zto
+
+    - name: expo
+      title: 문항 노출
+      type: Table
+      rows: 1
+      clearWith: [items, calib, startTheta, randomesque, select, estimator, seThr, maxItems, nSim, simMean, simSD, seed]
+      columns:
+        - name: maxr
+          title: 최대 노출률
+          type: number
+          format: zto
+        - name: unused
+          title: 한 번도 쓰이지 않은 문항
+          type: integer
+        - name: over
+          title: 노출률 .20 초과 문항
+          type: integer
+        - name: top
+          title: 많이 쓰인 문항 (노출률)
+          type: text
+
+    - name: hist
+      title: 실시 문항 수 분포
+      type: Image
+      width: 500
+      height: 320
+      renderFun: .plotHist
+      clearWith: [items, calib, startTheta, randomesque, select, estimator, seThr, maxItems, nSim, simMean, simSD, seed]
+
+    - name: scatter
+      title: 참 능력과 추정 능력
+      type: Image
+      width: 650
+      height: 340
+      renderFun: .plotScatter
+      clearWith: [items, calib, startTheta, randomesque, select, estimator, seThr, maxItems, nSim, simMean, simSD, seed, fixedLen, seedFixed]
+
+    - name: apa
+      title: 논문용 결과 (APA 양식)
+      type: Group
+      visible: (apaOut)
+      items:
+        - name: tabs
+          title: ''
+          type: Html
+        - name: cap1
+          title: ''
+          type: Html
+        - name: fig1
+          title: ''
+          type: Image
+          width: 560
+          height: 420
+          renderFun: .plotApa
+        - name: note1
+          title: ''
+          type: Html
+        - name: cap2
+          title: ''
+          type: Html
+        - name: fig2
+          title: ''
+          type: Image
+          width: 560
+          height: 420
+          renderFun: .plotApa
+        - name: note2
+          title: ''
+          type: Html
+        - name: text
+          title: ''
+          type: Html
+
+...

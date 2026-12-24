@@ -1,0 +1,76 @@
+---
+title: Bookmark 준거설정
+name: bookmark
+jus: '3.0'
+stage: 0
+compilerMode: tame
+children:
+- type: VariableSupplier
+  persistentItems: false
+  stretchFactor: 1
+  children:
+  - type: TargetLayoutBox
+    label: 난이도 b
+    children:
+    - type: VariablesListBox
+      name: b
+      isTarget: true
+      maxItemCount: 1
+  - type: TargetLayoutBox
+    label: 변별도 a (선택)
+    children:
+    - type: VariablesListBox
+      name: a
+      isTarget: true
+      maxItemCount: 1
+  - type: TargetLayoutBox
+    label: 추측도 c (선택)
+    children:
+    - type: VariablesListBox
+      name: c
+      isTarget: true
+      maxItemCount: 1
+  - type: TargetLayoutBox
+    label: 문항 이름 (선택)
+    children:
+    - type: VariablesListBox
+      name: label
+      isTarget: true
+      maxItemCount: 1
+  - type: TargetLayoutBox
+    label: 책갈피 쪽 번호 (전문가별)
+    children:
+    - type: VariablesListBox
+      name: bookmarks
+      isTarget: true
+- type: LayoutBox
+  margin: large
+  children:
+  - type: TextBox
+    name: rp
+    format: number
+  - type: TextBox
+    name: D
+    format: number
+  - type: ComboBox
+    name: rule
+  - type: ComboBox
+    name: center
+  - type: CheckBox
+    name: plot
+- type: CollapseBox
+  label: 논문용 결과 (APA)
+  collapsed: true
+  stretchFactor: 1
+  children:
+  - type: LayoutBox
+    margin: large
+    children:
+    - type: CheckBox
+      name: apaOut
+      children:
+      - type: TextBox
+        name: apaNum
+        format: number
+        enable: (apaOut)
+...

@@ -1,0 +1,182 @@
+---
+name:  irtcompare
+title: IRT 모형 비교 (mirt)
+menuGroup: EduMeasure
+
+version: '1.0.0'
+jas: '1.2'
+
+description:
+    main: >-
+        mirt로 이분 문항(1PL·2PL·3PL) 또는 다분 문항(PCM·GPCM·GRM) 모형을 추정해
+        AIC·BIC·우도비 검정으로 비교하고, 추정한 모형마다 문항 모수, 문항 적합도(S-X²),
+        M2 적합도를 출력한다. 문항마다 문항특성(범주반응)곡선·문항정보함수를 모형별로 겹쳐
+        그리고, 원하는 문항을 묶어 한 그래프에 그릴 수 있으며, 기준 모형의 검사정보함수와
+        CSEM, EAP 능력 추정값과 표준오차(새 변수로 저장)를 출력한다.
+    R:
+        dontrun: true
+        usage: |
+            irtcompare(data, items = paste0("item_", sprintf("%02d", 1:20)))
+
+options:
+    - name: data
+      type: Data
+
+    - name: items
+      title: 문항
+      type: Variables
+      suggested: [nominal, ordinal, continuous]
+      permitted: [numeric]
+
+    - name: type
+      title: 문항 유형
+      type: List
+      options:
+        - title: 이분 (0/1)
+          name: dich
+        - title: 다분 (리커트·부분점수)
+          name: poly
+      default: dich
+
+    - name: m1pl
+      title: 1PL (Rasch)
+      type: Bool
+      default: true
+
+    - name: m2pl
+      title: 2PL
+      type: Bool
+      default: true
+
+    - name: m3pl
+      title: 3PL
+      type: Bool
+      default: true
+
+    - name: mpcm
+      title: PCM
+      type: Bool
+      default: true
+
+    - name: mgpcm
+      title: GPCM
+      type: Bool
+      default: true
+
+    - name: mgrm
+      title: GRM
+      type: Bool
+      default: true
+
+    - name: report
+      title: 기준 모형 (능력 추정·검사정보·묶음 그래프)
+      type: List
+      options:
+        - title: BIC가 가장 작은 모형
+          name: bic
+        - title: AIC가 가장 작은 모형
+          name: aic
+        - title: 1PL / PCM
+          name: first
+        - title: 2PL / GPCM
+          name: second
+        - title: 3PL / GRM
+          name: third
+      default: bic
+
+    - name: parSE
+      title: 모수의 표준오차 (SE)
+      type: Bool
+      default: true
+
+    - name: infit
+      title: Infit·Outfit (1PL / PCM)
+      type: Bool
+      default: false
+
+    - name: itemfit
+      title: 문항 적합도 (S-X²)
+      type: Bool
+      default: false
+
+    - name: m2
+      title: M2 모형 적합도
+      type: Bool
+      default: false
+
+    - name: plotTrace
+      title: 문항별 문항특성곡선 / 범주반응곡선
+      type: Bool
+      default: true
+
+    - name: plotInfo
+      title: 문항별 문항정보함수
+      type: Bool
+      default: false
+
+    - name: overlay
+      title: 문항별 그래프에 선택한 모형 모두 겹쳐 그리기
+      type: Bool
+      default: true
+
+    - name: groupMode
+      title: 여러 문항을 한 그래프에
+      type: List
+      options:
+        - title: 그리지 않음
+          name: none
+        - title: 선택한 문항 모두
+          name: all
+        - title: N문항씩 나누어
+          name: chunk
+        - title: 직접 지정
+          name: custom
+      default: none
+
+    - name: groupSize
+      title: 한 그래프의 문항 수
+      type: Integer
+      min: 2
+      max: 30
+      default: 5
+
+    - name: groupSpec
+      title: "묶음 (예: 1-5; 6, 8, 10)"
+      type: String
+      default: ""
+
+    - name: groupTrace
+      title: 묶음 문항특성곡선
+      type: Bool
+      default: true
+
+    - name: groupInfo
+      title: 묶음 문항정보함수
+      type: Bool
+      default: false
+
+    - name: plotTif
+      title: 검사정보함수와 CSEM
+      type: Bool
+      default: true
+
+    - name: thetaOut
+      title: 능력 추정값 (EAP θ)
+      type: Output
+
+    - name: seOut
+      title: 능력 추정 표준오차
+      type: Output
+
+    - name: apaOut
+      title: 논문용 결과 (APA 표·그림·결과 기술)
+      type: Bool
+      default: false
+
+    - name: apaNum
+      title: 표·그림 시작 번호
+      type: Integer
+      min: 1
+      max: 99
+      default: 1
+...

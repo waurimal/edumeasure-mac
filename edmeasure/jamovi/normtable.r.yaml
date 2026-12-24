@@ -1,0 +1,168 @@
+---
+name:  normtable
+title: 규준표·SEM 신뢰구간
+jrs:   '1.1'
+
+items:
+    - name: desc
+      title: 기초 통계와 SEM
+      type: Table
+      rows: 1
+      clearWith: [score, rel]
+      columns:
+        - name: n
+          title: N
+          type: integer
+        - name: mean
+          title: 평균
+          type: number
+        - name: sd
+          title: SD
+          type: number
+        - name: min
+          title: 최소
+          type: number
+        - name: max
+          title: 최대
+          type: number
+        - name: rel
+          title: 신뢰도
+          type: number
+          format: zto
+        - name: sem
+          title: SEM
+          type: number
+        - name: half
+          title: CI 반폭
+          type: number
+
+    - name: norm
+      title: 규준표
+      type: Table
+      rows: 0
+      clearWith: [score, rel, ci, pr, step, fullRange]
+      columns:
+        - name: raw
+          title: 원점수
+          type: number
+        - name: f
+          title: 빈도
+          type: integer
+        - name: cum
+          title: 누적 %
+          type: number
+        - name: pr
+          title: 백분위
+          type: number
+        - name: z
+          title: z
+          type: number
+        - name: t
+          title: T
+          type: number
+        - name: stanine
+          title: 스테나인
+          type: integer
+        - name: lo
+          title: 하한
+          superTitle: 진점수 신뢰구간
+          type: number
+        - name: hi
+          title: 상한
+          superTitle: 진점수 신뢰구간
+          type: number
+
+    - name: cutTab
+      title: 합격선 적용 결과
+      type: Table
+      rows: 0
+      visible: (useCut)
+      clearWith: [score, rel, ci, cut, useCut]
+      columns:
+        - name: group
+          title: 구분
+          type: text
+        - name: n
+          title: 인원
+          type: integer
+        - name: pct
+          title: '%'
+          type: number
+
+    - name: plotImg
+      title: 점수 분포
+      type: Image
+      width: 600
+      height: 360
+      renderFun: .plot
+      visible: (plot)
+      clearWith: [score, rel, ci, cut, useCut]
+
+    - name: apa
+      title: 논문용 결과 (APA 양식)
+      type: Group
+      visible: (apaOut)
+      items:
+        - name: tabs
+          title: ''
+          type: Html
+        - name: cap1
+          title: ''
+          type: Html
+        - name: fig1
+          title: ''
+          type: Image
+          width: 560
+          height: 420
+          renderFun: .plotApa
+        - name: note1
+          title: ''
+          type: Html
+        - name: cap2
+          title: ''
+          type: Html
+        - name: fig2
+          title: ''
+          type: Image
+          width: 560
+          height: 420
+          renderFun: .plotApa
+        - name: note2
+          title: ''
+          type: Html
+        - name: text
+          title: ''
+          type: Html
+
+    - name: zOut
+      title: z점수
+      type: Output
+      varTitle: z_score
+      varDescription: z점수 (EduMeasure 규준표)
+      measureType: continuous
+      clearWith: [score]
+
+    - name: tOut
+      title: T점수
+      type: Output
+      varTitle: T_score
+      varDescription: T점수 = 50 + 10z
+      measureType: continuous
+      clearWith: [score]
+
+    - name: prOut
+      title: 백분위
+      type: Output
+      varTitle: percentile
+      varDescription: 백분위 (EduMeasure 규준표)
+      measureType: continuous
+      clearWith: [score, pr]
+
+    - name: stanOut
+      title: 스테나인
+      type: Output
+      varTitle: stanine
+      varDescription: 스테나인 1~9
+      measureType: ordinal
+      clearWith: [score, pr]
+...

@@ -1,0 +1,128 @@
+---
+name:  mastery
+title: 학습 목표별 도달 분석
+menuGroup: EduMeasure
+
+version: '1.0.0'
+jas: '1.2'
+
+description:
+    main: >-
+        학습 목표마다 문항을 묶어(최대 5개 목표) 학생별 맞힌 문항 수와 도달 여부를 정하고,
+        목표별 도달률·평균·KR-20(α), 반(집단)별 도달률, 미도달 목표 수 분포, 문항별 정답률을 출력한다.
+        학생별 미도달 목표 수를 새 변수로 저장할 수 있다.
+    R:
+        dontrun: true
+        usage: |
+            mastery(data, g1 = c("q1", "q2", "q3"), g2 = c("q4", "q5", "q6"), group = "class")
+
+options:
+    - name: data
+      type: Data
+
+    - name: g1
+      title: 목표 1 문항
+      type: Variables
+      suggested: [nominal, ordinal, continuous]
+      permitted: [numeric]
+
+    - name: g2
+      title: 목표 2 문항
+      type: Variables
+      suggested: [nominal, ordinal, continuous]
+      permitted: [numeric]
+      default: null
+
+    - name: g3
+      title: 목표 3 문항
+      type: Variables
+      suggested: [nominal, ordinal, continuous]
+      permitted: [numeric]
+      default: null
+
+    - name: g4
+      title: 목표 4 문항
+      type: Variables
+      suggested: [nominal, ordinal, continuous]
+      permitted: [numeric]
+      default: null
+
+    - name: g5
+      title: 목표 5 문항
+      type: Variables
+      suggested: [nominal, ordinal, continuous]
+      permitted: [numeric]
+      default: null
+
+    - name: g1name
+      title: 목표 1 이름
+      type: String
+      default: A
+
+    - name: g2name
+      title: 목표 2 이름
+      type: String
+      default: B
+
+    - name: g3name
+      title: 목표 3 이름
+      type: String
+      default: C
+
+    - name: g4name
+      title: 목표 4 이름
+      type: String
+      default: D
+
+    - name: g5name
+      title: 목표 5 이름
+      type: String
+      default: E
+
+    - name: group
+      title: 반(집단) 변수
+      type: Variable
+      suggested: [nominal]
+      permitted: [factor, numeric]
+      default: null
+
+    - name: crit
+      title: 도달 기준 (목표별 정답 비율 이상)
+      type: Number
+      min: 0
+      max: 1
+      default: 0.666
+
+    - name: target
+      title: 학급 도달률 목표 (%)
+      type: Number
+      min: 0
+      max: 100
+      default: 70
+
+    - name: itemTable
+      title: 문항별 정답률
+      type: Bool
+      default: true
+
+    - name: plot
+      title: 도달률 그래프
+      type: Bool
+      default: true
+
+    - name: unmetOut
+      title: 미도달 목표 수
+      type: Output
+
+    - name: apaOut
+      title: 논문용 결과 (APA 표·그림·결과 기술)
+      type: Bool
+      default: false
+
+    - name: apaNum
+      title: 표·그림 시작 번호
+      type: Integer
+      min: 1
+      max: 99
+      default: 1
+...

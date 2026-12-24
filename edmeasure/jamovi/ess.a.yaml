@@ -1,0 +1,105 @@
+---
+name:  ess
+title: 내재적 준거설정 (ESS)
+menuGroup: EduMeasure
+
+version: '1.0.0'
+jas: '1.2'
+
+description:
+    main: >-
+        Lewis & Cook(2020)의 ESS 문항 위치 방법. 문항 모수로 θ_RP 위치를 구하고, 각 문항의 위치를
+        후보 합격선으로 두어 문항 목표 수준과 어긋나는 불일치 문항 수(또는 거리 합, ESS-Weight)가
+        가장 적은 후보를 수준 경계마다 합격선으로 고른다. 동점 후보는 모두 보여 주고 내용 전문가 검토에 맡긴다.
+    R:
+        dontrun: true
+        usage: |
+            ess(data, b = "b", target = "level")
+
+options:
+    - name: data
+      type: Data
+
+    - name: b
+      title: 난이도 b
+      type: Variable
+      suggested: [continuous]
+      permitted: [numeric]
+
+    - name: a
+      title: 변별도 a (선택)
+      type: Variable
+      suggested: [continuous]
+      permitted: [numeric]
+      default: null
+
+    - name: c
+      title: 추측도 c (선택)
+      type: Variable
+      suggested: [continuous]
+      permitted: [numeric]
+      default: null
+
+    - name: label
+      title: 문항 이름 (선택)
+      type: Variable
+      default: null
+
+    - name: target
+      title: 문항 목표 수준
+      type: Variable
+      suggested: [ordinal, nominal]
+      permitted: [factor, numeric]
+
+    - name: rp
+      title: 응답 확률 RP
+      type: Number
+      min: 0.5
+      max: 0.95
+      default: 0.67
+
+    - name: D
+      title: 척도 상수 D
+      type: Number
+      min: 1
+      max: 1.702
+      default: 1
+
+    - name: criterion
+      title: 합격선 선택 기준
+      type: List
+      options:
+        - title: 불일치 문항 수 최소 (ESS 문항 위치 방법)
+          name: count
+        - title: 불일치 거리 합 최소 (ESS-Weight)
+          name: weight
+      default: count
+
+    - name: tol
+      title: 일치로 볼 거리 허용 범위 (예 SEM, 0 = 없음)
+      type: Number
+      min: 0
+      default: 0
+
+    - name: candidates
+      title: 후보 합격선 전체 표
+      type: Bool
+      default: true
+
+    - name: plot
+      title: 문항 위치 그래프
+      type: Bool
+      default: true
+
+    - name: apaOut
+      title: 논문용 결과 (APA 표·그림·결과 기술)
+      type: Bool
+      default: false
+
+    - name: apaNum
+      title: 표·그림 시작 번호
+      type: Integer
+      min: 1
+      max: 99
+      default: 1
+...

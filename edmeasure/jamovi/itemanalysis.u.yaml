@@ -1,0 +1,78 @@
+---
+title: 고전 문항분석 (상·하위 집단)
+name: itemanalysis
+jus: '3.0'
+stage: 0
+compilerMode: tame
+children:
+- type: VariableSupplier
+  persistentItems: false
+  stretchFactor: 1
+  children:
+  - type: TargetLayoutBox
+    label: 문항 (채점된 점수)
+    children:
+    - type: VariablesListBox
+      name: items
+      isTarget: true
+  - type: TargetLayoutBox
+    label: 경험적 ICC를 그릴 문항
+    children:
+    - type: VariablesListBox
+      name: iccItems
+      isTarget: true
+- type: CollapseBox
+  label: 판정 기준
+  collapsed: false
+  stretchFactor: 1
+  children:
+  - type: LayoutBox
+    margin: large
+    children:
+    - type: TextBox
+      name: prop
+      format: number
+    - type: TextBox
+      name: pMin
+      format: number
+    - type: TextBox
+      name: pMax
+      format: number
+    - type: TextBox
+      name: dGood
+      format: number
+    - type: TextBox
+      name: dPoor
+      format: number
+    - type: CheckBox
+      name: alphaDel
+- type: CollapseBox
+  label: 경험적 ICC
+  collapsed: true
+  stretchFactor: 1
+  children:
+  - type: LayoutBox
+    margin: large
+    children:
+    - type: TextBox
+      name: nGroups
+      format: number
+    - type: TextBox
+      name: chance
+      format: number
+- type: CollapseBox
+  label: 논문용 결과 (APA)
+  collapsed: true
+  stretchFactor: 1
+  children:
+  - type: LayoutBox
+    margin: large
+    children:
+    - type: CheckBox
+      name: apaOut
+      children:
+      - type: TextBox
+        name: apaNum
+        format: number
+        enable: (apaOut)
+...

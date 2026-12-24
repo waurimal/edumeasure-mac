@@ -1,0 +1,77 @@
+---
+title: G 연구·D 연구 (일반화가능도 이론)
+name: gstudy
+jus: '3.0'
+stage: 0
+compilerMode: tame
+children:
+- type: VariableSupplier
+  persistentItems: false
+  stretchFactor: 1
+  children:
+  - type: TargetLayoutBox
+    label: 측정 대상 (p)
+    children:
+    - type: VariablesListBox
+      name: person
+      isTarget: true
+      maxItemCount: 1
+  - type: TargetLayoutBox
+    label: '국면 1 (예: 채점자)'
+    children:
+    - type: VariablesListBox
+      name: facet1
+      isTarget: true
+      maxItemCount: 1
+  - type: TargetLayoutBox
+    label: '국면 2 (예: 과제, 선택)'
+    children:
+    - type: VariablesListBox
+      name: facet2
+      isTarget: true
+      maxItemCount: 1
+  - type: TargetLayoutBox
+    label: 점수
+    children:
+    - type: VariablesListBox
+      name: score
+      isTarget: true
+      maxItemCount: 1
+- type: CollapseBox
+  label: D 연구
+  collapsed: false
+  stretchFactor: 1
+  children:
+  - type: LayoutBox
+    margin: large
+    children:
+    - type: TextBox
+      name: max1
+      format: number
+    - type: TextBox
+      name: max2
+      format: number
+      enable: (facet2)
+    - type: TextBox
+      name: target
+      format: number
+    - type: CheckBox
+      name: showPhi
+    - type: CheckBox
+      name: plotD
+- type: CollapseBox
+  label: 논문용 결과 (APA)
+  collapsed: true
+  stretchFactor: 1
+  children:
+  - type: LayoutBox
+    margin: large
+    children:
+    - type: CheckBox
+      name: apaOut
+      children:
+      - type: TextBox
+        name: apaNum
+        format: number
+        enable: (apaOut)
+...

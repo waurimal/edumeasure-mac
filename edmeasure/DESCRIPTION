@@ -1,0 +1,19 @@
+Package: edmeasure
+Type: Package
+Title: Educational Measurement and Evaluation Tools for jamovi
+Version: 1.2.1
+Author: Hyunseok Kwak
+Maintainer: Hyunseok Kwak <noreply@example.com>
+Description: Analyses used in the textbook "Educational Measurement and
+        Evaluation with jamovi" that were previously run as R code in
+        Rj Editor: G and D studies, CFA validity (AVE, CR,
+        Fornell-Larcker, HTMT) and measurement invariance, classical
+        item analysis, IRT model comparison, CAT simulation, DIF
+        (Mantel-Haenszel and logistic regression), Angoff, Bookmark and
+        embedded standard setting, norm tables with SEM, rater
+        agreement and goal mastery for formative assessment.
+License: GPL (>= 2)
+Encoding: UTF-8
+LazyData: false
+Imports: jmvcore (>= 2.3.0), R6, ggplot2, lme4, lavaan, mirt, catR,
+        difR, irr, psych, MASS

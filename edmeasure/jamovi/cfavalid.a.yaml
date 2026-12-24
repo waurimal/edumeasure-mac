@@ -1,0 +1,159 @@
+---
+name:  cfavalid
+title: CFA 타당도·측정동일성
+menuGroup: EduMeasure
+
+version: '1.0.0'
+jas: '1.2'
+
+description:
+    main: >-
+        요인별 문항을 지정해 lavaan으로 확인적 요인분석을 실시하고, 표준화 요인부하량,
+        AVE·CR(수렴 타당도), Fornell-Larcker 기준과 HTMT(판별 타당도), 1요인 모형과의
+        χ² 차이 검정, 집단 변수에 따른 측정동일성(형태·측정단위·절편·오차) 단계 검정을 한 번에 출력한다.
+    R:
+        dontrun: true
+        usage: |
+            cfavalid(data, f1 = paste0("BO_0", 1:7), f1name = "EE", ...)
+
+options:
+    - name: data
+      type: Data
+
+    - name: f1
+      title: 요인 1 문항
+      type: Variables
+      suggested: [continuous, ordinal]
+      permitted: [numeric]
+
+    - name: f2
+      title: 요인 2 문항
+      type: Variables
+      suggested: [continuous, ordinal]
+      permitted: [numeric]
+      default: null
+
+    - name: f3
+      title: 요인 3 문항
+      type: Variables
+      suggested: [continuous, ordinal]
+      permitted: [numeric]
+      default: null
+
+    - name: f4
+      title: 요인 4 문항
+      type: Variables
+      suggested: [continuous, ordinal]
+      permitted: [numeric]
+      default: null
+
+    - name: f5
+      title: 요인 5 문항
+      type: Variables
+      suggested: [continuous, ordinal]
+      permitted: [numeric]
+      default: null
+
+    - name: f1name
+      title: 요인 1 이름
+      type: String
+      default: F1
+
+    - name: f2name
+      title: 요인 2 이름
+      type: String
+      default: F2
+
+    - name: f3name
+      title: 요인 3 이름
+      type: String
+      default: F3
+
+    - name: f4name
+      title: 요인 4 이름
+      type: String
+      default: F4
+
+    - name: f5name
+      title: 요인 5 이름
+      type: String
+      default: F5
+
+    - name: group
+      title: 집단 변수 (측정동일성)
+      type: Variable
+      suggested: [nominal]
+      permitted: [factor, numeric]
+      default: null
+
+    - name: estimator
+      title: 추정 방법
+      type: List
+      options:
+        - title: ML
+          name: ML
+        - title: MLR (강건 ML)
+          name: MLR
+      default: ML
+
+    - name: loadings
+      title: 표준화 요인부하량
+      type: Bool
+      default: true
+
+    - name: avecr
+      title: AVE·CR (수렴 타당도)
+      type: Bool
+      default: true
+
+    - name: fornell
+      title: Fornell-Larcker 기준
+      type: Bool
+      default: true
+
+    - name: htmt
+      title: HTMT
+      type: Bool
+      default: true
+
+    - name: onefactor
+      title: 1요인 모형과 비교
+      type: Bool
+      default: true
+
+    - name: strict
+      title: 오차분산 동일성(엄격)까지 검정
+      type: Bool
+      default: false
+
+    - name: partial
+      title: "부분 동일성: 자유 추정할 모수 (예: BO_04 ~ 1)"
+      type: String
+      default: ''
+
+    - name: dcfi
+      title: ΔCFI 기준
+      type: Number
+      min: 0
+      max: 0.1
+      default: 0.01
+
+    - name: drmsea
+      title: ΔRMSEA 기준
+      type: Number
+      min: 0
+      max: 0.1
+      default: 0.015
+
+    - name: apaOut
+      title: 논문용 결과 (APA 표·그림·결과 기술)
+      type: Bool
+      default: false
+
+    - name: apaNum
+      title: 표·그림 시작 번호
+      type: Integer
+      min: 1
+      max: 99
+      default: 1
+...

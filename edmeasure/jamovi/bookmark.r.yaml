@@ -1,0 +1,128 @@
+---
+name:  bookmark
+title: Bookmark 준거설정
+jrs:   '1.1'
+
+items:
+    - name: oib
+      title: 문항순서집 (OIB)
+      type: Table
+      rows: 0
+      clearWith: [b, a, c, label, rp, D]
+      columns:
+        - name: page
+          title: 쪽
+          type: integer
+        - name: item
+          title: 문항
+          type: text
+        - name: a
+          title: a
+          type: number
+        - name: b
+          title: b
+          type: number
+        - name: c
+          title: c
+          type: number
+        - name: loc
+          title: θ_RP
+          type: number
+        - name: tcc
+          title: 기대 원점수
+          type: number
+
+    - name: experts
+      title: 전문가별 합격선
+      type: Table
+      rows: 0
+      clearWith: [b, a, c, label, bookmarks, rp, D, rule]
+      columns:
+        - name: set
+          title: 책갈피 변수
+          type: text
+          combineBelow: true
+        - name: expert
+          title: 전문가
+          type: integer
+        - name: page
+          title: 책갈피 쪽
+          type: integer
+        - name: theta
+          title: θ 합격선
+          type: number
+
+    - name: cuts
+      title: 패널 합격선
+      type: Table
+      rows: 0
+      clearWith: [b, a, c, label, bookmarks, rp, D, rule, center]
+      columns:
+        - name: set
+          title: 책갈피 변수
+          type: text
+        - name: j
+          title: 전문가 수
+          type: integer
+        - name: pages
+          title: 책갈피 쪽
+          type: text
+        - name: theta
+          title: θ 합격선
+          type: number
+        - name: sd
+          title: SD
+          type: number
+        - name: tcc
+          title: 기대 원점수
+          type: number
+        - name: raw
+          title: 원점수 합격선
+          type: integer
+
+    - name: plotImg
+      title: 문항 위치와 합격선
+      type: Image
+      width: 600
+      height: 380
+      renderFun: .plot
+      visible: (plot)
+      clearWith: [b, a, c, label, bookmarks, rp, D, rule, center]
+
+    - name: apa
+      title: 논문용 결과 (APA 양식)
+      type: Group
+      visible: (apaOut)
+      items:
+        - name: tabs
+          title: ''
+          type: Html
+        - name: cap1
+          title: ''
+          type: Html
+        - name: fig1
+          title: ''
+          type: Image
+          width: 560
+          height: 420
+          renderFun: .plotApa
+        - name: note1
+          title: ''
+          type: Html
+        - name: cap2
+          title: ''
+          type: Html
+        - name: fig2
+          title: ''
+          type: Image
+          width: 560
+          height: 420
+          renderFun: .plotApa
+        - name: note2
+          title: ''
+          type: Html
+        - name: text
+          title: ''
+          type: Html
+
+...

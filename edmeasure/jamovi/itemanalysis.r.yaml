@@ -1,0 +1,147 @@
+---
+name:  itemanalysis
+title: 고전 문항분석
+jrs:   '1.1'
+
+items:
+    - name: summary
+      title: 검사 요약
+      type: Table
+      rows: 1
+      clearWith: [items]
+      columns:
+        - name: n
+          title: N
+          type: integer
+        - name: k
+          title: 문항 수
+          type: integer
+        - name: mean
+          title: 총점 평균
+          type: number
+        - name: sd
+          title: 총점 SD
+          type: number
+        - name: min
+          title: 최소
+          type: number
+        - name: max
+          title: 최대
+          type: number
+        - name: alpha
+          title: α (KR-20)
+          type: number
+          format: zto
+        - name: sem
+          title: SEM
+          type: number
+
+    - name: itab
+      title: 문항분석 결과
+      type: Table
+      rows: (items)
+      clearWith: [items, prop, pMin, pMax, dGood, dPoor]
+      columns:
+        - name: item
+          title: 문항
+          type: text
+          content: ($key)
+        - name: n
+          title: N
+          type: integer
+        - name: p
+          title: 난이도 p
+          type: number
+          format: zto
+        - name: pu
+          title: 상위
+          superTitle: 집단 정답률
+          type: number
+          format: zto
+        - name: pl
+          title: 하위
+          superTitle: 집단 정답률
+          type: number
+          format: zto
+        - name: D
+          title: 변별도 D
+          type: number
+          format: zto
+        - name: rpb
+          title: 수정 r
+          type: number
+          format: zto
+        - name: adel
+          title: 제외 시 α
+          type: number
+          format: zto
+          visible: (alphaDel)
+        - name: judge
+          title: 판정
+          type: text
+
+    - name: counts
+      title: 판정별 문항 수
+      type: Table
+      rows: 0
+      clearWith: [items, prop, pMin, pMax, dGood, dPoor]
+      columns:
+        - name: judge
+          title: 판정
+          type: text
+        - name: n
+          title: 문항 수
+          type: integer
+        - name: list
+          title: 문항
+          type: text
+
+    - name: iccs
+      title: 경험적 문항특성곡선
+      type: Array
+      items: (iccItems)
+      clearWith: [items, nGroups, chance]
+      template:
+          title: $key
+          type: Image
+          width: 450
+          height: 320
+          renderFun: .plotIcc
+
+    - name: apa
+      title: 논문용 결과 (APA 양식)
+      type: Group
+      visible: (apaOut)
+      items:
+        - name: tabs
+          title: ''
+          type: Html
+        - name: cap1
+          title: ''
+          type: Html
+        - name: fig1
+          title: ''
+          type: Image
+          width: 560
+          height: 420
+          renderFun: .plotApa
+        - name: note1
+          title: ''
+          type: Html
+        - name: cap2
+          title: ''
+          type: Html
+        - name: fig2
+          title: ''
+          type: Image
+          width: 560
+          height: 420
+          renderFun: .plotApa
+        - name: note2
+          title: ''
+          type: Html
+        - name: text
+          title: ''
+          type: Html
+
+...

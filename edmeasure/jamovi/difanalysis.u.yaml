@@ -1,0 +1,87 @@
+---
+title: DIF 분석 (MH·로지스틱 회귀)
+name: difanalysis
+jus: '3.0'
+stage: 0
+compilerMode: tame
+children:
+- type: VariableSupplier
+  persistentItems: false
+  stretchFactor: 1
+  children:
+  - type: TargetLayoutBox
+    label: 문항 (0/1 또는 리커트)
+    children:
+    - type: VariablesListBox
+      name: items
+      isTarget: true
+  - type: TargetLayoutBox
+    label: 집단 변수
+    children:
+    - type: VariablesListBox
+      name: group
+      isTarget: true
+      maxItemCount: 1
+- type: LayoutBox
+  margin: large
+  children:
+  - type: LevelSelector
+    name: focal
+  - type: ComboBox
+    name: itemType
+- type: CollapseBox
+  label: 방법
+  collapsed: false
+  stretchFactor: 1
+  children:
+  - type: LayoutBox
+    margin: large
+    children:
+    - type: CheckBox
+      name: mh
+      enable: (itemType:dich)
+    - type: CheckBox
+      name: correct
+      enable: (mh && itemType:dich)
+    - type: CheckBox
+      name: plotMH
+      enable: (mh && itemType:dich)
+    - type: CheckBox
+      name: lr
+    - type: ComboBox
+      name: lrType
+      enable: (lr)
+    - type: ComboBox
+      name: r2crit
+      enable: (lr)
+- type: CollapseBox
+  label: 검정 설정
+  collapsed: false
+  stretchFactor: 1
+  children:
+  - type: LayoutBox
+    margin: large
+    children:
+    - type: CheckBox
+      name: purify
+    - type: TextBox
+      name: alpha
+      format: number
+    - type: ComboBox
+      name: padjust
+- type: CollapseBox
+  label: 논문용 결과 (APA)
+  collapsed: true
+  stretchFactor: 1
+  children:
+  - type: LayoutBox
+    margin: large
+    children:
+    - type: CheckBox
+      name: apaOut
+      children:
+      - type: TextBox
+        name: apaNum
+        format: number
+        enable: (apaOut)
+...

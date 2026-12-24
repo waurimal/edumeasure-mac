@@ -1,0 +1,130 @@
+---
+name:  difanalysis
+title: DIF 분석 (MH·로지스틱 회귀)
+menuGroup: EduMeasure
+
+version: '1.0.0'
+jas: '1.2'
+
+description:
+    main: >-
+        이분 문항에 대해 difR로 Mantel-Haenszel DIF(공통 오즈비, MH D-DIF, ETS A/B/C 분류)와
+        로지스틱 회귀 DIF(균일·비균일, Nagelkerke ΔR² 효과크기)를 함께 검정한다.
+        정화(purification)와 다중비교 보정을 고를 수 있다.
+        리커트 같은 다분 문항은 순서형 로지스틱 회귀로 분석한다.
+    R:
+        dontrun: true
+        usage: |
+            difanalysis(data, items = paste0("item_", sprintf("%02d", 1:20)), group = "gender", focal = "1")
+
+options:
+    - name: data
+      type: Data
+
+    - name: items
+      title: 문항 (0/1 또는 리커트)
+      type: Variables
+      suggested: [nominal, ordinal, continuous]
+      permitted: [numeric]
+
+    - name: group
+      title: 집단 변수
+      type: Variable
+      suggested: [nominal]
+      permitted: [factor, numeric]
+
+    - name: focal
+      title: 초점 집단
+      type: Level
+      variable: (group)
+
+    - name: itemType
+      title: 문항 유형
+      type: List
+      options:
+        - title: 이분 (0/1)
+          name: dich
+        - title: 다분 (리커트·부분점수)
+          name: poly
+      default: dich
+
+    - name: mh
+      title: Mantel-Haenszel
+      type: Bool
+      default: true
+
+    - name: lr
+      title: 로지스틱 회귀
+      type: Bool
+      default: true
+
+    - name: lrType
+      title: 로지스틱 회귀 DIF 유형
+      type: List
+      options:
+        - title: 균일 + 비균일
+          name: both
+        - title: 균일
+          name: udif
+        - title: 비균일
+          name: nudif
+      default: both
+
+    - name: r2crit
+      title: ΔR² 분류 기준
+      type: List
+      options:
+        - title: Zumbo-Thomas (.13 / .26)
+          name: ZT
+        - title: Jodoin-Gierl (.035 / .07)
+          name: JG
+      default: JG
+
+    - name: purify
+      title: 정화 (purification)
+      type: Bool
+      default: true
+
+    - name: correct
+      title: MH 연속성 교정
+      type: Bool
+      default: true
+
+    - name: alpha
+      title: 유의수준
+      type: Number
+      min: 0.001
+      max: 0.2
+      default: 0.05
+
+    - name: padjust
+      title: 다중비교 보정
+      type: List
+      options:
+        - title: 없음
+          name: none
+        - title: Benjamini-Hochberg
+          name: BH
+        - title: Holm
+          name: holm
+        - title: Bonferroni
+          name: bonferroni
+      default: none
+
+    - name: plotMH
+      title: MH D-DIF 그래프
+      type: Bool
+      default: true
+
+    - name: apaOut
+      title: 논문용 결과 (APA 표·그림·결과 기술)
+      type: Bool
+      default: false
+
+    - name: apaNum
+      title: 표·그림 시작 번호
+      type: Integer
+      min: 1
+      max: 99
+      default: 1
+...

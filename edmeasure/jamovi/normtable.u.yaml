@@ -1,0 +1,81 @@
+---
+title: 규준표·SEM 신뢰구간
+name: normtable
+jus: '3.0'
+stage: 0
+compilerMode: tame
+children:
+- type: VariableSupplier
+  persistentItems: false
+  stretchFactor: 1
+  children:
+  - type: TargetLayoutBox
+    label: 원점수
+    children:
+    - type: VariablesListBox
+      name: score
+      isTarget: true
+      maxItemCount: 1
+- type: LayoutBox
+  margin: large
+  children:
+  - type: TextBox
+    name: rel
+    format: number
+  - type: ComboBox
+    name: ci
+  - type: ComboBox
+    name: pr
+  - type: TextBox
+    name: step
+    format: number
+  - type: CheckBox
+    name: fullRange
+- type: CollapseBox
+  label: 합격선
+  collapsed: false
+  stretchFactor: 1
+  children:
+  - type: LayoutBox
+    margin: large
+    children:
+    - type: CheckBox
+      name: useCut
+    - type: TextBox
+      name: cut
+      format: number
+      enable: (useCut)
+    - type: CheckBox
+      name: plot
+- type: CollapseBox
+  label: 저장
+  collapsed: true
+  stretchFactor: 1
+  children:
+  - type: LayoutBox
+    margin: large
+    children:
+    - type: Output
+      name: zOut
+    - type: Output
+      name: tOut
+    - type: Output
+      name: prOut
+    - type: Output
+      name: stanOut
+- type: CollapseBox
+  label: 논문용 결과 (APA)
+  collapsed: true
+  stretchFactor: 1
+  children:
+  - type: LayoutBox
+    margin: large
+    children:
+    - type: CheckBox
+      name: apaOut
+      children:
+      - type: TextBox
+        name: apaNum
+        format: number
+        enable: (apaOut)
+...

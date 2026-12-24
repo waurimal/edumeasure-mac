@@ -1,0 +1,102 @@
+---
+name:  itemanalysis
+title: 고전 문항분석 (상·하위 집단)
+menuGroup: EduMeasure
+
+version: '1.0.0'
+jas: '1.2'
+
+description:
+    main: >-
+        채점된 문항(정답 1, 오답 0; 부분점수 문항은 만점 대비 비율로 계산)의 난이도,
+        상·하위 집단 정답률과 변별도 지수 D, 수정 문항-총점 상관(문항 제외 총점),
+        문항 제외 시 α를 구하고, 기준에 따라 우수·검토 필요·제거 고려·반드시 검토로 판정한다.
+        총점 분위 집단별 정답률로 경험적 문항특성곡선을 그린다.
+    R:
+        dontrun: true
+        usage: |
+            itemanalysis(data, items = paste0("item_", sprintf("%02d", 1:30)))
+
+options:
+    - name: data
+      type: Data
+
+    - name: items
+      title: 문항 (채점된 점수)
+      type: Variables
+      suggested: [nominal, ordinal, continuous]
+      permitted: [numeric]
+
+    - name: prop
+      title: 상·하위 집단 비율
+      type: Number
+      min: 0.1
+      max: 0.5
+      default: 0.27
+
+    - name: pMin
+      title: 적정 난이도 하한
+      type: Number
+      min: 0
+      max: 1
+      default: 0.30
+
+    - name: pMax
+      title: 적정 난이도 상한
+      type: Number
+      min: 0
+      max: 1
+      default: 0.70
+
+    - name: dGood
+      title: 변별도·상관 양호 기준
+      type: Number
+      min: 0
+      max: 1
+      default: 0.30
+
+    - name: dPoor
+      title: 변별도 미달 기준
+      type: Number
+      min: 0
+      max: 1
+      default: 0.20
+
+    - name: alphaDel
+      title: 문항 제외 시 α
+      type: Bool
+      default: true
+
+    - name: iccItems
+      title: 경험적 ICC를 그릴 문항
+      type: Variables
+      suggested: [nominal, ordinal, continuous]
+      permitted: [numeric]
+      default: null
+
+    - name: nGroups
+      title: ICC 능력 집단 수
+      type: Integer
+      min: 3
+      max: 10
+      default: 5
+
+    - name: chance
+      title: 우연 정답선 (0 = 없음)
+      type: Number
+      min: 0
+      max: 1
+      default: 0.25
+
+    - name: apaOut
+      title: 논문용 결과 (APA 표·그림·결과 기술)
+      type: Bool
+      default: false
+
+    - name: apaNum
+      title: 표·그림 시작 번호
+      type: Integer
+      min: 1
+      max: 99
+      default: 1
+...

@@ -1,0 +1,148 @@
+---
+name:  angoff
+title: Angoff 준거설정
+jrs:   '1.1'
+
+items:
+    - name: cut
+      title: 패널 합격선
+      type: Table
+      rows: 0
+      clearWith: [raters, item, round, weight, center]
+      columns:
+        - name: round
+          title: 라운드
+          type: text
+        - name: k
+          title: 문항 수
+          type: integer
+        - name: j
+          title: 전문가 수
+          type: integer
+        - name: max
+          title: 만점
+          type: number
+        - name: cut
+          title: 합격선
+          type: number
+        - name: pct
+          title: 만점 대비 %
+          type: number
+        - name: sd
+          title: SD
+          type: number
+        - name: se
+          title: SE
+          type: number
+        - name: min
+          title: 최소
+          type: number
+        - name: maxr
+          title: 최대
+          type: number
+        - name: lo
+          title: 하한
+          superTitle: 95% CI
+          type: number
+        - name: hi
+          title: 상한
+          superTitle: 95% CI
+          type: number
+
+    - name: rtab
+      title: 전문가별 추천 합격선
+      type: Table
+      rows: 0
+      visible: (raterTable)
+      clearWith: [raters, item, round, weight]
+      columns:
+        - name: rater
+          title: 전문가
+          type: text
+
+    - name: itab
+      title: 문항별 판정 요약
+      type: Table
+      rows: 0
+      visible: (itemTable)
+      clearWith: [raters, item, round, weight, pvalue, sdFlag]
+      columns:
+        - name: item
+          title: 문항
+          type: text
+        - name: mean
+          title: 평균 판정
+          type: number
+          format: zto
+        - name: sd
+          title: SD
+          type: number
+          format: zto
+        - name: min
+          title: 최소
+          type: number
+          format: zto
+        - name: max
+          title: 최대
+          type: number
+          format: zto
+        - name: p
+          title: 실제 정답률
+          type: number
+          format: zto
+          visible: (pvalue)
+        - name: diff
+          title: 판정 − 실제
+          type: number
+          format: zto
+          visible: (pvalue)
+        - name: flag
+          title: 검토
+          type: text
+
+    - name: plotImg
+      title: 전문가별 추천 합격선
+      type: Image
+      width: 550
+      height: 350
+      renderFun: .plot
+      visible: (plot)
+      clearWith: [raters, item, round, weight, center]
+
+    - name: apa
+      title: 논문용 결과 (APA 양식)
+      type: Group
+      visible: (apaOut)
+      items:
+        - name: tabs
+          title: ''
+          type: Html
+        - name: cap1
+          title: ''
+          type: Html
+        - name: fig1
+          title: ''
+          type: Image
+          width: 560
+          height: 420
+          renderFun: .plotApa
+        - name: note1
+          title: ''
+          type: Html
+        - name: cap2
+          title: ''
+          type: Html
+        - name: fig2
+          title: ''
+          type: Image
+          width: 560
+          height: 420
+          renderFun: .plotApa
+        - name: note2
+          title: ''
+          type: Html
+        - name: text
+          title: ''
+          type: Html
+
+...

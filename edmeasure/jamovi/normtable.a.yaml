@@ -1,0 +1,112 @@
+---
+name:  normtable
+title: 규준표·SEM 신뢰구간
+menuGroup: EduMeasure
+
+version: '1.0.0'
+jas: '1.2'
+
+description:
+    main: >-
+        원점수마다 빈도, 누적 백분율, 백분위, z점수, T점수, 스테나인, SEM 신뢰구간을 담은 규준표를 만든다.
+        합격선을 넣으면 합격·불합격 인원과 SEM 구간 안에 있어 판정이 불확실한 인원을 함께 보여 준다.
+        z·T·백분위·스테나인은 새 변수로 저장할 수 있다.
+    R:
+        dontrun: true
+        usage: |
+            normtable(data, score = "raw_score", rel = 0.85)
+
+options:
+    - name: data
+      type: Data
+
+    - name: score
+      title: 원점수
+      type: Variable
+      suggested: [continuous]
+      permitted: [numeric]
+
+    - name: rel
+      title: 신뢰도 (α 등)
+      type: Number
+      min: 0
+      max: 0.999
+      default: 0.85
+
+    - name: ci
+      title: 신뢰구간
+      type: List
+      options:
+        - title: 68%
+          name: '68'
+        - title: 90%
+          name: '90'
+        - title: 95%
+          name: '95'
+      default: '95'
+
+    - name: pr
+      title: 백분위 계산
+      type: List
+      options:
+        - title: 실제 분포 (백분위 순위)
+          name: empirical
+        - title: 정규분포 가정
+          name: normal
+      default: normal
+
+    - name: step
+      title: 표에 보일 원점수 간격
+      type: Integer
+      min: 1
+      max: 50
+      default: 1
+
+    - name: fullRange
+      title: 관찰되지 않은 원점수도 포함
+      type: Bool
+      default: true
+
+    - name: useCut
+      title: 합격선 적용
+      type: Bool
+      default: false
+
+    - name: cut
+      title: 합격선 (이상 = 합격)
+      type: Number
+      default: 60
+
+    - name: plot
+      title: 점수 분포 그래프
+      type: Bool
+      default: true
+
+    - name: zOut
+      title: z점수
+      type: Output
+
+    - name: tOut
+      title: T점수
+      type: Output
+
+    - name: prOut
+      title: 백분위
+      type: Output
+
+    - name: stanOut
+      title: 스테나인
+      type: Output
+
+    - name: apaOut
+      title: 논문용 결과 (APA 표·그림·결과 기술)
+      type: Bool
+      default: false
+
+    - name: apaNum
+      title: 표·그림 시작 번호
+      type: Integer
+      min: 1
+      max: 99
+      default: 1
+...

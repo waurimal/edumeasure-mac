@@ -1,0 +1,72 @@
+---
+name:  agreement
+title: 채점자 일치도
+menuGroup: EduMeasure
+
+version: '1.0.0'
+jas: '1.2'
+
+description:
+    main: >-
+        기준 채점자(예: 교사)와 비교 채점자(예: 다른 교사, 자기평가, 동료평가)의 점수를 짝지어
+        정확 일치율, 인접 일치율, Cohen의 카파, 가중 카파, 상관, 평균 차이(관대화·엄격화 경향)
+        대응표본 t검정을 구하고, 전체 채점자의 급내상관계수(ICC)를 Shrout & Fleiss의 여섯 형태로 출력한다.
+    R:
+        dontrun: true
+        usage: |
+            agreement(data, ref = "rubric_teacher", comps = c("rubric_self", "rubric_peer"))
+
+options:
+    - name: data
+      type: Data
+
+    - name: ref
+      title: 기준 채점자
+      type: Variable
+      suggested: [ordinal, continuous]
+      permitted: [numeric]
+
+    - name: comps
+      title: 비교 채점자
+      type: Variables
+      suggested: [ordinal, continuous]
+      permitted: [numeric]
+
+    - name: weight
+      title: 가중 카파 가중치
+      type: List
+      options:
+        - title: 선형
+          name: equal
+        - title: 이차
+          name: squared
+      default: equal
+
+    - name: adj
+      title: 인접 일치 범위 (점수 차 이내)
+      type: Number
+      min: 0
+      default: 1
+
+    - name: icc
+      title: 급내상관계수 (ICC)
+      type: Bool
+      default: true
+
+    - name: crosstab
+      title: 교차표
+      type: Bool
+      default: false
+
+    - name: apaOut
+      title: 논문용 결과 (APA 표·그림·결과 기술)
+      type: Bool
+      default: false
+
+    - name: apaNum
+      title: 표·그림 시작 번호
+      type: Integer
+      min: 1
+      max: 99
+      default: 1
+...

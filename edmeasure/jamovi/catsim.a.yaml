@@ -1,0 +1,153 @@
+---
+name:  catsim
+title: CAT 시뮬레이션 (catR)
+menuGroup: EduMeasure
+
+version: '1.0.0'
+jas: '1.2'
+
+description:
+    main: >-
+        응답 자료로 문항 모수를 추정해 문항 풀을 만들고, catR로 컴퓨터 적응형 검사(CAT)를
+        시뮬레이션한다. 한 명의 능력 추정 과정, 다수 가상 피험자의 정확도(상관·RMSE)와
+        실시 문항 수, 무선 고정형 검사와의 비교, 문항 노출률을 출력한다.
+    R:
+        dontrun: true
+        usage: |
+            catsim(data, items = names(data)[-1])
+
+options:
+    - name: data
+      type: Data
+
+    - name: items
+      title: 문항 (0/1 응답)
+      type: Variables
+      suggested: [nominal, ordinal, continuous]
+      permitted: [numeric]
+
+    - name: calib
+      title: 문항 풀 모형
+      type: List
+      options:
+        - title: 1PL (Rasch)
+          name: Rasch
+        - title: 2PL
+          name: 2PL
+        - title: 3PL
+          name: 3PL
+      default: 2PL
+
+    - name: startTheta
+      title: 시작 능력값
+      type: Number
+      default: 0
+
+    - name: randomesque
+      title: 첫 문항 후보 수 (randomesque)
+      type: Integer
+      min: 1
+      max: 20
+      default: 5
+
+    - name: select
+      title: 문항 선택 방법
+      type: List
+      options:
+        - title: 최대 정보 (MFI)
+          name: MFI
+        - title: 최소 예측 사후분산 (MEPV)
+          name: MEPV
+        - title: Kullback-Leibler (KL)
+          name: KL
+        - title: 난이도 근접 (bOpt)
+          name: bOpt
+        - title: 무선
+          name: random
+      default: MFI
+
+    - name: estimator
+      title: 능력 추정 방법
+      type: List
+      options:
+        - title: EAP
+          name: EAP
+        - title: MAP (BM)
+          name: BM
+        - title: ML
+          name: ML
+        - title: WL
+          name: WL
+      default: EAP
+
+    - name: seThr
+      title: 종료 SE 기준
+      type: Number
+      min: 0.05
+      max: 1
+      default: 0.30
+
+    - name: maxItems
+      title: 최대 문항 수
+      type: Integer
+      min: 2
+      max: 500
+      default: 30
+
+    - name: trueTheta
+      title: 한 명 시뮬레이션의 참 능력
+      type: Number
+      default: 0.5
+
+    - name: seed1
+      title: 한 명 시뮬레이션 시드
+      type: Integer
+      default: 123
+
+    - name: nSim
+      title: 가상 피험자 수
+      type: Integer
+      min: 10
+      max: 5000
+      default: 500
+
+    - name: simMean
+      title: 참 능력 평균
+      type: Number
+      default: 0
+
+    - name: simSD
+      title: 참 능력 SD
+      type: Number
+      min: 0.1
+      default: 1
+
+    - name: seed
+      title: 다수 시뮬레이션 시드
+      type: Integer
+      default: 456
+
+    - name: fixedLen
+      title: 비교할 고정형 검사 문항 수 (0 = 비교 안 함)
+      type: Integer
+      min: 0
+      max: 500
+      default: 20
+
+    - name: seedFixed
+      title: 고정형 검사 시드
+      type: Integer
+      default: 789
+
+    - name: apaOut
+      title: 논문용 결과 (APA 표·그림·결과 기술)
+      type: Bool
+      default: false
+
+    - name: apaNum
+      title: 표·그림 시작 번호
+      type: Integer
+      min: 1
+      max: 99
+      default: 1
+...

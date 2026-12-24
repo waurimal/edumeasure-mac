@@ -1,0 +1,120 @@
+---
+name:  distractor
+title: 오답지 분석
+jrs:   '1.1'
+
+items:
+    - name: summary
+      title: 문항별 요약
+      type: Table
+      rows: (items)
+      clearWith: [items, key, prop, minSel]
+      columns:
+        - name: item
+          title: 문항
+          type: text
+          content: ($key)
+        - name: key
+          title: 정답
+          type: text
+        - name: p
+          title: 난이도 p
+          type: number
+          format: zto
+        - name: D
+          title: 변별도 D
+          type: number
+          format: zto
+        - name: rpb
+          title: 수정 r
+          type: number
+          format: zto
+        - name: nf
+          title: 기능하는 오답지
+          type: text
+        - name: note
+          title: 확인할 점
+          type: text
+
+    - name: dist
+      title: 선택지별 선택률
+      type: Table
+      rows: 0
+      clearWith: [items, key, prop, minSel]
+      columns:
+        - name: item
+          title: 문항
+          type: text
+          combineBelow: true
+        - name: opt
+          title: 선택지
+          type: text
+        - name: pu
+          title: 상위 집단
+          type: number
+          format: zto
+        - name: pl
+          title: 하위 집단
+          type: number
+          format: zto
+        - name: pt
+          title: 전체
+          type: number
+          format: zto
+        - name: r
+          title: 총점과의 상관
+          type: number
+          format: zto
+        - name: judge
+          title: 판정
+          type: text
+
+    - name: plots
+      title: 능력 집단별 선택률
+      type: Array
+      items: (plotItems)
+      clearWith: [items, key, nGroups]
+      template:
+          title: $key
+          type: Image
+          width: 480
+          height: 340
+          renderFun: .plotOpt
+
+    - name: apa
+      title: 논문용 결과 (APA 양식)
+      type: Group
+      visible: (apaOut)
+      items:
+        - name: tabs
+          title: ''
+          type: Html
+        - name: cap1
+          title: ''
+          type: Html
+        - name: fig1
+          title: ''
+          type: Image
+          width: 560
+          height: 420
+          renderFun: .plotApa
+        - name: note1
+          title: ''
+          type: Html
+        - name: cap2
+          title: ''
+          type: Html
+        - name: fig2
+          title: ''
+          type: Image
+          width: 560
+          height: 420
+          renderFun: .plotApa
+        - name: note2
+          title: ''
+          type: Html
+        - name: text
+          title: ''
+          type: Html
+
+...

@@ -1,0 +1,131 @@
+---
+name:  mastery
+title: 학습 목표별 도달 분석
+jrs:   '1.1'
+
+items:
+    - name: goals
+      title: 목표별 요약
+      type: Table
+      rows: 0
+      clearWith: [g1, g2, g3, g4, g5, g1name, g2name, g3name, g4name, g5name, crit, target]
+      columns:
+        - name: goal
+          title: 목표
+          type: text
+        - name: k
+          title: 문항 수
+          type: integer
+        - name: need
+          title: 도달 기준(개)
+          type: integer
+        - name: mean
+          title: 평균 맞힌 수
+          type: number
+        - name: alpha
+          title: KR-20 (α)
+          type: number
+          format: zto
+        - name: rate
+          title: 도달률 %
+          type: number
+        - name: judge
+          title: 학급 수준 결정
+          type: text
+
+    - name: bygroup
+      title: 집단별 목표 도달률 (%)
+      type: Table
+      rows: 0
+      visible: (group)
+      clearWith: [g1, g2, g3, g4, g5, g1name, g2name, g3name, g4name, g5name, group, crit]
+      columns:
+        - name: group
+          title: 집단
+          type: text
+        - name: n
+          title: N
+          type: integer
+
+    - name: unmet
+      title: 미도달 목표 수별 학생 수
+      type: Table
+      rows: 0
+      clearWith: [g1, g2, g3, g4, g5, group, crit]
+      columns:
+        - name: group
+          title: 집단
+          type: text
+
+    - name: items
+      title: 문항별 정답률
+      type: Table
+      rows: 0
+      visible: (itemTable)
+      clearWith: [g1, g2, g3, g4, g5, g1name, g2name, g3name, g4name, g5name, group]
+      columns:
+        - name: goal
+          title: 목표
+          type: text
+          combineBelow: true
+        - name: item
+          title: 문항
+          type: text
+        - name: p
+          title: 전체
+          type: number
+          format: zto
+
+    - name: plotImg
+      title: 목표별 도달률
+      type: Image
+      width: 600
+      height: 380
+      renderFun: .plot
+      visible: (plot)
+      clearWith: [g1, g2, g3, g4, g5, g1name, g2name, g3name, g4name, g5name, group, crit, target]
+
+    - name: apa
+      title: 논문용 결과 (APA 양식)
+      type: Group
+      visible: (apaOut)
+      items:
+        - name: tabs
+          title: ''
+          type: Html
+        - name: cap1
+          title: ''
+          type: Html
+        - name: fig1
+          title: ''
+          type: Image
+          width: 560
+          height: 420
+          renderFun: .plotApa
+        - name: note1
+          title: ''
+          type: Html
+        - name: cap2
+          title: ''
+          type: Html
+        - name: fig2
+          title: ''
+          type: Image
+          width: 560
+          height: 420
+          renderFun: .plotApa
+        - name: note2
+          title: ''
+          type: Html
+        - name: text
+          title: ''
+          type: Html
+
+    - name: unmetOut
+      title: 미도달 목표 수
+      type: Output
+      varTitle: n_unmet
+      varDescription: 미도달 학습 목표 수 (EduMeasure)
+      measureType: continuous
+      clearWith: [g1, g2, g3, g4, g5, crit]
+...

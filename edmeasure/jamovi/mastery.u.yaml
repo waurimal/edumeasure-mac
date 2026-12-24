@@ -1,0 +1,115 @@
+---
+title: 학습 목표별 도달 분석
+name: mastery
+jus: '3.0'
+stage: 0
+compilerMode: tame
+children:
+- type: VariableSupplier
+  persistentItems: false
+  stretchFactor: 1
+  children:
+  - type: TargetLayoutBox
+    label: 목표 1 문항
+    children:
+    - type: VariablesListBox
+      name: g1
+      isTarget: true
+  - type: TargetLayoutBox
+    label: 목표 2 문항
+    children:
+    - type: VariablesListBox
+      name: g2
+      isTarget: true
+  - type: TargetLayoutBox
+    label: 목표 3 문항
+    children:
+    - type: VariablesListBox
+      name: g3
+      isTarget: true
+  - type: TargetLayoutBox
+    label: 목표 4 문항
+    children:
+    - type: VariablesListBox
+      name: g4
+      isTarget: true
+  - type: TargetLayoutBox
+    label: 목표 5 문항
+    children:
+    - type: VariablesListBox
+      name: g5
+      isTarget: true
+  - type: TargetLayoutBox
+    label: 반(집단) 변수
+    children:
+    - type: VariablesListBox
+      name: group
+      isTarget: true
+      maxItemCount: 1
+- type: CollapseBox
+  label: 목표 이름
+  collapsed: false
+  stretchFactor: 1
+  children:
+  - type: LayoutBox
+    margin: large
+    children:
+    - type: TextBox
+      name: g1name
+      format: string
+    - type: TextBox
+      name: g2name
+      format: string
+    - type: TextBox
+      name: g3name
+      format: string
+    - type: TextBox
+      name: g4name
+      format: string
+    - type: TextBox
+      name: g5name
+      format: string
+- type: CollapseBox
+  label: 기준
+  collapsed: false
+  stretchFactor: 1
+  children:
+  - type: LayoutBox
+    margin: large
+    children:
+    - type: TextBox
+      name: crit
+      format: number
+    - type: TextBox
+      name: target
+      format: number
+    - type: CheckBox
+      name: itemTable
+    - type: CheckBox
+      name: plot
+- type: CollapseBox
+  label: 저장
+  collapsed: true
+  stretchFactor: 1
+  children:
+  - type: LayoutBox
+    margin: large
+    children:
+    - type: Output
+      name: unmetOut
+- type: CollapseBox
+  label: 논문용 결과 (APA)
+  collapsed: true
+  stretchFactor: 1
+  children:
+  - type: LayoutBox
+    margin: large
+    children:
+    - type: CheckBox
+      name: apaOut
+      children:
+      - type: TextBox
+        name: apaNum
+        format: number
+        enable: (apaOut)
+...
