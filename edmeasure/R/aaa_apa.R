@@ -1,4 +1,4 @@
-# 논문용 결과 (APA 7판) — 모든 분석 공통 도우미 (EduMeasure 1.1.0, 2026-12-13; EduIRT apa.R에서 가져옴)
+# 논문용 결과 (APA 7판) — 모든 분석 공통 도우미 (2026-12-13; EduIRT apa.R에서 가져옴)
 # 표: HTML(가로선만, 표 번호 굵게·제목 기울임, 주석), 그림: ggplot에 APA 테마와 '그림 N' 캡션,
 # 결과 설명: 분석마다 자동 문단(초안). 결과 항목은 r$apa$tabs(Html), r$apa$fig1·fig2(Image), r$apa$text(Html).
 

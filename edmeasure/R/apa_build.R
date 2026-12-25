@@ -1,4 +1,4 @@
-# 논문용 결과 (APA) — EduMeasure 분석별 빌더 (1.1.0, 2026-12-13)
+# 논문용 결과 (APA) — EduMeasure 분석별 빌더 (2026-12-13)
 # 각 함수는 cn(번호 카운터), r(self$results), o(self$options)를 받아 list(tabs, figs, paras, refs)를 돌려준다.
 # 값은 모두 이미 채워진 결과 표(asDF)와 그래프 state에서 꺼낸다(분석을 다시 하지 않음).
 
