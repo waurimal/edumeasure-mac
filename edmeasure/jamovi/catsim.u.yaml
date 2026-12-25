@@ -82,6 +82,27 @@ children:
       name: seedFixed
       format: number
 - type: CollapseBox
+  label: 단계적 적응형 검사 (MST)
+  collapsed: true
+  stretchFactor: 1
+  children:
+  - type: LayoutBox
+    margin: large
+    children:
+    - type: CheckBox
+      name: mst
+      children:
+      - type: ComboBox
+        name: mstDesign
+        enable: (mst)
+      - type: TextBox
+        name: mstLen
+        format: number
+        enable: (mst)
+      - type: ComboBox
+        name: mstRoute
+        enable: (mst)
+- type: CollapseBox
   label: 논문용 결과 (APA)
   collapsed: true
   stretchFactor: 1

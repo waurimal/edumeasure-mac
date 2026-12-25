@@ -1,3 +1,14 @@
+# 카파: 불일치 가중치 |점수 차|^p (p = 0이면 가중하지 않은 카파, 1 = 선형, 2 = 이차)
+.wkappa <- function(a, b, p = 0) {
+    L <- sort(unique(c(a, b)))
+    O <- table(factor(a, levels = L), factor(b, levels = L))
+    E <- outer(rowSums(O), colSums(O)) / sum(O)
+    W <- abs(outer(L, L, "-"))
+    W <- if (p == 0) 1 * (W > 0) else W^p
+    if (sum(W * E) == 0) return(NA_real_)
+    1 - sum(W * O) / sum(W * E)
+}
+
 agreementClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
     "agreementClass",
     inherit = agreementBase,
@@ -25,8 +36,8 @@ agreementClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 b <- y[ok]
                 if (length(a) < 3) 
                     next
-                k1 <- try(irr::kappa2(cbind(a, b), weight = "unweighted")$value, silent = TRUE)
-                kw <- try(irr::kappa2(cbind(a, b), weight = o$weight)$value, silent = TRUE)
+                k1 <- try(.wkappa(a, b, 0), silent = TRUE)
+                kw <- try(.wkappa(a, b, if (o$weight == "equal") 1 else 2), silent = TRUE)
                 pt$addRow(rowKey = v, values = list(comp = v, n = length(a), exact = 100 * mean(a == 
                     b), adj = 100 * mean(abs(a - b) <= o$adj + 1e-09), kappa = if (inherits(k1, "try-error")) NA else k1, 
                     wkappa = if (inherits(kw, "try-error")) NA else kw, r = suppressWarnings(stats::cor(a, 
@@ -39,7 +50,7 @@ agreementClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             pt$setNote("k", paste0("기준 채점자: ", o$ref, ". 인접 일치 = 점수 차 ≤ ", 
                 o$adj, ". 가중 κ: ", if (o$weight == "equal") 
                     "선형"
-                else "이차", " 가중치. 해석(Landis & Koch, 1977): .41–.60 보통, .61–.80 상당, .81 이상 거의 완벽."))
+                else "이차", " 가중치. 해석(Landis & Koch, 1977): .21–.40 보통, .41–.60 중간 정도, .61–.80 실질적, .81 이상 거의 완전한 일치."))
             bt$setNote("d", "차이 > 0이면 비교 채점자가 더 후하게(관대화), < 0이면 더 엄격하게 채점. d = 차이 평균 / 차이 SD.")
             if (o$icc) {
                 vars <- unique(c(o$ref, comps))

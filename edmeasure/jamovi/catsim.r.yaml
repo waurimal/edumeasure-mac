@@ -82,7 +82,7 @@ items:
       title: 다수 피험자 시뮬레이션
       type: Table
       rows: 0
-      clearWith: [items, calib, startTheta, randomesque, select, estimator, seThr, maxItems, nSim, simMean, simSD, seed, fixedLen, seedFixed]
+      clearWith: [items, calib, startTheta, randomesque, select, estimator, seThr, maxItems, nSim, simMean, simSD, seed, fixedLen, seedFixed, mst, mstDesign, mstLen, mstRoute]
       columns:
         - name: method
           title: 검사
@@ -147,7 +147,74 @@ items:
       width: 650
       height: 340
       renderFun: .plotScatter
-      clearWith: [items, calib, startTheta, randomesque, select, estimator, seThr, maxItems, nSim, simMean, simSD, seed, fixedLen, seedFixed]
+      clearWith: [items, calib, startTheta, randomesque, select, estimator, seThr, maxItems, nSim, simMean, simSD, seed, fixedLen, seedFixed, mst, mstDesign, mstLen, mstRoute]
+
+    - name: mstMod
+      title: MST의 모듈 구성
+      type: Table
+      rows: 0
+      visible: (mst)
+      clearWith: [items, calib, estimator, nSim, simMean, simSD, seed, mst, mstDesign, mstLen, mstRoute]
+      columns:
+        - name: stage
+          title: 단계
+          type: integer
+        - name: mod
+          title: 모듈
+          type: text
+        - name: k
+          title: 문항 수
+          type: integer
+        - name: ma
+          title: 평균 a
+          type: number
+        - name: mb
+          title: 평균 b
+          type: number
+        - name: peak
+          title: 정보가 최대인 θ
+          type: number
+        - name: use
+          title: 이 모듈을 푼 비율 (%)
+          type: number
+          format: 'dp:1'
+
+    - name: mstPath
+      title: MST의 경로별 결과
+      type: Table
+      rows: 0
+      visible: (mst)
+      clearWith: [items, calib, estimator, nSim, simMean, simSD, seed, mst, mstDesign, mstLen, mstRoute]
+      columns:
+        - name: path
+          title: 경로
+          type: text
+        - name: n
+          title: 인원
+          type: integer
+        - name: truth
+          title: 참 능력 평균
+          type: number
+        - name: est
+          title: 추정 능력 평균
+          type: number
+        - name: se
+          title: 평균 SE
+          type: number
+          format: zto
+        - name: rmse
+          title: RMSE
+          type: number
+          format: zto
+
+    - name: mstPlot
+      title: MST 모듈의 정보함수
+      type: Image
+      width: 650
+      height: 320
+      visible: (mst)
+      renderFun: .plotMst
+      clearWith: [items, calib, estimator, nSim, simMean, simSD, seed, mst, mstDesign, mstLen, mstRoute]
 
     - name: apa
       title: 논문용 결과 (APA 양식)

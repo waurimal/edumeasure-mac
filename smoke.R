@@ -17,5 +17,7 @@ ok <- c(
     r <- cfavalid(d, f1 = sprintf("BO_%02d", 1:7), f1name = "EE", f2 = sprintf("BO_%02d", 8:12), f2name = "DP", f3 = sprintf("BO_%02d", 13:16), f3name = "PA")
     any(vapply(r$items, function(x) inherits(x, "Table") && near(x$asDF, 201.18, .01), TRUE)) },
   gst = near(gstudy(rd("ch05_nested.csv"), person = "person", facet1 = "rater", facet2 = "task", score = "score", struct1 = "p")$coef$asDF, .7109, .0005),
+  wk = near(agreement(rd("ch04_rater.csv"), ref = "rater1_score", comps = "rater2_score", weight = "squared")$pairs$asDF, .9091, .0001),
+  mst = near(do.call(catsim, list(data = rd("ch14_cat.csv"), items = sprintf("item_%03d", 1:100), mst = TRUE))$sim$asDF, .32154, .0001),
   dif = near(difanalysis(rd("ch15_dif.csv"), items = sprintf("item_%02d", 1:20), group = "gender", focal = "1")$mhtab$asDF, -1.86, .01))
 cat("SMOKE", paste(names(ok), ok, collapse = " "), if (all(ok)) "SMOKE_OK" else "SMOKE_FAILED", "\n")

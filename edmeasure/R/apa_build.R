@@ -14,11 +14,11 @@
 .apaF3z <- function(v) .apaNum(v, 3, FALSE)
 .apaKappaWord <- function(k) {   # Landis & Koch (1977)
     if (is.na(k)) return("")
-    if (k < 0) "일치가 우연 수준보다 낮은" else if (k <= .20) "약한(slight)" else if (k <= .40) "낮은(fair)" else if (k <= .60) "보통(moderate)"
-    else if (k <= .80) "상당한(substantial)" else "거의 완벽한(almost perfect)"
+    if (k < 0) "일치가 우연 수준보다 낮은" else if (k <= .20) "미약한(slight)" else if (k <= .40) "보통(fair)" else if (k <= .60) "중간 정도의(moderate)"
+    else if (k <= .80) "실질적(substantial)" else "거의 완전한(almost perfect)"
 }
 .apaIccWord <- function(x) {     # Koo & Li (2016)
-    if (is.na(x)) return("") else if (x < .50) "낮은(poor)" else if (x < .75) "보통(moderate)" else if (x < .90) "좋은(good)" else "매우 좋은(excellent)"
+    if (is.na(x)) return("") else if (x < .50) "불량한(poor)" else if (x < .75) "보통(moderate)" else if (x < .90) "양호한(good)" else "우수한(excellent)"
 }
 .apaTri <- function(tb) { d <- .apaDF(tb); if (is.null(d)) return(list()); cs <- names(d)[-1]
     setNames(rep(list(function(v) { x <- suppressWarnings(as.numeric(as.character(v))); ifelse(is.na(x), "", .apaN(x, 2, FALSE)) }), length(cs)), cs) }
@@ -312,6 +312,16 @@
         .apaN(c1$se, 3, FALSE), ", 참 능력과의 상관 <i>r</i> = ", .apaN(c1$r, 3, FALSE), ", RMSE = ", .apaN(c1$rmse, 3, FALSE), "로 나타났다",
         if (nrow(sm) > 1) paste0(". 같은 피험자에게 ", .apaEsc(sm$method[2]), "을 실시한 경우 <i>r</i> = ", .apaN(sm$r[2], 3, FALSE), ", RMSE = ", .apaN(sm$rmse[2], 3, FALSE),
             "로, CAT가 ", if (c1$items <= sm$items[2]) "같거나 적은 문항으로 " else "", if (c1$rmse < sm$rmse[2]) "더 정확하게 측정하였다." else "정확도에서 앞서지 않았다.") else "."))
+    mr <- which(grepl("^MST", sm$method))
+    if (length(mr) == 1 && isTRUE(o$mst)) {
+        refs <- c(refs, "yanMst")
+        mo <- .apaDF(r$mstMod)
+        .apaAdd(E, .apaTab(cn, r$mstMod, paste0(.apaEsc(sm$method[mr]), "의 모듈 구성"), header = list(stage = "단계", mod = "모듈", k = "문항 수", ma = "평균 <i>a</i>", mb = "평균 <i>b</i>",
+            peak = "정보 최대 θ", use = "응시 비율(%)"), fmt = list(use = .apaPct), note = "모듈 이름의 숫자는 단계, E·M·H는 쉬움·중간·어려움을 뜻한다."))
+        paras <- c(paras, paste0("같은 문항 풀에서 모듈마다 ", o$mstLen, "문항인 단계적 적응형 검사(", .apaEsc(sm$method[mr]), ")를 구성하여(", .apaTabNo(cn), "; Yan et al., 2014) 같은 응답으로 시뮬레이션하였다. 다음 모듈은 ",
+            if (o$mstRoute == "nc") "맞힌 개수로" else "잠정 능력에서의 최대 정보로", " 정하였다. ", .apaN(sm$items[mr], 0), "문항을 실시하여 평균 <i>SE</i> ", .apaN(sm$se[mr], 3, FALSE),
+            ", <i>r</i> = ", .apaN(sm$r[mr], 3, FALSE), ", RMSE = ", .apaN(sm$rmse[mr], 3, FALSE), "로 나타났다."))
+    }
     ex <- .apaDF(r$expo)
     if (!is.null(ex)) paras <- c(paras, paste0("문항 노출을 보면 최대 노출률은 ", .apaN(ex$maxr[1], 2, FALSE), "였고, 노출률 .20을 넘는 문항이 ", .apaI(ex$over[1]), "개, 한 번도 쓰이지 않은 문항이 ",
         .apaI(ex$unused[1]), "개였다. 많이 쓰인 문항은 ", .apaEsc(ex$top[1]), "였다."))
