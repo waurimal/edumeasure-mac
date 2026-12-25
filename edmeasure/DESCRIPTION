@@ -1,7 +1,7 @@
 Package: edmeasure
 Type: Package
 Title: Educational Measurement and Evaluation Tools for jamovi
-Version: 1.2.1
+Version: 1.4.0
 Author: Hyunseok Kwak
 Maintainer: Hyunseok Kwak <noreply@example.com>
 Description: Analyses used in the textbook "Educational Measurement and

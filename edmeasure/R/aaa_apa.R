@@ -184,6 +184,10 @@
 
 # 참고문헌 목록(APA) — 키는 아래 .APA_REFS
 .APA_REFS <- list(
+    bates = "Bates, D., Mächler, M., Bolker, B., &amp; Walker, S. (2015). Fitting linear mixed-effects models using lme4. <i>Journal of Statistical Software, 67</i>(1), 1–48. https://doi.org/10.18637/jss.v067.i01",
+    deboeck = "De Boeck, P., &amp; Wilson, M. (Eds.). (2004). <i>Explanatory item response models: A generalized linear and nonlinear approach</i>. Springer. https://doi.org/10.1007/978-1-4757-3990-9",
+    reckase = "Reckase, M. D. (2009). <i>Multidimensional item response theory</i>. Springer. https://doi.org/10.1007/978-0-387-89976-3",
+    reise = "Reise, S. P. (2012). The rediscovery of bifactor measurement models. <i>Multivariate Behavioral Research, 47</i>(5), 667–696. https://doi.org/10.1080/00273171.2012.715555",
     angoff = "Angoff, W. H. (1971). Scales, norms, and equivalent scores. In R. L. Thorndike (Ed.), <i>Educational measurement</i> (2nd ed., pp. 508–600). American Council on Education.",
     brennan = "Brennan, R. L. (2001). <i>Generalizability theory</i>. Springer. https://doi.org/10.1007/978-1-4757-3456-0",
     byrne = "Byrne, B. M., Shavelson, R. J., &amp; Muthén, B. (1989). Testing for the equivalence of factor covariance and mean structures: The issue of partial measurement invariance. <i>Psychological Bulletin, 105</i>(3), 456–466. https://doi.org/10.1037/0033-2909.105.3.456",

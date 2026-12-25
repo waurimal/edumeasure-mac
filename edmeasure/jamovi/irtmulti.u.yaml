@@ -1,0 +1,166 @@
+---
+title: 다차원 IRT
+name: irtmulti
+jus: '3.0'
+stage: 0
+compilerMode: tame
+children:
+- type: VariableSupplier
+  persistentItems: true
+  stretchFactor: 1
+  children:
+  - type: TargetLayoutBox
+    label: 차원 1 문항
+    children:
+    - type: VariablesListBox
+      name: f1
+      isTarget: true
+  - type: TargetLayoutBox
+    label: 차원 2 문항
+    children:
+    - type: VariablesListBox
+      name: f2
+      isTarget: true
+  - type: TargetLayoutBox
+    label: 차원 3 문항
+    children:
+    - type: VariablesListBox
+      name: f3
+      isTarget: true
+  - type: TargetLayoutBox
+    label: 차원 4 문항
+    children:
+    - type: VariablesListBox
+      name: f4
+      isTarget: true
+  - type: TargetLayoutBox
+    label: 차원 5 문항
+    children:
+    - type: VariablesListBox
+      name: f5
+      isTarget: true
+  - type: TargetLayoutBox
+    label: 그래프를 그릴 문항
+    children:
+    - type: VariablesListBox
+      name: plotItems
+      isTarget: true
+- type: CollapseBox
+  label: 모형
+  collapsed: false
+  stretchFactor: 1
+  children:
+  - type: LayoutBox
+    margin: large
+    children:
+    - type: ComboBox
+      name: structure
+    - type: ComboBox
+      name: model
+    - type: CheckBox
+      name: factorCor
+      enable: (structure:cfa)
+    - type: CheckBox
+      name: eqSlope
+      enable: (structure:cfa)
+    - type: TextBox
+      name: nfact
+      format: number
+      enable: (structure:efa)
+    - type: ComboBox
+      name: rotate
+      enable: (structure:efa)
+- type: CollapseBox
+  label: 차원 이름
+  collapsed: true
+  stretchFactor: 1
+  children:
+  - type: LayoutBox
+    margin: large
+    children:
+    - type: TextBox
+      name: f1name
+      format: string
+    - type: TextBox
+      name: f2name
+      format: string
+    - type: TextBox
+      name: f3name
+      format: string
+    - type: TextBox
+      name: f4name
+      format: string
+    - type: TextBox
+      name: f5name
+      format: string
+- type: CollapseBox
+  label: 출력
+  collapsed: false
+  stretchFactor: 1
+  children:
+  - type: LayoutBox
+    margin: large
+    children:
+    - type: CheckBox
+      name: compare
+    - type: CheckBox
+      name: m2
+    - type: CheckBox
+      name: parSE
+      enable: (structure:cfa || structure:bifactor)
+    - type: CheckBox
+      name: mdisc
+    - type: CheckBox
+      name: load
+    - type: ComboBox
+      name: thetaMethod
+- type: CollapseBox
+  label: 그래프
+  collapsed: false
+  stretchFactor: 1
+  children:
+  - type: LayoutBox
+    margin: large
+    children:
+    - type: CheckBox
+      name: plotVec
+    - type: CheckBox
+      name: plotSurf
+    - type: CheckBox
+      name: plotCont
+    - type: CheckBox
+      name: plotInfo
+    - type: CheckBox
+      name: plotTinfo
+    - type: CheckBox
+      name: plotTse
+    - type: CheckBox
+      name: plotTscore
+- type: CollapseBox
+  label: 저장
+  collapsed: true
+  stretchFactor: 1
+  children:
+  - type: LayoutBox
+    margin: large
+    children:
+    - type: Output
+      name: thetaOut
+    - type: Output
+      name: seOut
+- type: CollapseBox
+  label: 논문용 결과 (APA)
+  collapsed: true
+  stretchFactor: 1
+  children:
+  - type: LayoutBox
+    margin: large
+    children:
+    - type: CheckBox
+      name: apaOut
+      children:
+      - type: TextBox
+        name: apaNum
+        format: number
+        enable: (apaOut)
+...

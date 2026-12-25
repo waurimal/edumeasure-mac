@@ -3,14 +3,14 @@ name:  gstudy
 title: G 연구·D 연구 (일반화가능도 이론)
 menuGroup: EduMeasure
 
-version: '1.0.0'
+version: '1.3.0'
 jas: '1.2'
 
 description:
     main: >-
-        측정 대상(p)과 1~2개 국면(채점자 r, 과제 t)이 모두 교차된 무선 설계에서
-        lme4로 분산성분을 추정하고(G 연구), 국면 수준 수를 바꾸었을 때의
-        G계수·Φ계수를 계산한다(D 연구). 자료는 한 행에 점수 하나가 있는 긴 형식이다.
+        측정 대상(p)과 1~3개 국면(채점자, 과제, 시기 등)의 분산성분을 lme4로 추정하고(G 연구), 국면 수준 수를
+        바꾸었을 때의 G계수·Φ계수를 계산한다(D 연구). 국면마다 교차·내재와 무선·고정을 정할 수 있다.
+        자료는 한 행에 점수 하나가 있는 긴 형식이다.
     R:
         dontrun: true
         usage: |
@@ -39,25 +39,117 @@ options:
       suggested: [nominal]
       permitted: [factor, numeric]
 
+    - name: facet3
+      title: "국면 3 (예: 시기, 선택)"
+      type: Variable
+      default: null
+      suggested: [nominal]
+      permitted: [factor, numeric]
+
     - name: score
       title: 점수
       type: Variable
       suggested: [continuous]
       permitted: [numeric]
 
-    - name: max1
-      title: 국면 1 최대 수준 수
-      type: Integer
-      min: 1
-      max: 30
-      default: 5
+    - name: struct1
+      title: 국면 1의 구조
+      type: List
+      options:
+        - title: 교차
+          name: crossed
+        - title: 측정 대상에 내재
+          name: p
+        - title: 국면 2에 내재
+          name: f2
+        - title: 국면 3에 내재
+          name: f3
+        - title: 측정 대상 × 국면 2에 내재
+          name: pf2
+        - title: 측정 대상 × 국면 3에 내재
+          name: pf3
+      default: crossed
 
-    - name: max2
-      title: 국면 2 최대 수준 수
-      type: Integer
-      min: 1
-      max: 30
-      default: 5
+    - name: fixed1
+      title: 국면 1 고정
+      type: Bool
+      default: false
+
+    - name: struct2
+      title: 국면 2의 구조
+      type: List
+      options:
+        - title: 교차
+          name: crossed
+        - title: 측정 대상에 내재
+          name: p
+        - title: 국면 1에 내재
+          name: f1
+        - title: 국면 3에 내재
+          name: f3
+        - title: 측정 대상 × 국면 1에 내재
+          name: pf1
+        - title: 측정 대상 × 국면 3에 내재
+          name: pf3
+      default: crossed
+
+    - name: fixed2
+      title: 국면 2 고정
+      type: Bool
+      default: false
+
+    - name: struct3
+      title: 국면 3의 구조
+      type: List
+      options:
+        - title: 교차
+          name: crossed
+        - title: 측정 대상에 내재
+          name: p
+        - title: 국면 1에 내재
+          name: f1
+        - title: 국면 2에 내재
+          name: f2
+        - title: 측정 대상 × 국면 1에 내재
+          name: pf1
+        - title: 측정 대상 × 국면 2에 내재
+          name: pf2
+      default: crossed
+
+    - name: fixed3
+      title: 국면 3 고정
+      type: Bool
+      default: false
+
+    - name: lev1
+      title: "국면 1 수준 수 (예: 1:5 또는 10, 20, 30)"
+      type: String
+      default: "1:5"
+
+    - name: lev2
+      title: "국면 2 수준 수 (예: 1:5 또는 10, 20, 30)"
+      type: String
+      default: "1:5"
+
+    - name: lev3
+      title: "국면 3 수준 수 (예: 1:5 또는 10, 20, 30)"
+      type: String
+      default: "1:3"
+
+    - name: cond
+      title: "지정 조건: 국면 순서대로 수준 수 (예: 2, 5)"
+      type: String
+      default: ""
+
+    - name: coefType
+      title: 그래프와 목표에 쓸 계수
+      type: List
+      options:
+        - title: G계수 (상대적 결정)
+          name: g
+        - title: Φ계수 (절대적 결정)
+          name: phi
+      default: g
 
     - name: target
       title: 목표 계수
@@ -71,10 +163,25 @@ options:
       type: Bool
       default: true
 
+    - name: detail
+      title: 오차 분산의 계산 과정
+      type: Bool
+      default: false
+
     - name: plotD
       title: D 연구 그래프
       type: Bool
       default: true
+
+    - name: means
+      title: 국면 수준별 평균
+      type: Bool
+      default: false
+
+    - name: histP
+      title: 측정 대상별 평균의 히스토그램
+      type: Bool
+      default: false
 
     - name: apaOut
       title: 논문용 결과 (APA 표·그림·결과 기술)

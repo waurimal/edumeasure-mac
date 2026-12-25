@@ -5,11 +5,17 @@ app <- a[3]
 library(edmeasure)
 rd <- function(f) read.csv(file.path(a[2], f), fileEncoding = "UTF-8-BOM")
 near <- function(x, y, tol) any(abs(suppressWarnings(as.numeric(unlist(x))) - y) < tol, na.rm = TRUE)
+i20 <- sprintf("item_%02d", 1:20)
+des <- "p = a,b,a,b,a,b,a,b,a,b,a,b; s = 1,1,1,1,2,2,2,2,3,3,3,3"
 ok <- c(
+  mirt2 = near(irtmulti(rd("ch12_math2d.csv"), f1 = i20[c(1:8, 17:20)], f2 = i20[9:20])$comp$asDF, 18080.61, .1),
+  nlm = near(irtcompare(rd("ch11_options.csv"), items = sprintf("opt_%02d", 1:12), type = "choice", key = "2,4,1,3,2,1,4,3,3,2,4,1")$comp$asDF, 20440.31, .1),
+  lltm = near(irtexplain(rd("ch13_explain.csv"), items = i20[1:12], covs = "support", design = des)$comp$asDF, 7688.07, .1),
   irt = near(irtcompare(rd("ch10_irt_binary.csv"), items = sprintf("item_%02d", 1:20))$comp$asDF, 10817.01, .1),
   cfa = {
     d <- rd("ch08_burnout_cfa.csv")
     r <- cfavalid(d, f1 = sprintf("BO_%02d", 1:7), f1name = "EE", f2 = sprintf("BO_%02d", 8:12), f2name = "DP", f3 = sprintf("BO_%02d", 13:16), f3name = "PA")
     any(vapply(r$items, function(x) inherits(x, "Table") && near(x$asDF, 201.18, .01), TRUE)) },
-  dif = near(difanalysis(rd("ch13_dif.csv"), items = sprintf("item_%02d", 1:20), group = "gender", focal = "1")$mhtab$asDF, -1.86, .01))
+  gst = near(gstudy(rd("ch05_nested.csv"), person = "person", facet1 = "rater", facet2 = "task", score = "score", struct1 = "p")$coef$asDF, .7109, .0005),
+  dif = near(difanalysis(rd("ch15_dif.csv"), items = sprintf("item_%02d", 1:20), group = "gender", focal = "1")$mhtab$asDF, -1.86, .01))
 cat("SMOKE", paste(names(ok), ok, collapse = " "), if (all(ok)) "SMOKE_OK" else "SMOKE_FAILED", "\n")

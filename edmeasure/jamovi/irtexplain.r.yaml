@@ -1,0 +1,270 @@
+---
+name:  irtexplain
+title: 설명적 IRT
+jrs:   '1.1'
+
+items:
+    - name: mstate
+      title: ''
+      type: Image
+      visible: false
+      width: 1
+      height: 1
+      clearWith: [format, items, resp, person, item, iprops, covs, design, mRasch, mLltm, mLltmE, mLr, mLrH, mInt, mDif, difItems, est]
+
+    - name: long
+      title: "긴 형식 자료 (처음 12행)"
+      type: Table
+      rows: 0
+      visible: (longHead)
+      clearWith: [format, items, resp, person, item, iprops, covs, design, mRasch, mLltm, mLltmE, mLr, mLrH, mInt, mDif, difItems, est]
+      columns:
+        - name: person
+          title: "피험자"
+          type: text
+        - name: item
+          title: "문항"
+          type: text
+        - name: y
+          title: "응답"
+          type: integer
+
+    - name: comp
+      title: "모형 비교"
+      type: Table
+      rows: 0
+      clearWith: [format, items, resp, person, item, iprops, covs, design, mRasch, mLltm, mLltmE, mLr, mLrH, mInt, mDif, difItems, est]
+      columns:
+        - name: model
+          title: "모형"
+          type: text
+        - name: npar
+          title: "모수 수"
+          type: integer
+        - name: ll
+          title: "로그우도"
+          type: number
+        - name: aic
+          title: "AIC"
+          type: number
+        - name: bic
+          title: "BIC"
+          type: number
+        - name: base
+          title: "비교 모형"
+          superTitle: "우도비 검정"
+          type: text
+        - name: chisq
+          title: "χ²"
+          superTitle: "우도비 검정"
+          type: number
+        - name: df
+          title: "df"
+          superTitle: "우도비 검정"
+          type: integer
+        - name: p
+          title: "p"
+          superTitle: "우도비 검정"
+          type: number
+          format: zto,pvalue
+
+    - name: rand
+      title: "무선효과"
+      type: Table
+      rows: 0
+      clearWith: [format, items, resp, person, item, iprops, covs, design, mRasch, mLltm, mLltmE, mLr, mLrH, mInt, mDif, difItems, est]
+      columns:
+        - name: model
+          title: "모형"
+          type: text
+        - name: grp
+          title: "효과"
+          type: text
+        - name: var
+          title: "분산"
+          type: number
+        - name: sd
+          title: "SD"
+          type: number
+
+    - name: items
+      title: "Rasch 문항 모수"
+      type: Table
+      rows: 0
+      visible: (mRasch)
+      clearWith: [format, items, resp, person, item, iprops, covs, design, mRasch, mLltm, mLltmE, mLr, mLrH, mInt, mDif, difItems, est]
+      columns:
+        - name: item
+          title: "문항"
+          type: text
+        - name: eas
+          title: "용이도"
+          type: number
+        - name: se
+          title: "SE"
+          type: number
+        - name: dif
+          title: "난이도"
+          type: number
+        - name: pv
+          title: "정답률"
+          type: number
+          format: zto
+
+    - name: fix
+      title: "고정효과 (문항 특성·피험자 특성)"
+      type: Table
+      rows: 0
+      clearWith: [format, items, resp, person, item, iprops, covs, design, mRasch, mLltm, mLltmE, mLr, mLrH, mInt, mDif, difItems, est]
+      columns:
+        - name: model
+          title: "모형"
+          type: text
+        - name: term
+          title: "항"
+          type: text
+        - name: est
+          title: "추정값"
+          type: number
+        - name: se
+          title: "SE"
+          type: number
+        - name: z
+          title: "z"
+          type: number
+        - name: p
+          title: "p"
+          type: number
+          format: zto,pvalue
+
+    - name: cellt
+      title: "수준별 예측 용이도"
+      type: Table
+      rows: 0
+      visible: (cells)
+      clearWith: [format, items, resp, person, item, iprops, covs, design, mRasch, mLltm, mLltmE, mLr, mLrH, mInt, mDif, difItems, est]
+      columns:
+        - name: model
+          title: "모형"
+          type: text
+        - name: lev
+          title: "수준"
+          type: text
+        - name: est
+          title: "용이도 (로짓)"
+          type: number
+        - name: se
+          title: "SE"
+          type: number
+        - name: pr
+          title: "정답 확률 (θ = 0)"
+          type: number
+          format: zto
+
+    - name: dif
+      title: "차별기능문항 (문항 × 집단)"
+      type: Table
+      rows: 0
+      visible: (mDif)
+      clearWith: [format, items, resp, person, item, iprops, covs, design, mRasch, mLltm, mLltmE, mLr, mLrH, mInt, mDif, difItems, est]
+      columns:
+        - name: item
+          title: "문항"
+          type: text
+        - name: est
+          title: "용이도 차이"
+          type: number
+        - name: se
+          title: "SE"
+          type: number
+        - name: z
+          title: "z"
+          type: number
+        - name: p
+          title: "p"
+          type: number
+          format: zto,pvalue
+        - name: judge
+          title: "크기"
+          type: text
+
+    - name: wright
+      title: "피험자·문항 지도"
+      type: Image
+      width: 480
+      height: 520
+      renderFun: .plotWright
+      visible: (plotWright)
+      clearWith: [format, items, resp, person, item, iprops, covs, design, mRasch, mLltm, mLltmE, mLr, mLrH, mInt, mDif, difItems, est]
+
+    - name: lltm
+      title: "Rasch 난이도와 LLTM 예측 난이도"
+      type: Image
+      width: 460
+      height: 440
+      renderFun: .plotLltm
+      visible: (plotLltm)
+      clearWith: [format, items, resp, person, item, iprops, covs, design, mRasch, mLltm, mLltmE, mLr, mLrH, mInt, mDif, difItems, est]
+
+    - name: intp
+      title: "문항 특성 × 피험자 특성"
+      type: Image
+      width: 500
+      height: 360
+      renderFun: .plotInt
+      visible: (plotInt)
+      clearWith: [format, items, resp, person, item, iprops, covs, design, mRasch, mLltm, mLltmE, mLr, mLrH, mInt, mDif, difItems, est]
+
+    - name: difp
+      title: "문항별 집단 차이 (95% 신뢰구간)"
+      type: Image
+      width: 500
+      height: 460
+      renderFun: .plotDif
+      visible: (plotDif)
+      clearWith: [format, items, resp, person, item, iprops, covs, design, mRasch, mLltm, mLltmE, mLr, mLrH, mInt, mDif, difItems, est]
+
+    - name: apa
+      title: 논문용 결과 (APA 양식)
+      type: Group
+      visible: (apaOut)
+      items:
+        - name: tabs
+          title: ''
+          type: Html
+        - name: cap1
+          title: ''
+          type: Html
+        - name: fig1
+          title: ''
+          type: Image
+          width: 560
+          height: 420
+          renderFun: .plotApa
+        - name: note1
+          title: ''
+          type: Html
+        - name: cap2
+          title: ''
+          type: Html
+        - name: fig2
+          title: ''
+          type: Image
+          width: 560
+          height: 420
+          renderFun: .plotApa
+        - name: note2
+          title: ''
+          type: Html
+        - name: text
+          title: ''
+          type: Html
+
+    - name: thetaOut
+      title: 능력 추정값 (Rasch)
+      type: Output
+      varTitle: GLMM_theta
+      varDescription: Rasch 능력 추정값 (EduMeasure 설명적 IRT)
+      measureType: continuous
+      clearWith: [format, items, resp, person, item, iprops, covs, design, mRasch, mLltm, mLltmE, mLr, mLrH, mInt, mDif, difItems, est]
+...

@@ -1,12 +1,12 @@
 ---
 title: 교육측정 및 평가 (EduMeasure)
 name: edmeasure
-version: 1.2.1
+version: 1.4.0
 jms: '1.0'
 authors:
   - 곽현석
 maintainer: 곽현석
-date: '2026-12-24'
+date: '2026-12-25'
 type: R
 description: >-
   「교육측정 및 평가 with jamovi」 교재에서 Rj Editor의 R 코드로 하던 분석을 메뉴로 옮긴 모듈. G 연구·D 연구, CFA
@@ -20,10 +20,9 @@ analyses:
     menuGroup: EduMeasure
     menuSubgroup: 신뢰도
     menuTitle: G 연구·D 연구 (일반화가능도 이론)
-    menuSubtitle: p × r × t 교차 설계 (5장)
+    menuSubtitle: 국면 1~3개, 교차·내재, 무선·고정 (5장)
     description: >-
-      측정 대상(p)과 1~2개 국면(채점자 r, 과제 t)이 모두 교차된 무선 설계에서 lme4로 분산성분을 추정하고(G 연구), 국면
-      수준 수를 바꾸었을 때의 G계수·Φ계수를 계산한다(D 연구). 자료는 한 행에 점수 하나가 있는 긴 형식이다.
+      측정 대상(p)과 1~3개 국면(채점자, 과제, 시기 등)의 분산성분을 lme4로 추정하고(G 연구), 국면 수준 수를 바꾸었을 때의 G계수·Φ계수를 계산한다(D 연구). 국면마다 교차·내재와 무선·고정을 정할 수 있다. 자료는 한 행에 점수 하나가 있는 긴 형식이다.
   - title: 채점자 일치도
     name: agreement
     ns: edmeasure
@@ -31,7 +30,7 @@ analyses:
     menuGroup: EduMeasure
     menuSubgroup: 신뢰도
     menuTitle: 채점자 일치도
-    menuSubtitle: 일치율·가중 카파·ICC (4·15장)
+    menuSubtitle: 일치율·가중 카파·ICC (4·17장)
     description: >-
       기준 채점자(예: 교사)와 비교 채점자(예: 다른 교사, 자기평가, 동료평가)의 점수를 짝지어 정확 일치율, 인접 일치율,
       Cohen의 카파, 가중 카파, 상관, 평균 차이(관대화·엄격화 경향) 대응표본 t검정을 구하고, 전체 채점자의
@@ -43,7 +42,7 @@ analyses:
     menuGroup: EduMeasure
     menuSubgroup: 타당도
     menuTitle: CFA 타당도·측정동일성
-    menuSubtitle: AVE·CR·HTMT·ΔCFI (8·16장)
+    menuSubtitle: AVE·CR·HTMT·ΔCFI (8·18장)
     description: >-
       요인별 문항을 지정해 lavaan으로 확인적 요인분석을 실시하고, 표준화 요인부하량, AVE·CR(수렴 타당도),
       Fornell-Larcker 기준과 HTMT(판별 타당도), 1요인 모형과의 χ² 차이 검정, 집단 변수에 따른
@@ -78,7 +77,7 @@ analyses:
     menuGroup: EduMeasure
     menuSubgroup: 문항분석
     menuTitle: DIF 분석 (MH·로지스틱 회귀)
-    menuSubtitle: MH·ETS 분류·ΔR² (13·16장)
+    menuSubtitle: MH·ETS 분류·ΔR² (15·18장)
     description: >-
       이분 문항에 대해 difR로 Mantel-Haenszel DIF(공통 오즈비, MH D-DIF, ETS A/B/C 분류)와 로지스틱
       회귀 DIF(균일·비균일, Nagelkerke ΔR² 효과크기)를 함께 검정한다. 정화(purification)와 다중비교 보정을
@@ -90,11 +89,31 @@ analyses:
     menuGroup: EduMeasure
     menuSubgroup: 문항반응이론
     menuTitle: IRT 모형 비교 (mirt)
-    menuSubtitle: 1·2·3PL / PCM·GPCM·GRM (10·11장)
+    menuSubtitle: 1~4PL / RSM·PCM·GPCM·GRM·NRM / 내재 로짓 (10·11장)
     description: >-
       mirt로 이분 문항(1PL·2PL·3PL) 또는 다분 문항(PCM·GPCM·GRM) 모형을 추정해 AIC·BIC·우도비 검정으로
       비교하고, 선택한 모형의 문항 모수, 문항 적합도(S-X²), M2 적합도, 문항특성(범주반응)곡선·문항정보함수·검사정보함수와
       CSEM을 출력하며, EAP 능력 추정값과 표준오차를 새 변수로 저장한다.
+  - title: 다차원 IRT
+    name: irtmulti
+    ns: edmeasure
+    category: analyses
+    menuGroup: EduMeasure
+    menuSubgroup: 문항반응이론
+    menuTitle: 다차원 IRT
+    menuSubtitle: 보상·비보상 / Rasch·2PL·3PL·GRM / 이요인 (12장)
+    description: >-
+      차원별로 문항을 지정하거나(확인적·이요인) 차원 수만 정해(탐색적) 다차원 문항반응모형을 추정하고 일차원 모형과 비교한다.
+  - title: 설명적 IRT
+    name: irtexplain
+    ns: edmeasure
+    category: analyses
+    menuGroup: EduMeasure
+    menuSubgroup: 문항반응이론
+    menuTitle: 설명적 IRT
+    menuSubtitle: LLTM / 잠재 회귀 / 상호작용 / DIF (13장)
+    description: >-
+      Rasch 모형을 일반화 선형 혼합모형으로 보고 문항 특성과 피험자 특성으로 난이도와 능력을 설명한다.
   - title: CAT 시뮬레이션 (catR)
     name: catsim
     ns: edmeasure
@@ -102,7 +121,7 @@ analyses:
     menuGroup: EduMeasure
     menuSubgroup: 문항반응이론
     menuTitle: CAT 시뮬레이션 (catR)
-    menuSubtitle: 적응형 검사 모의 실험 (12장)
+    menuSubtitle: 적응형 검사 모의 실험 (14장)
     description: >-
       응답 자료로 문항 모수를 추정해 문항 풀을 만들고, catR로 컴퓨터 적응형 검사(CAT)를 시뮬레이션한다. 한 명의 능력 추정
       과정, 다수 가상 피험자의 정확도(상관·RMSE)와 실시 문항 수, 무선 고정형 검사와의 비교, 문항 노출률을 출력한다.
@@ -113,7 +132,7 @@ analyses:
     menuGroup: EduMeasure
     menuSubgroup: 준거설정·점수 해석
     menuTitle: 규준표·SEM 신뢰구간
-    menuSubtitle: 백분위·T점수·스테나인 (14장)
+    menuSubtitle: 백분위·T점수·스테나인 (16장)
     description: >-
       원점수마다 빈도, 누적 백분율, 백분위, z점수, T점수, 스테나인, SEM 신뢰구간을 담은 규준표를 만든다. 합격선을 넣으면
       합격·불합격 인원과 SEM 구간 안에 있어 판정이 불확실한 인원을 함께 보여 준다. z·T·백분위·스테나인은 새 변수로 저장할 수
@@ -125,7 +144,7 @@ analyses:
     menuGroup: EduMeasure
     menuSubgroup: 준거설정·점수 해석
     menuTitle: Angoff 준거설정
-    menuSubtitle: 수정된 Angoff 라운드 비교 (14장)
+    menuSubtitle: 수정된 Angoff 라운드 비교 (16장)
     description: >-
       한 행에 문항 하나, 한 열에 전문가 한 명의 판정(경계선 피험자의 정답 확률 0~1, 예/아니오 0/1, 서답형은 기대 점수)이
       들어 있는 자료로 전문가별 추천 합격선, 패널 합격선(평균·중앙값), 표준편차와 표준오차를 구한다. 라운드 변수가 있으면 라운드별로
@@ -137,7 +156,7 @@ analyses:
     menuGroup: EduMeasure
     menuSubgroup: 준거설정·점수 해석
     menuTitle: Bookmark 준거설정
-    menuSubtitle: RP 위치·책갈피 → θ (14장)
+    menuSubtitle: RP 위치·책갈피 → θ (16장)
     description: >-
       문항 모수(b, 선택 a·c)로 응답 확률(RP) 위치 θ_RP를 계산해 문항순서집(OIB) 순서를 만들고, 전문가가 꽂은 책갈피 쪽
       번호를 θ 합격선과 기대 원점수(검사특성곡선 값)로 바꾼다. 책갈피 변수는 한 행에 전문가 한 명이며, 문항 행 수보다 짧아도
@@ -149,7 +168,7 @@ analyses:
     menuGroup: EduMeasure
     menuSubgroup: 준거설정·점수 해석
     menuTitle: 내재적 준거설정 (ESS)
-    menuSubtitle: 문항 목표 수준 정렬 (14장)
+    menuSubtitle: 문항 목표 수준 정렬 (16장)
     description: >-
       Lewis & Cook(2020)의 ESS 문항 위치 방법. 문항 모수로 θ_RP 위치를 구하고, 각 문항의 위치를 후보 합격선으로
       두어 문항 목표 수준과 어긋나는 불일치 문항 수(또는 거리 합, ESS-Weight)가 가장 적은 후보를 수준 경계마다 합격선으로
@@ -161,7 +180,7 @@ analyses:
     menuGroup: EduMeasure
     menuSubgroup: 형성평가
     menuTitle: 학습 목표별 도달 분석
-    menuSubtitle: 도달률·KR-20·미도달 목표 (15장)
+    menuSubtitle: 도달률·KR-20·미도달 목표 (17장)
     description: >-
       학습 목표마다 문항을 묶어(최대 5개 목표) 학생별 맞힌 문항 수와 도달 여부를 정하고, 목표별 도달률·평균·KR-20(α),
       반(집단)별 도달률, 미도달 목표 수 분포, 문항별 정답률을 출력한다. 학생별 미도달 목표 수를 새 변수로 저장할 수 있다.
@@ -198,6 +217,18 @@ datasets:
     tags:
       - "5장"
       - "일반화가능도"
+  - name: "5장 퀴즈 12문항 (단일 국면 p × i)"
+    path: ch05_quiz.csv
+    description: "학생 40명 × 12문항, 정답 1·오답 0, 긴 형식. EduMeasure > G 연구·D 연구, 국면 1 item."
+    tags:
+      - "5장"
+      - "신뢰도"
+  - name: "5장 서술형 평가 (학생마다 다른 채점자, (r:p) × t)"
+    path: ch05_nested.csv
+    description: "학생 40명, 학생마다 다른 채점자 2명, 과제 5개, 긴 형식. EduMeasure > G 연구·D 연구, 국면 1 rater는 측정 대상에 내재."
+    tags:
+      - "5장"
+      - "신뢰도"
   - name: "06장 진로성숙도 검사 타당도"
     path: ch06_career.csv
     description: "중학생 250명, 신규 검사·기존 CMI·자기효능감·수학 성적·진로 교육 이수·1년 뒤 진로 탐색 행동. 준거·구인 타당도 실습."
@@ -240,53 +271,83 @@ datasets:
     tags:
       - "11장"
       - "문항반응이론"
-  - name: "12장 수학 문항 풀 100문항 (CAT)"
-    path: ch12_cat.csv
-    description: "500명 × 100문항(1·0). EduMeasure > CAT 시뮬레이션에 item_001~100."
+  - name: "11장 과학 선다형 12문항 선택지 번호 (명목·내재 로짓)"
+    path: ch11_options.csv
+    description: "800명, 고른 선택지 번호 opt_01~12(1~4). 정답 2,4,1,3,2,1,4,3,3,2,4,1. EduMeasure > IRT 모형 비교, 문항 유형 '선택지 번호'."
+    tags:
+      - "11장"
+      - "명목반응모형"
+  - name: "12장 수학 검사 20문항 (다차원 IRT)"
+    path: ch12_math2d.csv
+    description: "800명. 계산 item_01~08, 문제 이해 item_09~16, 둘 다 필요한 문장제 item_17~20(두 상자에 모두 넣기). EduMeasure > 다차원 IRT."
     tags:
       - "12장"
-      - "컴퓨터 적응형 검사"
-  - name: "13장 DIF 분석 (남녀 각 200명)"
-    path: ch13_dif.csv
-    description: "이분 20문항 item_01~20(+다분 poly_01~10), gender 0=남(준거)·1=여(초점). EduMeasure > DIF 분석, 초점 집단 1. item_07·item_15에 DIF."
+      - "다차원 IRT"
+  - name: "12장 학교생활 적응 척도 15문항 (이요인)"
+    path: ch12_adjust.csv
+    description: "600명, 4점 척도. 교사 관계 teacher_01~05, 친구 관계 friend_01~05, 학습 활동 study_01~05. EduMeasure > 다차원 IRT, 구조 이요인."
+    tags:
+      - "12장"
+      - "이요인 모형"
+  - name: "13장 분수 문장제 12문항 (설명적 IRT)"
+    path: ch13_explain.csv
+    description: "600명, 0/1. 홀수 문항은 글, 짝수 문항은 그림 제시, 풀이 단계 1·2·3(네 문항씩). gender 0=남·1=여, support 1=읽기 지원 대상, pre 사전 점수. EduMeasure > 설명적 IRT(넓은 형식)."
     tags:
       - "13장"
-      - "DIF"
-  - name: "14장 수학 시험 원점수 (규준표)"
-    path: ch14_scores.csv
-    description: "300명, 100점 만점 raw_score, 성별·학교급. EduMeasure > 규준표·SEM 신뢰구간."
+      - "설명적 IRT"
+  - name: "13장 분수 문장제 — 긴 형식"
+    path: ch13_explain_long.csv
+    description: "같은 자료를 한 행 = 한 응답으로 바꾼 것(7,200행). 응답 response, 피험자 id, 문항 item, 문항 특성 present·step."
+    tags:
+      - "13장"
+      - "설명적 IRT"
+  - name: "14장 수학 문항 풀 100문항 (CAT)"
+    path: ch14_cat.csv
+    description: "500명 × 100문항(1·0). EduMeasure > CAT 시뮬레이션에 item_001~100."
     tags:
       - "14장"
-      - "점수 해석"
-  - name: "14장 수정된 Angoff 판정 (5문항·전문가 5명·2라운드)"
-    path: ch14_angoff.csv
-    description: "본문 Angoff 예시. 한 행 = 문항 × 라운드, rater1~5 = 경계선 피험자 정답 확률, pvalue = 실제 정답률. EduMeasure > Angoff 준거설정(라운드 round). 합격선 2.85 → 2.86, SD 0.24 → 0.12."
-    tags:
-      - "14장"
-      - "준거설정"
-  - name: "14장 Bookmark 책갈피 (10문항·전문가 5명)"
-    path: ch14_bookmark.csv
-    description: "본문 Bookmark 예시. b = Rasch 난이도, bookmark = 전문가 5명의 책갈피 쪽(7·6·7·8·7). EduMeasure > Bookmark 준거설정(RP .67). 합격선 θ = 0.81, 기대 원점수 6.65."
-    tags:
-      - "14장"
-      - "준거설정"
-  - name: "14장 내재적 준거설정 ESS (10문항 목표 수준)"
-    path: ch14_ess.csv
-    description: "본문 ESS 예시. b = Rasch 난이도, target = 문항 목표 수준(기초·보통 이상). EduMeasure > 내재적 준거설정(ESS). θ 0.11과 0.81이 불일치 1개로 동점."
-    tags:
-      - "14장"
-      - "준거설정"
-  - name: "15장 일차함수 형성평가 (3개 반 84명)"
-    path: ch15_formative.csv
-    description: "중2 3개 반, 목표 A·B·C 각 3문항(q1~q9), 경첩 질문, 신호등 자기평가, 루브릭 교사·자기·동료. EduMeasure > 학습 목표별 도달 분석, 채점자 일치도."
+      - "컴퓨터 적응형 검사"
+  - name: "15장 DIF 분석 (남녀 각 200명)"
+    path: ch15_dif.csv
+    description: "이분 20문항 item_01~20(+다분 poly_01~10), gender 0=남(준거)·1=여(초점). EduMeasure > DIF 분석, 초점 집단 1. item_07·item_15에 DIF."
     tags:
       - "15장"
-      - "형성평가"
-  - name: "16장 회복탄력성 척도 20문항"
-    path: ch16_resilience.csv
-    description: "300명, 개인 역량 item_01~08·사회적 지지 09~14·적응적 대처 15~20, gender 0=남·1=여. 척도 개발·타당화 종합 실습(CFA 타당도)."
+      - "DIF"
+  - name: "16장 수학 시험 원점수 (규준표)"
+    path: ch16_scores.csv
+    description: "300명, 100점 만점 raw_score, 성별·학교급. EduMeasure > 규준표·SEM 신뢰구간."
     tags:
       - "16장"
+      - "점수 해석"
+  - name: "16장 수정된 Angoff 판정 (5문항·전문가 5명·2라운드)"
+    path: ch16_angoff.csv
+    description: "본문 Angoff 예시. 한 행 = 문항 × 라운드, rater1~5 = 경계선 피험자 정답 확률, pvalue = 실제 정답률. EduMeasure > Angoff 준거설정(라운드 round). 합격선 2.85 → 2.86, SD 0.24 → 0.12."
+    tags:
+      - "16장"
+      - "준거설정"
+  - name: "16장 Bookmark 책갈피 (10문항·전문가 5명)"
+    path: ch16_bookmark.csv
+    description: "본문 Bookmark 예시. b = Rasch 난이도, bookmark = 전문가 5명의 책갈피 쪽(7·6·7·8·7). EduMeasure > Bookmark 준거설정(RP .67). 합격선 θ = 0.81, 기대 원점수 6.65."
+    tags:
+      - "16장"
+      - "준거설정"
+  - name: "16장 내재적 준거설정 ESS (10문항 목표 수준)"
+    path: ch16_ess.csv
+    description: "본문 ESS 예시. b = Rasch 난이도, target = 문항 목표 수준(기초·보통 이상). EduMeasure > 내재적 준거설정(ESS). θ 0.11과 0.81이 불일치 1개로 동점."
+    tags:
+      - "16장"
+      - "준거설정"
+  - name: "17장 일차함수 형성평가 (3개 반 84명)"
+    path: ch17_formative.csv
+    description: "중2 3개 반, 목표 A·B·C 각 3문항(q1~q9), 경첩 질문, 신호등 자기평가, 루브릭 교사·자기·동료. EduMeasure > 학습 목표별 도달 분석, 채점자 일치도."
+    tags:
+      - "17장"
+      - "형성평가"
+  - name: "18장 회복탄력성 척도 20문항"
+    path: ch18_resilience.csv
+    description: "300명, 개인 역량 item_01~08·사회적 지지 09~14·적응적 대처 15~20, gender 0=남·1=여. 척도 개발·타당화 종합 실습(CFA 타당도)."
+    tags:
+      - "18장"
       - "척도 개발"
 
 ...

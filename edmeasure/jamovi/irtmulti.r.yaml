@@ -1,0 +1,321 @@
+---
+name:  irtmulti
+title: 다차원 IRT
+jrs:   '1.1'
+
+items:
+    - name: mstate
+      title: ''
+      type: Image
+      visible: false
+      width: 1
+      height: 1
+      clearWith: [f1, f2, f3, f4, f5, f1name, f2name, f3name, f4name, f5name, structure, model, factorCor, eqSlope, nfact, rotate, compare, parSE]
+
+    - name: comp
+      title: "모형 비교"
+      type: Table
+      rows: 0
+      clearWith: [f1, f2, f3, f4, f5, f1name, f2name, f3name, f4name, f5name, structure, model, factorCor, eqSlope, nfact, rotate, compare]
+      columns:
+        - name: model
+          title: "모형"
+          type: text
+        - name: npar
+          title: "모수 수"
+          type: integer
+        - name: ll
+          title: "로그우도"
+          type: number
+        - name: aic
+          title: "AIC"
+          type: number
+        - name: bic
+          title: "BIC"
+          type: number
+        - name: sabic
+          title: "SABIC"
+          type: number
+        - name: chisq
+          title: "χ²"
+          superTitle: "앞 모형과 우도비 검정"
+          type: number
+        - name: df
+          title: "df"
+          superTitle: "앞 모형과 우도비 검정"
+          type: integer
+        - name: p
+          title: "p"
+          superTitle: "앞 모형과 우도비 검정"
+          type: number
+          format: zto,pvalue
+
+    - name: m2tab
+      title: "모형 적합도"
+      type: Table
+      rows: 0
+      visible: (m2)
+      clearWith: [f1, f2, f3, f4, f5, f1name, f2name, f3name, f4name, f5name, structure, model, factorCor, eqSlope, nfact, rotate, compare]
+      columns:
+        - name: model
+          title: "모형"
+          type: text
+        - name: stat
+          title: "통계량"
+          type: number
+        - name: df
+          title: "df"
+          type: integer
+        - name: p
+          title: "p"
+          type: number
+          format: zto,pvalue
+        - name: rmsea
+          title: "RMSEA"
+          type: number
+          format: zto
+        - name: srmsr
+          title: "SRMSR"
+          type: number
+          format: zto
+        - name: cfi
+          title: "CFI"
+          type: number
+          format: zto
+        - name: tli
+          title: "TLI"
+          type: number
+          format: zto
+
+    - name: pars
+      title: "문항 모수 (기울기·절편)"
+      type: Table
+      rows: 0
+      clearWith: [f1, f2, f3, f4, f5, f1name, f2name, f3name, f4name, f5name, structure, model, factorCor, eqSlope, nfact, rotate, parSE]
+      columns:
+        - name: item
+          title: "문항"
+          type: text
+
+    - name: mdt
+      title: "다차원 변별도·난이도"
+      type: Table
+      rows: 0
+      visible: (mdisc)
+      clearWith: [f1, f2, f3, f4, f5, f1name, f2name, f3name, f4name, f5name, structure, model, factorCor, eqSlope, nfact, rotate]
+      columns:
+        - name: item
+          title: "문항"
+          type: text
+        - name: mdisc
+          title: "MDISC"
+          type: number
+
+    - name: loadt
+      title: "표준화 부하량"
+      type: Table
+      rows: 0
+      visible: (load)
+      clearWith: [f1, f2, f3, f4, f5, f1name, f2name, f3name, f4name, f5name, structure, model, factorCor, eqSlope, nfact, rotate]
+      columns:
+        - name: item
+          title: "문항"
+          type: text
+
+    - name: bi
+      title: "이요인 모형 지수"
+      type: Table
+      rows: 0
+      visible: (structure:bifactor)
+      clearWith: [f1, f2, f3, f4, f5, f1name, f2name, f3name, f4name, f5name, structure, model, factorCor, eqSlope, nfact, rotate]
+      columns:
+        - name: dim
+          title: "차원"
+          type: text
+        - name: ecv
+          title: "공통분산 비율(ECV)"
+          type: number
+          format: zto
+        - name: omega
+          title: "ω"
+          type: number
+          format: zto
+        - name: omegaH
+          title: "ωH"
+          type: number
+          format: zto
+
+    - name: fcor
+      title: "차원 사이의 상관"
+      type: Table
+      rows: 0
+      clearWith: [f1, f2, f3, f4, f5, f1name, f2name, f3name, f4name, f5name, structure, model, factorCor, eqSlope, nfact, rotate]
+      columns:
+        - name: dim
+          title: "차원"
+          type: text
+
+    - name: theta
+      title: "능력 추정값 요약"
+      type: Table
+      rows: 0
+      clearWith: [f1, f2, f3, f4, f5, f1name, f2name, f3name, f4name, f5name, structure, model, factorCor, eqSlope, nfact, rotate, thetaMethod]
+      columns:
+        - name: dim
+          title: "차원"
+          type: text
+        - name: n
+          title: "N"
+          type: integer
+        - name: mean
+          title: "평균"
+          type: number
+        - name: sd
+          title: "SD"
+          type: number
+        - name: min
+          title: "최소"
+          type: number
+        - name: max
+          title: "최대"
+          type: number
+        - name: mse
+          title: "평균 SE"
+          type: number
+        - name: rel
+          title: "경험적 신뢰도"
+          type: number
+          format: zto
+
+    - name: vec
+      title: "문항 벡터 그림"
+      type: Image
+      width: 480
+      height: 480
+      renderFun: .plotVec
+      visible: (plotVec)
+      clearWith: [f1, f2, f3, f4, f5, f1name, f2name, f3name, f4name, f5name, structure, model, factorCor, eqSlope, nfact, rotate]
+
+    - name: surf
+      title: "문항특성표면"
+      type: Array
+      items: (plotItems)
+      visible: (plotSurf)
+      clearWith: [f1, f2, f3, f4, f5, f1name, f2name, f3name, f4name, f5name, structure, model, factorCor, eqSlope, nfact, rotate]
+      template:
+          title: $key
+          type: Image
+          width: 480
+          height: 440
+          renderFun: .plotSurf
+          clearWith: [f1, f2, f3, f4, f5, f1name, f2name, f3name, f4name, f5name, structure, model, factorCor, eqSlope, nfact, rotate]
+
+    - name: cont
+      title: "문항특성 등고선"
+      type: Array
+      items: (plotItems)
+      visible: (plotCont)
+      clearWith: [f1, f2, f3, f4, f5, f1name, f2name, f3name, f4name, f5name, structure, model, factorCor, eqSlope, nfact, rotate]
+      template:
+          title: $key
+          type: Image
+          width: 500
+          height: 420
+          renderFun: .plotCont
+          clearWith: [f1, f2, f3, f4, f5, f1name, f2name, f3name, f4name, f5name, structure, model, factorCor, eqSlope, nfact, rotate]
+
+    - name: iinfo
+      title: "문항정보 등고선 (45° 방향)"
+      type: Array
+      items: (plotItems)
+      visible: (plotInfo)
+      clearWith: [f1, f2, f3, f4, f5, f1name, f2name, f3name, f4name, f5name, structure, model, factorCor, eqSlope, nfact, rotate]
+      template:
+          title: $key
+          type: Image
+          width: 500
+          height: 420
+          renderFun: .plotCont
+          clearWith: [f1, f2, f3, f4, f5, f1name, f2name, f3name, f4name, f5name, structure, model, factorCor, eqSlope, nfact, rotate]
+
+    - name: tinfo
+      title: "검사정보 등고선 (45° 방향)"
+      type: Image
+      width: 500
+      height: 420
+      renderFun: .plotCont
+      visible: (plotTinfo)
+      clearWith: [f1, f2, f3, f4, f5, f1name, f2name, f3name, f4name, f5name, structure, model, factorCor, eqSlope, nfact, rotate]
+
+    - name: tse
+      title: "조건부 표준오차 등고선 (45° 방향)"
+      type: Image
+      width: 500
+      height: 420
+      renderFun: .plotCont
+      visible: (plotTse)
+      clearWith: [f1, f2, f3, f4, f5, f1name, f2name, f3name, f4name, f5name, structure, model, factorCor, eqSlope, nfact, rotate]
+
+    - name: tscore
+      title: "기대 총점 등고선"
+      type: Image
+      width: 500
+      height: 420
+      renderFun: .plotCont
+      visible: (plotTscore)
+      clearWith: [f1, f2, f3, f4, f5, f1name, f2name, f3name, f4name, f5name, structure, model, factorCor, eqSlope, nfact, rotate]
+
+    - name: apa
+      title: 논문용 결과 (APA 양식)
+      type: Group
+      visible: (apaOut)
+      items:
+        - name: tabs
+          title: ''
+          type: Html
+        - name: cap1
+          title: ''
+          type: Html
+        - name: fig1
+          title: ''
+          type: Image
+          width: 560
+          height: 420
+          renderFun: .plotApa
+        - name: note1
+          title: ''
+          type: Html
+        - name: cap2
+          title: ''
+          type: Html
+        - name: fig2
+          title: ''
+          type: Image
+          width: 560
+          height: 420
+          renderFun: .plotApa
+        - name: note2
+          title: ''
+          type: Html
+        - name: text
+          title: ''
+          type: Html
+
+    - name: thetaOut
+      title: 능력 추정값 (차원별 θ)
+      type: Output
+      varTitle: MIRT_theta
+      varDescription: 차원별 능력 추정값 (EduMeasure 다차원 IRT)
+      measureType: continuous
+      initInRun: true
+      clearWith: [f1, f2, f3, f4, f5, f1name, f2name, f3name, f4name, f5name, structure, model, factorCor, eqSlope, nfact, rotate, thetaMethod]
+
+    - name: seOut
+      title: 능력 추정 표준오차
+      type: Output
+      varTitle: MIRT_SE
+      varDescription: 차원별 능력 추정 표준오차 (EduMeasure 다차원 IRT)
+      measureType: continuous
+      initInRun: true
+      clearWith: [f1, f2, f3, f4, f5, f1name, f2name, f3name, f4name, f5name, structure, model, factorCor, eqSlope, nfact, rotate, thetaMethod]
+...

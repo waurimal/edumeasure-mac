@@ -1,0 +1,139 @@
+---
+title: 설명적 IRT
+name: irtexplain
+jus: '3.0'
+stage: 0
+compilerMode: tame
+children:
+- type: VariableSupplier
+  persistentItems: true
+  stretchFactor: 1
+  children:
+  - type: TargetLayoutBox
+    label: 문항 (넓은 형식)
+    children:
+    - type: VariablesListBox
+      name: items
+      isTarget: true
+  - type: TargetLayoutBox
+    label: 피험자 특성
+    children:
+    - type: VariablesListBox
+      name: covs
+      isTarget: true
+  - type: TargetLayoutBox
+    label: 응답 (긴 형식)
+    children:
+    - type: VariablesListBox
+      name: resp
+      isTarget: true
+      maxItemCount: 1
+  - type: TargetLayoutBox
+    label: 피험자 번호 (긴 형식)
+    children:
+    - type: VariablesListBox
+      name: person
+      isTarget: true
+      maxItemCount: 1
+  - type: TargetLayoutBox
+    label: 문항 번호 (긴 형식)
+    children:
+    - type: VariablesListBox
+      name: item
+      isTarget: true
+      maxItemCount: 1
+  - type: TargetLayoutBox
+    label: 문항 특성 (긴 형식)
+    children:
+    - type: VariablesListBox
+      name: iprops
+      isTarget: true
+- type: CollapseBox
+  label: 자료
+  collapsed: false
+  stretchFactor: 1
+  children:
+  - type: LayoutBox
+    margin: large
+    children:
+    - type: ComboBox
+      name: format
+    - type: TextBox
+      name: design
+      format: string
+      width: largest
+      enable: (format:wide)
+    - type: CheckBox
+      name: longHead
+- type: CollapseBox
+  label: 모형
+  collapsed: false
+  stretchFactor: 1
+  children:
+  - type: LayoutBox
+    margin: large
+    children:
+    - type: CheckBox
+      name: mRasch
+    - type: CheckBox
+      name: mLltm
+    - type: CheckBox
+      name: mLltmE
+    - type: CheckBox
+      name: mLr
+    - type: CheckBox
+      name: mLrH
+    - type: CheckBox
+      name: mInt
+    - type: CheckBox
+      name: mDif
+    - type: TextBox
+      name: difItems
+      format: string
+      width: large
+    - type: ComboBox
+      name: est
+- type: CollapseBox
+  label: 출력·그래프
+  collapsed: false
+  stretchFactor: 1
+  children:
+  - type: LayoutBox
+    margin: large
+    children:
+    - type: CheckBox
+      name: cells
+    - type: CheckBox
+      name: plotWright
+    - type: CheckBox
+      name: plotLltm
+    - type: CheckBox
+      name: plotInt
+    - type: CheckBox
+      name: plotDif
+- type: CollapseBox
+  label: 저장
+  collapsed: true
+  stretchFactor: 1
+  children:
+  - type: LayoutBox
+    margin: large
+    children:
+    - type: Output
+      name: thetaOut
+- type: CollapseBox
+  label: 논문용 결과 (APA)
+  collapsed: true
+  stretchFactor: 1
+  children:
+  - type: LayoutBox
+    margin: large
+    children:
+    - type: CheckBox
+      name: apaOut
+      children:
+      - type: TextBox
+        name: apaNum
+        format: number
+        enable: (apaOut)
+...

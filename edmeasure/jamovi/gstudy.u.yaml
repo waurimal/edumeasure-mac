@@ -31,12 +31,43 @@ children:
       isTarget: true
       maxItemCount: 1
   - type: TargetLayoutBox
+    label: '국면 3 (예: 시기, 선택)'
+    children:
+    - type: VariablesListBox
+      name: facet3
+      isTarget: true
+      maxItemCount: 1
+  - type: TargetLayoutBox
     label: 점수
     children:
     - type: VariablesListBox
       name: score
       isTarget: true
       maxItemCount: 1
+- type: CollapseBox
+  label: 측정 설계 (교차·내재, 무선·고정)
+  collapsed: false
+  stretchFactor: 1
+  children:
+  - type: LayoutBox
+    margin: large
+    children:
+    - type: ComboBox
+      name: struct1
+    - type: CheckBox
+      name: fixed1
+    - type: ComboBox
+      name: struct2
+      enable: (facet2)
+    - type: CheckBox
+      name: fixed2
+      enable: (facet2)
+    - type: ComboBox
+      name: struct3
+      enable: (facet3)
+    - type: CheckBox
+      name: fixed3
+      enable: (facet3)
 - type: CollapseBox
   label: D 연구
   collapsed: false
@@ -46,19 +77,46 @@ children:
     margin: large
     children:
     - type: TextBox
-      name: max1
-      format: number
+      name: lev1
+      format: string
+      width: large
     - type: TextBox
-      name: max2
-      format: number
+      name: lev2
+      format: string
+      width: large
       enable: (facet2)
+    - type: TextBox
+      name: lev3
+      format: string
+      width: large
+      enable: (facet3)
+    - type: TextBox
+      name: cond
+      format: string
+      width: large
+    - type: ComboBox
+      name: coefType
     - type: TextBox
       name: target
       format: number
     - type: CheckBox
       name: showPhi
     - type: CheckBox
+      name: detail
+    - type: CheckBox
       name: plotD
+- type: CollapseBox
+  label: 자료 살펴보기
+  collapsed: true
+  stretchFactor: 1
+  children:
+  - type: LayoutBox
+    margin: large
+    children:
+    - type: CheckBox
+      name: means
+    - type: CheckBox
+      name: histP
 - type: CollapseBox
   label: 논문용 결과 (APA)
   collapsed: true

@@ -1,0 +1,235 @@
+---
+name:  irtmulti
+title: 다차원 IRT
+menuGroup: EduMeasure
+
+version: '1.0.0'
+jas: '1.2'
+
+description:
+    main: >-
+        차원별로 문항을 지정하거나(확인적·이요인) 차원 수만 정해(탐색적) mirt로 다차원 문항반응모형을 추정한다. 문항 모수, 다차원 변별도와 난이도, 표준화 부하량, 차원 사이 상관, 일차원 모형과의 비교, 차원별 능력 추정값을 출력한다.
+    R:
+        dontrun: true
+        usage: |
+            irtmulti(data, ...)
+
+options:
+    - name: data
+      type: Data
+
+    - name: f1
+      title: "차원 1 문항"
+      type: Variables
+      suggested: [nominal, ordinal, continuous]
+      permitted: [numeric, factor]
+
+    - name: f2
+      title: "차원 2 문항"
+      type: Variables
+      suggested: [nominal, ordinal, continuous]
+      permitted: [numeric, factor]
+      default: null
+
+    - name: f3
+      title: "차원 3 문항"
+      type: Variables
+      suggested: [nominal, ordinal, continuous]
+      permitted: [numeric, factor]
+      default: null
+
+    - name: f4
+      title: "차원 4 문항"
+      type: Variables
+      suggested: [nominal, ordinal, continuous]
+      permitted: [numeric, factor]
+      default: null
+
+    - name: f5
+      title: "차원 5 문항"
+      type: Variables
+      suggested: [nominal, ordinal, continuous]
+      permitted: [numeric, factor]
+      default: null
+
+    - name: f1name
+      title: "차원 1 이름"
+      type: String
+      default: F1
+
+    - name: f2name
+      title: "차원 2 이름"
+      type: String
+      default: F2
+
+    - name: f3name
+      title: "차원 3 이름"
+      type: String
+      default: F3
+
+    - name: f4name
+      title: "차원 4 이름"
+      type: String
+      default: F4
+
+    - name: f5name
+      title: "차원 5 이름"
+      type: String
+      default: F5
+
+    - name: structure
+      title: "구조"
+      type: List
+      options:
+        - title: "확인적 (차원별 문항 지정)"
+          name: cfa
+        - title: "이요인 (일반 차원 + 특수 차원)"
+          name: bifactor
+        - title: "탐색적 (차원 수만 지정)"
+          name: efa
+      default: cfa
+
+    - name: model
+      title: "문항 모형"
+      type: List
+      options:
+        - title: "2PL (0/1) · GRM (다분)"
+          name: m2pl
+        - title: "2PL (0/1) · GPCM (다분)"
+          name: gpcm
+        - title: "Rasch (0/1) · PCM (다분)"
+          name: rasch
+        - title: "3PL (0/1만)"
+          name: m3pl
+        - title: "비보상 2PL (0/1만)"
+          name: pc
+      default: m2pl
+
+    - name: factorCor
+      title: "차원 사이의 상관 추정"
+      type: Bool
+      default: true
+
+    - name: eqSlope
+      title: "한 차원에만 속한 문항의 기울기를 차원 안에서 같게"
+      type: Bool
+      default: false
+
+    - name: nfact
+      title: "차원 수 (탐색적)"
+      type: Integer
+      min: 1
+      max: 5
+      default: 2
+
+    - name: rotate
+      title: "회전 (탐색적)"
+      type: List
+      options:
+        - title: "Oblimin (사각)"
+          name: oblimin
+        - title: "Promax (사각)"
+          name: promax
+        - title: "Varimax (직교)"
+          name: varimax
+        - title: "회전 안 함"
+          name: none
+      default: oblimin
+
+    - name: compare
+      title: "일차원 모형 등과 비교"
+      type: Bool
+      default: true
+
+    - name: m2
+      title: "M2/C2 모형 적합도"
+      type: Bool
+      default: false
+
+    - name: parSE
+      title: "모수의 표준오차 (SE)"
+      type: Bool
+      default: false
+
+    - name: mdisc
+      title: "다차원 변별도·난이도 (MDISC·MDIFF)"
+      type: Bool
+      default: true
+
+    - name: load
+      title: "표준화 부하량"
+      type: Bool
+      default: true
+
+    - name: thetaMethod
+      title: "능력 추정 방법"
+      type: List
+      options:
+        - title: "EAP"
+          name: EAP
+        - title: "MAP"
+          name: MAP
+      default: EAP
+
+    - name: plotVec
+      title: "문항 벡터 그림 (첫 두 차원)"
+      type: Bool
+      default: false
+
+    - name: plotItems
+      title: "그래프를 그릴 문항"
+      type: Variables
+      suggested: [nominal, ordinal, continuous]
+      permitted: [numeric, factor]
+      default: null
+
+    - name: plotSurf
+      title: "문항특성표면 (3차원)"
+      type: Bool
+      default: true
+
+    - name: plotCont
+      title: "문항특성 등고선"
+      type: Bool
+      default: false
+
+    - name: plotInfo
+      title: "문항정보 등고선"
+      type: Bool
+      default: false
+
+    - name: plotTinfo
+      title: "검사정보 등고선"
+      type: Bool
+      default: false
+
+    - name: plotTse
+      title: "조건부 표준오차 등고선"
+      type: Bool
+      default: false
+
+    - name: plotTscore
+      title: "기대 총점 등고선"
+      type: Bool
+      default: false
+
+    - name: thetaOut
+      title: "능력 추정값 (차원별 θ)"
+      type: Output
+
+    - name: seOut
+      title: "능력 추정 표준오차"
+      type: Output
+
+    - name: apaOut
+      title: "논문용 결과 (APA 표·그림·결과 기술)"
+      type: Bool
+      default: false
+
+    - name: apaNum
+      title: "표·그림 시작 번호"
+      type: Integer
+      min: 1
+      max: 99
+      default: 1
+...

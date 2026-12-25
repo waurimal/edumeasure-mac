@@ -8,7 +8,7 @@ jas: '1.2'
 
 description:
     main: >-
-        mirt로 이분 문항(1PL·2PL·3PL) 또는 다분 문항(PCM·GPCM·GRM) 모형을 추정해
+        mirt로 이분 문항(1PL·2PL·3PL·4PL), 다분 문항(RSM·PCM·GPCM·GRM·NRM) 또는 선택지 번호(명목 반응·내재 로짓) 모형을 추정해
         AIC·BIC·우도비 검정으로 비교하고, 추정한 모형마다 문항 모수, 문항 적합도(S-X²),
         M2 적합도를 출력한다. 문항마다 문항특성(범주반응)곡선·문항정보함수를 모형별로 겹쳐
         그리고, 원하는 문항을 묶어 한 그래프에 그릴 수 있으며, 기준 모형의 검사정보함수와
@@ -26,7 +26,7 @@ options:
       title: 문항
       type: Variables
       suggested: [nominal, ordinal, continuous]
-      permitted: [numeric]
+      permitted: [numeric, factor]
 
     - name: type
       title: 문항 유형
@@ -36,6 +36,8 @@ options:
           name: dich
         - title: 다분 (리커트·부분점수)
           name: poly
+        - title: 선택지 번호 (선다형 원자료)
+          name: choice
       default: dich
 
     - name: m1pl
@@ -53,6 +55,26 @@ options:
       type: Bool
       default: true
 
+    - name: m4pl
+      title: 4PL
+      type: Bool
+      default: false
+
+    - name: par1
+      title: 1PL의 식별 방식
+      type: List
+      options:
+        - title: "Rasch: a = 1 고정, 능력 분산 추정"
+          name: rasch
+        - title: "1PL: 공통 a 추정, 능력 분산 1 고정"
+          name: onepl
+      default: rasch
+
+    - name: mrsm
+      title: RSM (평정척도모형)
+      type: Bool
+      default: false
+
     - name: mpcm
       title: PCM
       type: Bool
@@ -68,6 +90,31 @@ options:
       type: Bool
       default: true
 
+    - name: mnrm
+      title: NRM (명목반응모형)
+      type: Bool
+      default: false
+
+    - name: mcnrm
+      title: NRM (명목반응모형)
+      type: Bool
+      default: true
+
+    - name: mc2
+      title: 2PL 내재 로짓 (2PL-NLM)
+      type: Bool
+      default: true
+
+    - name: mc3
+      title: 3PL 내재 로짓 (3PL-NLM)
+      type: Bool
+      default: false
+
+    - name: key
+      title: "정답 번호 (문항 순서대로, 예: 1,1,3,4)"
+      type: String
+      default: ""
+
     - name: report
       title: 기준 모형 (능력 추정·검사정보·묶음 그래프)
       type: List
@@ -76,13 +123,29 @@ options:
           name: bic
         - title: AIC가 가장 작은 모형
           name: aic
-        - title: 1PL / PCM
+        - title: 1PL / PCM / 선택지 NRM
           name: first
-        - title: 2PL / GPCM
+        - title: 2PL / GPCM / 2PL-NLM
           name: second
-        - title: 3PL / GRM
+        - title: 3PL / GRM / 3PL-NLM
           name: third
+        - title: 4PL / RSM
+          name: fourth
+        - title: 다분 NRM
+          name: fifth
       default: bic
+
+    - name: moreIC
+      title: SABIC·HQ도 표시
+      type: Bool
+      default: false
+
+    - name: ncycles
+      title: 최대 반복 수 (EM)
+      type: Integer
+      min: 100
+      max: 10000
+      default: 500
 
     - name: parSE
       title: 모수의 표준오차 (SE)
@@ -99,6 +162,11 @@ options:
       type: Bool
       default: false
 
+    - name: itemfit2
+      title: G²·Zh (기준 모형)
+      type: Bool
+      default: false
+
     - name: m2
       title: M2 모형 적합도
       type: Bool
@@ -111,6 +179,11 @@ options:
 
     - name: plotInfo
       title: 문항별 문항정보함수
+      type: Bool
+      default: false
+
+    - name: plotEmp
+      title: 관찰 비율과 모형 곡선 비교 (기준 모형)
       type: Bool
       default: false
 
@@ -160,12 +233,57 @@ options:
       type: Bool
       default: true
 
+    - name: thetaMethod
+      title: 능력 추정 방법
+      type: List
+      options:
+        - title: "EAP (기대 사후)"
+          name: EAP
+        - title: "MAP (최대 사후)"
+          name: MAP
+        - title: "ML (최대우도)"
+          name: ML
+        - title: "WLE (가중우도)"
+          name: WLE
+      default: EAP
+
+    - name: thetaCmp
+      title: 네 방법의 추정값 비교
+      type: Bool
+      default: false
+
+    - name: plotTheta
+      title: 추정 방법 비교 산점도
+      type: Bool
+      default: false
+
+    - name: pfit
+      title: 피험자 적합도 (Zh·Infit·Outfit)
+      type: Bool
+      default: false
+
+    - name: pfitCut
+      title: 부적합으로 볼 Zh 기준 (이보다 작으면)
+      type: Number
+      min: -5
+      max: 0
+      default: -2
+
+    - name: plotPfit
+      title: Zh 분포 그래프
+      type: Bool
+      default: false
+
     - name: thetaOut
-      title: 능력 추정값 (EAP θ)
+      title: 능력 추정값 (θ)
       type: Output
 
     - name: seOut
       title: 능력 추정 표준오차
+      type: Output
+
+    - name: zhOut
+      title: 피험자 적합도 (Zh)
       type: Output
 
     - name: apaOut

@@ -8,7 +8,7 @@ items:
       title: 모형 비교
       type: Table
       rows: 0
-      clearWith: [items, type, m1pl, m2pl, m3pl, mpcm, mgpcm, mgrm]
+      clearWith: [items, type, m1pl, m2pl, m3pl, mpcm, mgpcm, mgrm, m4pl, par1, mrsm, mnrm, mcnrm, mc2, mc3, key, ncycles]
       columns:
         - name: model
           title: 모형
@@ -25,6 +25,14 @@ items:
         - name: bic
           title: BIC
           type: number
+        - name: sabic
+          title: SABIC
+          type: number
+          visible: (moreIC)
+        - name: hq
+          title: HQ
+          type: number
+          visible: (moreIC)
         - name: chisq
           title: χ²
           superTitle: 앞 모형과 우도비 검정
@@ -44,7 +52,7 @@ items:
       type: Table
       rows: 0
       visible: (m2)
-      clearWith: [items, type, m1pl, m2pl, m3pl, mpcm, mgpcm, mgrm]
+      clearWith: [items, type, m1pl, m2pl, m3pl, mpcm, mgpcm, mgrm, m4pl, par1, mrsm, mnrm, mcnrm, mc2, mc3, key, ncycles]
       columns:
         - name: model
           title: 모형
@@ -79,12 +87,12 @@ items:
     - name: pars
       title: 문항 모수
       type: Array
-      clearWith: [items, type, m1pl, m2pl, m3pl, mpcm, mgpcm, mgrm, parSE]
+      clearWith: [items, type, m1pl, m2pl, m3pl, mpcm, mgpcm, mgrm, m4pl, par1, mrsm, mnrm, mcnrm, mc2, mc3, key, ncycles, parSE]
       template:
           title: 문항 모수 — $key
           type: Table
           rows: 0
-          clearWith: [items, type, m1pl, m2pl, m3pl, mpcm, mgpcm, mgrm, parSE]
+          clearWith: [items, type, m1pl, m2pl, m3pl, mpcm, mgpcm, mgrm, m4pl, par1, mrsm, mnrm, mcnrm, mc2, mc3, key, ncycles, parSE]
           columns:
             - name: item
               title: 문항
@@ -95,7 +103,7 @@ items:
       type: Table
       rows: 0
       visible: (infit)
-      clearWith: [items, type, m1pl, mpcm]
+      clearWith: [items, type, m1pl, mpcm, par1, ncycles]
       columns:
         - name: item
           title: 문항
@@ -120,12 +128,12 @@ items:
       title: 문항 적합도 (S-X²)
       type: Array
       visible: (itemfit)
-      clearWith: [items, type, m1pl, m2pl, m3pl, mpcm, mgpcm, mgrm]
+      clearWith: [items, type, m1pl, m2pl, m3pl, mpcm, mgpcm, mgrm, m4pl, par1, mrsm, mnrm, mcnrm, mc2, mc3, key, ncycles]
       template:
           title: 문항 적합도 (S-X²) — $key
           type: Table
           rows: 0
-          clearWith: [items, type, m1pl, m2pl, m3pl, mpcm, mgpcm, mgrm]
+          clearWith: [items, type, m1pl, m2pl, m3pl, mpcm, mgpcm, mgrm, m4pl, par1, mrsm, mnrm, mcnrm, mc2, mc3, key, ncycles]
           columns:
             - name: item
               title: 문항
@@ -145,11 +153,39 @@ items:
               type: number
               format: zto,pvalue
 
+    - name: ifit2
+      title: 문항 적합도 (G²·Zh)
+      type: Table
+      rows: 0
+      visible: (itemfit2)
+      clearWith: [items, type, m1pl, m2pl, m3pl, mpcm, mgpcm, mgrm, m4pl, par1, mrsm, mnrm, mcnrm, mc2, mc3, key, ncycles, report]
+      columns:
+        - name: item
+          title: "문항"
+          type: text
+        - name: g2
+          title: "G²"
+          type: number
+        - name: df
+          title: "df"
+          type: integer
+        - name: rmsea
+          title: "RMSEA"
+          type: number
+          format: zto
+        - name: p
+          title: "p"
+          type: number
+          format: zto,pvalue
+        - name: zh
+          title: "Zh"
+          type: number
+
     - name: theta
       title: 능력 추정값(EAP) 요약
       type: Table
       rows: 1
-      clearWith: [items, type, m1pl, m2pl, m3pl, mpcm, mgpcm, mgrm, report]
+      clearWith: [items, type, m1pl, m2pl, m3pl, mpcm, mgpcm, mgrm, m4pl, par1, mrsm, mnrm, mcnrm, mc2, mc3, key, ncycles, report, thetaMethod]
       columns:
         - name: n
           title: N
@@ -178,59 +214,189 @@ items:
           type: number
           format: zto
 
+    - name: thcmp
+      title: 능력 추정 방법 비교
+      type: Table
+      rows: 0
+      visible: (thetaCmp)
+      clearWith: [items, type, m1pl, m2pl, m3pl, mpcm, mgpcm, mgrm, m4pl, par1, mrsm, mnrm, mcnrm, mc2, mc3, key, ncycles, report]
+      columns:
+        - name: m
+          title: "방법"
+          type: text
+        - name: n
+          title: "추정된 인원"
+          type: integer
+        - name: inf
+          title: "추정 불가 (±∞)"
+          type: integer
+        - name: mean
+          title: "평균"
+          type: number
+        - name: sd
+          title: "SD"
+          type: number
+        - name: min
+          title: "최소"
+          type: number
+        - name: max
+          title: "최대"
+          type: number
+        - name: mse
+          title: "평균 SE"
+          type: number
+        - name: r
+          title: "EAP와의 상관"
+          type: number
+          format: zto
+        - name: rmsd
+          title: "EAP와의 RMSD"
+          type: number
+          format: zto
+
+    - name: thplot
+      title: 능력 추정 방법 비교
+      type: Image
+      width: 640
+      height: 260
+      renderFun: .plotThetaCmp
+      visible: (plotTheta)
+      clearWith: [items, type, m1pl, m2pl, m3pl, mpcm, mgpcm, mgrm, m4pl, par1, mrsm, mnrm, mcnrm, mc2, mc3, key, ncycles, report]
+
+    - name: pfsum
+      title: 피험자 적합도 요약
+      type: Table
+      rows: 0
+      visible: (pfit)
+      clearWith: [items, type, m1pl, m2pl, m3pl, mpcm, mgpcm, mgrm, m4pl, par1, mrsm, mnrm, mcnrm, mc2, mc3, key, ncycles, report, pfitCut]
+      columns:
+        - name: n
+          title: "N"
+          type: integer
+        - name: mean
+          title: "Zh 평균"
+          type: number
+        - name: sd
+          title: "Zh SD"
+          type: number
+        - name: min
+          title: "최소"
+          type: number
+        - name: max
+          title: "최대"
+          type: number
+        - name: k
+          title: "기준 미만 인원"
+          type: integer
+        - name: pct
+          title: "비율(%)"
+          type: number
+
+    - name: pflist
+      title: 피험자 적합도 — 부적합 응답자 (Zh가 낮은 순)
+      type: Table
+      rows: 0
+      visible: (pfit)
+      clearWith: [items, type, m1pl, m2pl, m3pl, mpcm, mgpcm, mgrm, m4pl, par1, mrsm, mnrm, mcnrm, mc2, mc3, key, ncycles, report, pfitCut]
+      columns:
+        - name: row
+          title: "행 번호"
+          type: integer
+        - name: tot
+          title: "총점"
+          type: number
+        - name: th
+          title: "θ"
+          type: number
+        - name: zh
+          title: "Zh"
+          type: number
+        - name: infit
+          title: "Infit"
+          type: number
+        - name: outfit
+          title: "Outfit"
+          type: number
+        - name: pat
+          title: "응답 (쉬운 문항 → 어려운 문항)"
+          type: text
+
+    - name: pfplot
+      title: 피험자 적합도 Zh의 분포
+      type: Image
+      width: 520
+      height: 330
+      renderFun: .plotPf
+      visible: (plotPfit)
+      clearWith: [items, type, m1pl, m2pl, m3pl, mpcm, mgpcm, mgrm, m4pl, par1, mrsm, mnrm, mcnrm, mc2, mc3, key, ncycles, report, pfitCut]
+
     - name: itemTrace
       title: 문항특성곡선
       type: Array
       items: (items)
       visible: (plotTrace)
-      clearWith: [items, type, m1pl, m2pl, m3pl, mpcm, mgpcm, mgrm, report, overlay]
+      clearWith: [items, type, m1pl, m2pl, m3pl, mpcm, mgpcm, mgrm, m4pl, par1, mrsm, mnrm, mcnrm, mc2, mc3, key, ncycles, report, overlay]
       template:
           title: $key
           type: Image
           width: 480
           height: 330
           renderFun: .plotItemTrace
-          clearWith: [items, type, m1pl, m2pl, m3pl, mpcm, mgpcm, mgrm, report, overlay]
+          clearWith: [items, type, m1pl, m2pl, m3pl, mpcm, mgpcm, mgrm, m4pl, par1, mrsm, mnrm, mcnrm, mc2, mc3, key, ncycles, report, overlay]
 
     - name: itemInfo
       title: 문항정보함수
       type: Array
       items: (items)
       visible: (plotInfo)
-      clearWith: [items, type, m1pl, m2pl, m3pl, mpcm, mgpcm, mgrm, report, overlay]
+      clearWith: [items, type, m1pl, m2pl, m3pl, mpcm, mgpcm, mgrm, m4pl, par1, mrsm, mnrm, mcnrm, mc2, mc3, key, ncycles, report, overlay]
       template:
           title: $key
           type: Image
           width: 480
           height: 330
           renderFun: .plotItemInfo
-          clearWith: [items, type, m1pl, m2pl, m3pl, mpcm, mgpcm, mgrm, report, overlay]
+          clearWith: [items, type, m1pl, m2pl, m3pl, mpcm, mgpcm, mgrm, m4pl, par1, mrsm, mnrm, mcnrm, mc2, mc3, key, ncycles, report, overlay]
+
+    - name: itemEmp
+      title: 관찰 비율과 모형 곡선
+      type: Array
+      items: (items)
+      visible: (plotEmp)
+      clearWith: [items, type, m1pl, m2pl, m3pl, mpcm, mgpcm, mgrm, m4pl, par1, mrsm, mnrm, mcnrm, mc2, mc3, key, ncycles, report]
+      template:
+          title: $key
+          type: Image
+          width: 480
+          height: 330
+          renderFun: .plotItemEmp
+          clearWith: [items, type, m1pl, m2pl, m3pl, mpcm, mgpcm, mgrm, m4pl, par1, mrsm, mnrm, mcnrm, mc2, mc3, key, ncycles, report]
 
     - name: groupTrace
       title: 묶음 문항특성곡선
       type: Array
       visible: (groupTrace)
-      clearWith: [items, type, m1pl, m2pl, m3pl, mpcm, mgpcm, mgrm, report, groupMode, groupSize, groupSpec]
+      clearWith: [items, type, m1pl, m2pl, m3pl, mpcm, mgpcm, mgrm, m4pl, par1, mrsm, mnrm, mcnrm, mc2, mc3, key, ncycles, report, groupMode, groupSize, groupSpec]
       template:
           title: $key
           type: Image
           width: 600
           height: 420
           renderFun: .plotGroupTrace
-          clearWith: [items, type, m1pl, m2pl, m3pl, mpcm, mgpcm, mgrm, report, groupMode, groupSize, groupSpec]
+          clearWith: [items, type, m1pl, m2pl, m3pl, mpcm, mgpcm, mgrm, m4pl, par1, mrsm, mnrm, mcnrm, mc2, mc3, key, ncycles, report, groupMode, groupSize, groupSpec]
 
     - name: groupInfo
       title: 묶음 문항정보함수
       type: Array
       visible: (groupInfo)
-      clearWith: [items, type, m1pl, m2pl, m3pl, mpcm, mgpcm, mgrm, report, groupMode, groupSize, groupSpec]
+      clearWith: [items, type, m1pl, m2pl, m3pl, mpcm, mgpcm, mgrm, m4pl, par1, mrsm, mnrm, mcnrm, mc2, mc3, key, ncycles, report, groupMode, groupSize, groupSpec]
       template:
           title: $key
           type: Image
           width: 600
           height: 420
           renderFun: .plotGroupInfo
-          clearWith: [items, type, m1pl, m2pl, m3pl, mpcm, mgpcm, mgrm, report, groupMode, groupSize, groupSpec]
+          clearWith: [items, type, m1pl, m2pl, m3pl, mpcm, mgpcm, mgrm, m4pl, par1, mrsm, mnrm, mcnrm, mc2, mc3, key, ncycles, report, groupMode, groupSize, groupSpec]
 
     - name: tif
       title: 검사정보함수와 조건부 측정의 표준오차(CSEM)
@@ -239,7 +405,7 @@ items:
       height: 400
       renderFun: .plotTif
       visible: (plotTif)
-      clearWith: [items, type, m1pl, m2pl, m3pl, mpcm, mgpcm, mgrm, report]
+      clearWith: [items, type, m1pl, m2pl, m3pl, mpcm, mgpcm, mgrm, m4pl, par1, mrsm, mnrm, mcnrm, mc2, mc3, key, ncycles, report]
 
     - name: apa
       title: 논문용 결과 (APA 양식)
@@ -278,18 +444,26 @@ items:
           type: Html
 
     - name: thetaOut
-      title: 능력 추정값 (EAP θ)
+      title: 능력 추정값 (θ)
       type: Output
       varTitle: IRT_theta
-      varDescription: EAP 능력 추정값 (EduMeasure IRT 모형 비교)
+      varDescription: 능력 추정값 (EduMeasure IRT 모형 비교)
       measureType: continuous
-      clearWith: [items, type, m1pl, m2pl, m3pl, mpcm, mgpcm, mgrm, report]
+      clearWith: [items, type, m1pl, m2pl, m3pl, mpcm, mgpcm, mgrm, m4pl, par1, mrsm, mnrm, mcnrm, mc2, mc3, key, ncycles, report, thetaMethod]
 
     - name: seOut
       title: 능력 추정 표준오차
       type: Output
       varTitle: IRT_theta_SE
-      varDescription: EAP 능력 추정값의 표준오차
+      varDescription: 능력 추정값의 표준오차
       measureType: continuous
-      clearWith: [items, type, m1pl, m2pl, m3pl, mpcm, mgpcm, mgrm, report]
+      clearWith: [items, type, m1pl, m2pl, m3pl, mpcm, mgpcm, mgrm, m4pl, par1, mrsm, mnrm, mcnrm, mc2, mc3, key, ncycles, report, thetaMethod]
+
+    - name: zhOut
+      title: 피험자 적합도 (Zh)
+      type: Output
+      varTitle: IRT_Zh
+      varDescription: 피험자 적합도 Zh (EduMeasure IRT 모형 비교)
+      measureType: continuous
+      clearWith: [items, type, m1pl, m2pl, m3pl, mpcm, mgpcm, mgrm, m4pl, par1, mrsm, mnrm, mcnrm, mc2, mc3, key, ncycles, report]
 ...

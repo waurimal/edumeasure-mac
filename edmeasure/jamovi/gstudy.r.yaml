@@ -4,11 +4,57 @@ title: G 연구·D 연구
 jrs:   '1.1'
 
 items:
+    - name: design
+      title: 측정 설계
+      type: Table
+      rows: 0
+      clearWith: [person, facet1, facet2, facet3, score, struct1, struct2, struct3, fixed1, fixed2, fixed3]
+      columns:
+        - name: role
+          title: 구분
+          type: text
+        - name: name
+          title: 변수
+          type: text
+        - name: sym
+          title: 기호
+          type: text
+        - name: kind
+          title: 무선·고정
+          type: text
+        - name: struct
+          title: 구조
+          type: text
+        - name: n
+          title: 수준 수
+          type: integer
+
     - name: vc
       title: 분산성분 (G 연구)
       type: Table
       rows: 0
-      clearWith: [person, facet1, facet2, score]
+      clearWith: [person, facet1, facet2, facet3, score, struct1, struct2, struct3, fixed1, fixed2, fixed3]
+      columns:
+        - name: source
+          title: 분산원
+          type: text
+        - name: var
+          title: 분산성분
+          type: number
+        - name: sd
+          title: 표준편차
+          type: number
+        - name: pct
+          title: 기여율(%)
+          type: number
+          format: zto
+
+    - name: vcFixed
+      title: 고정 국면을 반영한 분산성분
+      type: Table
+      rows: 0
+      visible: false
+      clearWith: [person, facet1, facet2, facet3, score, struct1, struct2, struct3, fixed1, fixed2, fixed3]
       columns:
         - name: source
           title: 분산원
@@ -22,11 +68,14 @@ items:
           format: zto
 
     - name: coef
-      title: 현재 설계의 신뢰도 계수
+      title: 신뢰도 계수
       type: Table
-      rows: 1
-      clearWith: [person, facet1, facet2, score]
+      rows: 0
+      clearWith: [person, facet1, facet2, facet3, score, struct1, struct2, struct3, fixed1, fixed2, fixed3, cond]
       columns:
+        - name: cond
+          title: 조건
+          type: text
         - name: np
           title: 측정 대상 수
           type: integer
@@ -37,6 +86,10 @@ items:
           title: 국면 2 수준
           type: integer
           visible: (facet2)
+        - name: n3
+          title: 국면 3 수준
+          type: integer
+          visible: (facet3)
         - name: relErr
           title: 상대오차 분산
           type: number
@@ -52,12 +105,39 @@ items:
           type: number
           format: zto
 
+    - name: detail
+      title: 오차 분산의 계산 과정
+      type: Table
+      rows: 0
+      visible: (detail)
+      clearWith: [person, facet1, facet2, facet3, score, struct1, struct2, struct3, fixed1, fixed2, fixed3, cond, detail]
+      columns:
+        - name: source
+          title: 분산원
+          type: text
+        - name: var
+          title: 분산성분
+          type: number
+        - name: div
+          title: 나누는 수
+          type: integer
+        - name: ratio
+          title: 나눈 값
+          type: number
+        - name: use
+          title: 들어가는 곳
+          type: text
+
     - name: dg
       title: D 연구 — G계수 (행 = 국면 1 수준 수, 열 = 국면 2 수준 수)
       type: Table
       rows: 0
-      clearWith: [person, facet1, facet2, score, max1, max2]
+      clearWith: [person, facet1, facet2, facet3, score, struct1, struct2, struct3, fixed1, fixed2, fixed3, lev1, lev2, lev3]
       columns:
+        - name: n3
+          title: 국면 3
+          type: integer
+          visible: (facet3)
         - name: n1
           title: 국면 1
           type: integer
@@ -67,8 +147,12 @@ items:
       type: Table
       rows: 0
       visible: (showPhi)
-      clearWith: [person, facet1, facet2, score, max1, max2]
+      clearWith: [person, facet1, facet2, facet3, score, struct1, struct2, struct3, fixed1, fixed2, fixed3, lev1, lev2, lev3]
       columns:
+        - name: n3
+          title: 국면 3
+          type: integer
+          visible: (facet3)
         - name: n1
           title: 국면 1
           type: integer
@@ -77,7 +161,7 @@ items:
       title: 목표 계수를 넘는 가장 경제적인 조건
       type: Table
       rows: 0
-      clearWith: [person, facet1, facet2, score, max1, max2, target]
+      clearWith: [person, facet1, facet2, facet3, score, struct1, struct2, struct3, fixed1, fixed2, fixed3, lev1, lev2, lev3, target, coefType]
       columns:
         - name: n1
           title: 국면 1 수준
@@ -86,6 +170,10 @@ items:
           title: 국면 2 수준
           type: integer
           visible: (facet2)
+        - name: n3
+          title: 국면 3 수준
+          type: integer
+          visible: (facet3)
         - name: obs
           title: 1인당 관찰 수
           type: integer
@@ -99,13 +187,46 @@ items:
           format: zto
 
     - name: plot
-      title: D 연구 — 국면 수준 수에 따른 G계수
+      title: D 연구 — 국면 수준 수에 따른 계수
       type: Image
       width: 550
       height: 380
       renderFun: .plot
       visible: (plotD)
-      clearWith: [person, facet1, facet2, score, max1, max2, target]
+      clearWith: [person, facet1, facet2, facet3, score, struct1, struct2, struct3, fixed1, fixed2, fixed3, lev1, lev2, lev3, target, coefType]
+
+    - name: means
+      title: 국면 수준별 평균
+      type: Table
+      rows: 0
+      visible: (means)
+      clearWith: [person, facet1, facet2, facet3, score, struct1, struct2, struct3, fixed1, fixed2, fixed3, means]
+      columns:
+        - name: facet
+          title: 국면
+          type: text
+          combineBelow: true
+        - name: level
+          title: 수준
+          type: text
+        - name: mean
+          title: 평균
+          type: number
+        - name: sd
+          title: 표준편차
+          type: number
+        - name: n
+          title: 점수 수
+          type: integer
+
+    - name: hist
+      title: 측정 대상별 평균의 분포
+      type: Image
+      width: 550
+      height: 380
+      renderFun: .plotHist
+      visible: (histP)
+      clearWith: [person, facet1, facet2, facet3, score, struct1, struct2, struct3, fixed1, fixed2, fixed3, histP]
 
     - name: apa
       title: 논문용 결과 (APA 양식)

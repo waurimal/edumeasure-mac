@@ -28,34 +28,39 @@
 # ================================================================ G 연구·D 연구
 .apaBuild_gstudy <- function(cn, r, o) {
     E <- new.env(); E$tabs <- list(); paras <- character(); figs <- list(); refs <- c("brennan", "shavelsonWebb")
-    vc <- .apaDF(r$vc); cf <- .apaDF(r$coef)
-    if (is.null(vc) || is.null(cf)) return(.apaOut())
-    two <- !is.null(o$facet2)
-    des <- paste0("측정 대상(p)인 ", .apaEsc(o$person), " ", .apaI(cf$np[1]), "명", if (two) ", " else "과 ", .apaEsc(o$facet1), "(r, ", .apaI(cf$n1[1]), "수준)",
-        if (two) paste0(", ", .apaEsc(o$facet2), "(t, ", .apaI(cf$n2[1]), "수준)") else "")
-    paras <- c(paras, paste0(des, if (two) "이 모두 교차된 " else "이 교차된 ", if (two) "p × r × t" else "p × r",
-        " 무선 설계로 일반화가능도 분석을 하였다(Brennan, 2001; Shavelson &amp; Webb, 1991). 분산성분은 R의 lme4 패키지로 REML 추정하였고, 음수 추정값은 0으로 두었다."))
-    if (.apaAdd(E, .apaTab(cn, r$vc, "분산성분 추정값(G 연구)", header = list(source = "분산원", var = "분산성분", pct = "비율(%)"),
-        fmt = list(var = function(v) .apaNum(v, 3), pct = .apaPct), note = "모든 국면을 무선·교차로 본 REML 추정값이다. 음수 추정값은 0으로 두었다."))) {
-        pp <- vc$pct[1]; oth <- vc[-1, , drop = FALSE]; k <- which.max(oth$pct)
+    vc <- .apaDF(r$vc); cf <- .apaDF(r$coef); ds <- .apaDF(r$design)
+    if (is.null(vc) || is.null(cf) || is.null(ds)) return(.apaOut())
+    fc <- ds[-1, , drop = FALSE]; k <- nrow(fc); fx <- fc$kind == "고정"; ns <- fc$struct != "교차"
+    des <- sub("\\..*$", "", sub("^설계: ", "", r$design$notes[["d"]]$note))
+    one <- paste0(.apaEsc(fc$name), "(", fc$sym, ", ", .gtN(fc$n), "수준", ifelse(ns, paste0(", ", fc$struct), ""), ifelse(fx, ", 고정", ""), ")")
+    paras <- c(paras, paste0("측정 대상(p)인 ", .apaEsc(o$person), " ", .apaI(cf$np[1]), "명과 국면 ", paste(one, collapse = ", "), "의 점수를 ", des, " 설계로 보고 일반화가능도 분석을 하였다(Brennan, 2001; Shavelson &amp; Webb, 1991). ",
+        "분산성분은 R의 lme4 패키지로 REML 추정하였고, 음수 추정값은 0으로 두었다."))
+    if (.apaAdd(E, .apaTab(cn, r$vc, "분산성분 추정값(G 연구)", header = list(source = "분산원", var = "분산성분", sd = "표준편차", pct = "비율(%)"),
+        fmt = list(var = function(v) .apaNum(v, 3), sd = function(v) .apaNum(v, 3), pct = .apaPct), note = paste0("설계: ", des, ". 점수 하나를 기준으로 모든 효과를 무선으로 본 REML 추정값이다. 음수 추정값은 0으로 두었다.")))) {
+        pp <- vc$pct[1]; oth <- vc[-1, , drop = FALSE]; w <- which.max(oth$pct)
         paras <- c(paras, paste0("분산성분을 추정한 결과(", .apaTabNo(cn), "), 측정 대상(p)의 분산이 전체의 ", .apaN(pp, 1), "%였다. 측정 대상 외의 분산원 가운데 가장 큰 것은 ",
-            .apaEsc(oth$source[k]), "(", .apaN(oth$pct[k], 1), "%)였다."))
+            .apaEsc(oth$source[w]), "(", .apaN(oth$pct[w], 1), "%)였다."))
     }
-    .apaAdd(E, .apaTab(cn, r$coef, "현재 설계의 일반화가능도 계수", header = list(np = "측정 대상 수", n1 = "국면 1 수준", n2 = "국면 2 수준",
-        relErr = "상대오차 분산", absErr = "절대오차 분산", g = "G계수", phi = "Φ계수"), fmt = list(relErr = function(v) .apaNum(v, 3), absErr = function(v) .apaNum(v, 3))))
-    paras <- c(paras, paste0("현재 설계에서 상대적 결정에 쓰는 G계수는 ", .apaN(cf$g[1], 2, FALSE), ", 절대적 결정에 쓰는 Φ계수는 ", .apaN(cf$phi[1], 2, FALSE), "였다(", .apaTabNo(cn), ")."))
-    .apaAdd(E, .apaTab(cn, r$dg, "D 연구: 국면 수준 수에 따른 G계수", note = if (two) "행은 국면 1, 열은 국면 2의 수준 수이다." else "행은 국면 1의 수준 수이다."))
-    if (isTRUE(o$showPhi)) .apaAdd(E, .apaTab(cn, r$dphi, "D 연구: 국면 수준 수에 따른 Φ계수"))
-    mt <- .apaDF(r$meets)
+    if (any(fx)) .apaAdd(E, .apaTab(cn, r$vcFixed, "고정 국면을 반영한 분산성분", fmt = list(var = function(v) .apaNum(v, 3), pct = .apaPct), note = "고정 국면의 수준에 걸쳐 평균한 점수를 기준으로 한 값이다."))
+    .apaAdd(E, .apaTab(cn, r$coef, "일반화가능도 계수", header = list(cond = "조건", np = "측정 대상 수", n1 = "국면 1 수준", n2 = "국면 2 수준", n3 = "국면 3 수준",
+        relErr = "상대오차 분산", absErr = "절대오차 분산", g = "G계수", phi = "Φ계수"), fmt = list(n1 = .gtNa, n2 = .gtNa, n3 = .gtNa, relErr = function(v) .apaNum(v, 3), absErr = function(v) .apaNum(v, 3))))
+    paras <- c(paras, paste0("현재 설계에서 상대적 결정에 쓰는 G계수는 ", .apaN(cf$g[1], 2, FALSE), ", 절대적 결정에 쓰는 Φ계수는 ", .apaN(cf$phi[1], 2, FALSE), "였다(", .apaTabNo(cn), ").",
+        if (any(fx)) paste0(" 고정 국면(", paste(.apaEsc(fc$name[fx]), collapse = ", "), ")에 대해서는 분석에 쓴 수준에만 이 결과를 적용할 수 있다.") else ""))
+    if (isTRUE(o$detail)) .apaAdd(E, .apaTab(cn, r$detail, "오차 분산의 계산 과정", fmt = list(var = function(v) .apaNum(v, 3), div = .gtNa, ratio = function(v) .apaNum(v, 3))))
+    dn <- paste0("행은 국면 1", if (k > 1) ", 열은 국면 2" else "", "의 수준 수이다."); nf <- list(n1 = .gtNa, n3 = .gtNa)
+    .apaAdd(E, .apaTab(cn, r$dg, "D 연구: 국면 수준 수에 따른 G계수", note = dn, fmt = nf))
+    if (isTRUE(o$showPhi)) .apaAdd(E, .apaTab(cn, r$dphi, "D 연구: 국면 수준 수에 따른 Φ계수", note = dn, fmt = nf))
+    mt <- .apaDF(r$meets); ph <- identical(o$coefType, "phi"); nm <- if (ph) "Φ계수" else "G계수"
     if (!is.null(mt)) {
-        paras <- c(paras, paste0("D 연구 결과, G계수 ", .apaN(o$target, 2, FALSE), " 이상을 얻는 가장 경제적인 조건은 ", .apaEsc(o$facet1), " ", .apaI(mt$n1[1]), "수준",
-            if (two) paste0(", ", .apaEsc(o$facet2), " ", .apaI(mt$n2[1]), "수준") else "", "(1인당 관찰 ", .apaI(mt$obs[1]), "회)으로, 이때 G계수는 ",
+        q <- vapply(seq_len(k), function(i) paste0(.apaEsc(fc$name[i]), " ", .gtN(mt[[paste0("n", i)]][1]), "수준"), "")
+        paras <- c(paras, paste0("D 연구 결과, ", nm, " ", .apaN(o$target, 2, FALSE), " 이상을 얻는 가장 경제적인 조건은 ", paste(q, collapse = ", "), "(1인당 관찰 ", .gtN(mt$obs[1]), "회)으로, 이때 G계수는 ",
             .apaN(mt$g[1], 2, FALSE), ", Φ계수는 ", .apaN(mt$phi[1], 2, FALSE), "였다."))
-    } else paras <- c(paras, paste0("D 연구에서 살펴본 범위 안에서는 G계수 ", .apaN(o$target, 2, FALSE), " 이상을 얻는 조건이 없었다."))
-    st <- .apaImgState(r$plot); if (!is.null(st)) figs[[length(figs) + 1]] <- .apaFigState(".plot", st, cn$fig(), "국면 수준 수에 따른 G계수(D 연구)",
-        note = "점선은 목표 G계수이다.")
+    } else paras <- c(paras, paste0("D 연구에서 살펴본 범위 안에서는 ", nm, " ", .apaN(o$target, 2, FALSE), " 이상을 얻는 조건이 없었다."))
+    st <- .apaImgState(r$plot); if (!is.null(st)) figs[[length(figs) + 1]] <- .apaFigState(".plot", st, cn$fig(), paste0("국면 수준 수에 따른 ", nm, "(D 연구)"),
+        note = paste0("점선은 목표 ", nm, "이다."))
     .apaOut(E$tabs, figs, paras, refs)
 }
+.gtNa <- function(v) .gtN(as.numeric(v))
 
 # ================================================================ 채점자 일치도
 .apaBuild_agreement <- function(cn, r, o) {
@@ -235,15 +240,15 @@
     cp <- .apaDF(r$comp)
     if (is.null(cp)) return(.apaOut())
     keys <- .apaRowKeys(r$comp); if (length(keys) != nrow(cp)) keys <- c("first", "second", "third")[seq_len(nrow(cp))]
-    poly <- o$type == "poly"
+    choice <- o$type == "choice"; poly <- o$type != "dich"
     rk <- switch(o$report, bic = keys[which.min(cp$bic)], aic = keys[which.min(cp$aic)], o$report)
     if (!(rk %in% keys)) rk <- keys[which.min(cp$bic)]
     nm <- as.character(cp$model[match(rk, keys)])
     thd <- .apaDF(r$theta)
-    paras <- c(paras, paste0(if (!is.null(thd)) paste0("응답자 ", .apaI(thd$n[1]), "명의 ") else "", length(o$items), "문항 ", if (poly) "다분" else "이분",
+    paras <- c(paras, paste0(if (!is.null(thd)) paste0("응답자 ", .apaI(thd$n[1]), "명의 ") else "", length(o$items), "문항 ", if (choice) "선다형" else if (poly) "다분" else "이분",
         " 응답에 ", .apaList(.apaEsc(as.character(cp$model))), " 모형을 적합하고 비교하였다. 모수는 R의 mirt 패키지(Chalmers, 2012)로 EM 알고리즘을 써서 추정하였다."))
     .apaAdd(E, .apaTab(cn, r$comp, "IRT 모형 비교", header = list(model = "모형", npar = "모수 수", ll = "로그우도", chisq = "χ²"),
-        note = if (poly) "χ²는 바로 앞 모형과의 우도비 검정이다. GRM은 PCM·GPCM과 위계 관계가 아니어서 검정하지 않았다." else "χ²는 바로 앞 모형과의 우도비 검정이다."))
+        note = if (choice) "χ²는 2PL-NLM과 3PL-NLM의 우도비 검정이다. NRM은 내재 로짓 모형과 위계 관계가 아니다." else if (poly) "χ²는 바로 앞 모형과의 우도비 검정이다. GRM은 PCM·GPCM과 위계 관계가 아니어서 검정하지 않았다." else "χ²는 바로 앞 모형과의 우도비 검정이다."))
     s <- character()
     for (i in seq_len(nrow(cp))) if (!is.na(cp$chisq[i]))
         s <- c(s, paste0(.apaEsc(cp$model[i]), " 모형은 앞 모형보다 χ²(", .apaI(cp$df[i]), ") = ", .apaN(cp$chisq[i]), ", ", .apaPtxt(cp$p[i]), "로 ",
@@ -262,11 +267,11 @@
             ", RMSEA = ", .apaN(m2$rmsea[k], 3, FALSE), ", SRMSR = ", .apaN(m2$srmsr[k], 3, FALSE), ", CFI = ", .apaN(m2$cfi[k], 3, FALSE), "였다(", .apaTabNo(cn), ")."))
     }
     pt <- try(r$pars$get(key = rk), silent = TRUE)
-    pd <- if (inherits(pt, "try-error")) NULL else .apaFromTable(pt, drop = if (poly) c("se_a", paste0("se_b", 1:20)) else character())
+    pd <- if (inherits(pt, "try-error")) NULL else .apaFromTable(pt, drop = if (poly && !(grepl("RSM|NRM|NLM", nm))) c("se_a", paste0("se_b", 1:20)) else character())
     if (!is.null(pd)) {
         hdr <- attr(pd, "header"); hdr[1] <- "문항"
         hdr <- ifelse(hdr %in% c("a", "b", "c"), paste0("<i>", hdr, "</i>"), sub("^b([0-9]+)$", "<i>b</i><sub>\\1</sub>", hdr))
-        sp <- NULL; note <- paste0("IRT 모수화(", if (poly) "<i>a</i> = 변별도, <i>b<sub>k</sub></i> = 범주 경계" else "<i>a</i> = 변별도, <i>b</i> = 난이도", if (grepl("3PL", nm)) ", <i>c</i> = 추측도" else "", "). 능력 척도는 <i>N</i>(0, 1)로 고정하였다.")
+        sp <- NULL; note <- if (grepl("RSM|NRM|NLM", nm)) (if (nm == "RSM") "<i>b</i> = 문항 위치, τ = 모든 문항에 공통인 범주 경계 간격." else if (choice && nm != "NRM") "<i>a</i>·<i>b</i> = 정답에 대한 변별도와 난이도, 이어지는 열은 오답지별 기울기(λ)와 절편(ζ)이다." else "범주별 기울기와 절편이며 문항마다 합이 0이다.") else paste0("IRT 모수화(", if (poly) "<i>a</i> = 변별도, <i>b<sub>k</sub></i> = 범주 경계" else "<i>a</i> = 변별도, <i>b</i> = 난이도", if (grepl("3PL|4PL", nm)) ", <i>c</i> = 추측도" else "", if (nm == "4PL") ", <i>d</i> = 위 점근선" else "", "). 능력 척도는 <i>N</i>(0, 1)로 고정하였다.")
         ft <- try(r$ifit$get(key = rk), silent = TRUE)
         fd <- if (isTRUE(o$itemfit) && !inherits(ft, "try-error")) .apaDF(ft) else NULL
         if (!is.null(fd)) {
@@ -280,8 +285,10 @@
             if (any(is.finite(bv))) paste0("난이도는 ", .apaRange(bv), "였다.") else "범주 경계 모수는 표와 같다.",
             if (!is.null(fd)) { bad <- as.character(fd$item[!is.na(fd$p) & fd$p < .05]); paste0(" 문항 적합도에서 ", if (length(bad)) paste0(length(bad), "개 문항(", .apaList(.apaEsc(bad)), ")이 <i>p</i> &lt; .05로 부적합 가능성이 있었다.") else "유의하게 부적합한 문항은 없었다(<i>p</i> ≥ .05).") } else ""))
     }
-    if (!is.null(thd)) paras <- c(paras, paste0("EAP 능력 추정값의 평균은 ", .apaN(thd$mean[1]), "(<i>SD</i> = ", .apaN(thd$sd[1]), "), 평균 표준오차는 ", .apaN(thd$mse[1]),
-        ", 경험적 신뢰도는 ", .apaN(thd$rel[1], 2, FALSE), ", 총점과의 상관은 ", .apaN(thd$rsum[1], 2, FALSE), "였다."))
+    if (!is.null(thd)) paras <- c(paras, paste0(o$thetaMethod, " 능력 추정값의 평균은 ", .apaN(thd$mean[1]), "(<i>SD</i> = ", .apaN(thd$sd[1]), "), 평균 표준오차는 ", .apaN(thd$mse[1]),
+        if (!is.na(thd$rel[1])) paste0(", 경험적 신뢰도는 ", .apaN(thd$rel[1], 2, FALSE)) else "", if (!is.na(thd$rsum[1])) paste0(", 총점과의 상관은 ", .apaN(thd$rsum[1], 2, FALSE)) else "", "였다."))
+    ps <- if (isTRUE(o$pfit)) .apaDF(r$pfsum) else NULL
+    if (!is.null(ps)) paras <- c(paras, paste0("피험자 적합도 Zh의 평균은 ", .apaN(ps$mean[1]), "(<i>SD</i> = ", .apaN(ps$sd[1]), ")였고, 기준(", .apaN(o$pfitCut), ") 미만으로 응답 유형이 모형과 어긋난 응답자는 ", .apaI(ps$k[1]), "명(", .apaN(ps$pct[1], 1), "%)이었다."))
     st <- .apaImgState(r$tif); if (!is.null(st)) figs[[1]] <- .apaFigState(".plotTif", st, cn$fig(), paste0("검사정보함수와 조건부 측정의 표준오차(", .apaEsc(nm), ")"),
         note = "실선은 검사정보, 파선은 조건부 표준오차(CSEM = 1/√<i>I</i>(θ))이다.")
     .apaOut(E$tabs, figs, paras, refs)
@@ -483,4 +490,69 @@
             note = "가로축은 총점 기준 능력 집단(1 = 가장 낮음)이고, 별표(*)가 정답이다.")
     }
     .apaOut(E$tabs, figs, paras, character())
+}
+
+.apaBuild_irtmulti <- function(cn, r, o) {
+    E <- new.env(); E$tabs <- list(); paras <- character(); figs <- list(); refs <- c("chalmers", "reckase")
+    cp <- .apaDF(r$comp)
+    if (is.null(cp) || !nrow(cp)) return(.apaOut())
+    last <- nrow(cp); nm <- .apaEsc(as.character(cp$model[last]))
+    paras <- c(paras, paste0(nm, " 문항반응모형을 R의 mirt 패키지(Chalmers, 2012)로 추정하였다."))
+    if (last > 1) {
+        .apaAdd(E, .apaTab(cn, r$comp, "차원 구조에 따른 모형 비교", header = list(model = "모형", npar = "모수 수", ll = "로그우도", chisq = "χ²"),
+            note = if (o$structure == "efa") "χ²는 차원이 하나 적은 모형과의 우도비 검정이다." else "χ²는 일차원 모형과의 우도비 검정이다."))
+        paras <- c(paras, paste0("모형을 비교한 결과(", .apaTabNo(cn), ") AIC는 ", .apaEsc(cp$model[which.min(cp$aic)]), ", BIC는 ", .apaEsc(cp$model[which.min(cp$bic)]), " 모형에서 가장 작았다.",
+            if (!is.na(cp$chisq[last])) paste0(" ", nm, " 모형은 ", if (o$structure == "efa") "차원이 하나 적은" else "일차원", " 모형보다 ", if (cp$p[last] < .05) "유의하게 더 적합하였다" else "유의하게 더 적합하지 않았다", ", χ²(", .apaI(cp$df[last]), ") = ", .apaN(cp$chisq[last]), ", ", .apaPtxt(cp$p[last]), ".") else ""))
+    }
+    m2 <- if (isTRUE(o$m2)) .apaDF(r$m2tab) else NULL
+    if (!is.null(m2) && any(!is.na(m2$stat))) {
+        refs <- c(refs, "maydeu"); k <- nrow(m2)
+        .apaAdd(E, .apaTab(cn, r$m2tab, "모형 적합도", header = list(model = "모형"), fmt = list(rmsea = .apaF3z, srmsr = .apaF3z, cfi = .apaF3z, tli = .apaF3z), note = "제한정보 적합도 통계량이다(Maydeu-Olivares &amp; Joe, 2014)."))
+        if (!is.na(m2$stat[k])) paras <- c(paras, paste0(nm, " 모형의 적합도는 RMSEA = ", .apaN(m2$rmsea[k], 3, FALSE), ", SRMSR = ", .apaN(m2$srmsr[k], 3, FALSE), ", CFI = ", .apaN(m2$cfi[k], 3, FALSE), "였다(", .apaTabNo(cn), ")."))
+    }
+    .apaAdd(E, .apaTab(cn, r$pars, paste0("문항 모수 추정값(", nm, ")"), note = "로짓 = Σ<i>a<sub>k</sub></i>θ<sub><i>k</i></sub> + <i>d</i>."))
+    no <- .apaTabNo(cn)
+    ld <- if (isTRUE(o$load)) .apaDF(r$loadt) else NULL
+    paras <- c(paras, paste0("문항 모수는 ", no, "와 같다.", if (!is.null(ld) && !is.null(ld$h2)) paste0(" 문항의 공통분산은 ", .apaRange(suppressWarnings(as.numeric(ld$h2))), "였다.") else ""))
+    fc <- .apaDF(r$fcor)
+    if (!is.null(fc) && o$structure != "bifactor") {
+        v <- unlist(lapply(seq_len(nrow(fc)), function(i) if (i > 1) suppressWarnings(as.numeric(unlist(fc[i, paste0("c", seq_len(i - 1))]))) else NULL))
+        if (length(v) && any(is.finite(v))) paras <- c(paras, paste0("차원 사이의 잠재 상관은 ", if (length(v) == 1) .apaN(v, 2, FALSE) else .apaRange(v), "였다."))
+    }
+    if (o$structure == "bifactor") {
+        b <- .apaDF(r$bi); refs <- c(refs, "reise")
+        if (!is.null(b)) { .apaAdd(E, .apaTab(cn, r$bi, "이요인 모형의 일반 차원과 특수 차원", note = "ECV = 공통분산 비율, ωH = 위계적 오메가(Reise, 2012)."))
+            paras <- c(paras, paste0("일반 차원은 공통분산의 ", .apaN(100 * b$ecv[1], 1), "%를 설명하였고(ECV = ", .apaN(b$ecv[1], 2, FALSE), "), 위계적 오메가는 ", .apaN(b$omegaH[1], 2, FALSE), "였다(", .apaTabNo(cn), ").")) }
+    }
+    td <- .apaDF(r$theta)
+    if (!is.null(td)) paras <- c(paras, paste0(o$thetaMethod, " 능력 추정값의 경험적 신뢰도는 ", paste0(.apaEsc(as.character(td$dim)), " ", vapply(td$rel, .apaN, "", 2, FALSE), collapse = ", "), "였다."))
+    st <- .apaImgState(r$vec); if (!is.null(st)) figs[[1]] <- .apaFigState(".plotVec", st, cn$fig(), "문항 벡터 그림", note = "화살표의 길이는 다차원 변별도, 시작점은 다차원 난이도, 방향은 문항이 가장 잘 재는 능력의 조합을 나타낸다.")
+    .apaOut(E$tabs, figs, paras, refs)
+}
+
+.apaBuild_irtexplain <- function(cn, r, o) {
+    E <- new.env(); E$tabs <- list(); paras <- character(); figs <- list(); refs <- c("deboeck", "bates")
+    cp <- .apaDF(r$comp)
+    if (is.null(cp) || !nrow(cp)) return(.apaOut())
+    paras <- c(paras, paste0("문항반응을 일반화 선형 혼합모형으로 나타낸 설명적 문항반응모형(De Boeck &amp; Wilson, 2004)을 R의 lme4 패키지(Bates et al., 2015)로 추정하였다. 비교한 모형은 ", .apaList(.apaEsc(as.character(cp$model))), "이다."))
+    .apaAdd(E, .apaTab(cn, r$comp, "설명적 문항반응모형의 비교", header = list(model = "모형", npar = "모수 수", ll = "로그우도", base = "비교 모형", chisq = "χ²"), note = "χ²는 비교 모형과의 우도비 검정이다."))
+    no <- .apaTabNo(cn)
+    s <- character()
+    for (i in seq_len(nrow(cp))) if (!is.na(cp$chisq[i])) s <- c(s, paste0(.apaEsc(cp$model[i]), " 모형과 ", .apaEsc(cp$base[i]), " 모형의 차이는 χ²(", .apaI(cp$df[i]), ") = ", .apaN(cp$chisq[i]), ", ", .apaPtxt(cp$p[i]), "였다"))
+    paras <- c(paras, paste0("AIC는 ", .apaEsc(cp$model[which.min(cp$aic)]), ", BIC는 ", .apaEsc(cp$model[which.min(cp$bic)]), " 모형에서 가장 작았다(", no, "). ", if (length(s)) paste0(paste(s, collapse = ". "), ".") else ""))
+    fx <- .apaDF(r$fix)
+    if (!is.null(fx) && nrow(fx)) {
+        .apaAdd(E, .apaTab(cn, r$fix, "문항 특성과 피험자 특성의 효과", header = list(model = "모형", term = "항"), note = "추정값은 로짓이며 양수면 정답 확률이 높아진다. 범주형 특성은 첫 수준과의 차이다."))
+        k <- fx[as.character(fx$term) != "절편" & as.character(fx$model) == as.character(utils::tail(fx$model, 1)), , drop = FALSE]
+        if (nrow(k)) paras <- c(paras, paste0(.apaEsc(k$model[1]), " 모형에서 ", paste0(.apaEsc(as.character(k$term)), "의 효과는 ", vapply(k$est, .apaN, ""), "(<i>SE</i> = ", vapply(k$se, .apaN, ""), ", ", vapply(k$p, .apaPtxt, ""), ")", collapse = ", "), "였다(", .apaTabNo(cn), ")."))
+    }
+    dd <- if (isTRUE(o$mDif)) .apaDF(r$dif) else NULL
+    if (!is.null(dd) && nrow(dd)) {
+        .apaAdd(E, .apaTab(cn, r$dif, "문항별 집단 차이", header = list(item = "문항"), note = "모든 문항의 평균 차이를 뺀 로짓 차이이다."))
+        b <- as.character(dd$item[as.character(dd$judge) != "A"])
+        paras <- c(paras, paste0("집단 차이가 B 수준 이상인 문항은 ", if (length(b)) paste0(length(b), "개(", .apaList(.apaEsc(b)), ")였다") else "없었다", "(", .apaTabNo(cn), ")."))
+    }
+    st <- .apaImgState(r$wright); if (!is.null(st)) figs[[1]] <- .apaFigState(".plotWright", st, cn$fig(), "피험자·문항 지도", note = "왼쪽은 능력 추정값의 분포, 오른쪽은 문항의 난이도이다.")
+    st <- .apaImgState(r$lltm); if (isTRUE(o$plotLltm) && !is.null(st)) figs[[length(figs) + 1]] <- .apaFigState(".plotLltm", st, cn$fig(), "Rasch 난이도와 LLTM 예측 난이도", note = "점선은 두 값이 같은 선이다.")
+    .apaOut(E$tabs, figs, paras, refs)
 }

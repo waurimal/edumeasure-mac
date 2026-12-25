@@ -37,9 +37,18 @@ children:
       - type: CheckBox
         name: m3pl
         enable: (type:dich)
+      - type: CheckBox
+        name: m4pl
+        enable: (type:dich)
+      - type: ComboBox
+        name: par1
+        enable: (type:dich)
     - type: Label
       label: 다분 모형
       children:
+      - type: CheckBox
+        name: mrsm
+        enable: (type:poly)
       - type: CheckBox
         name: mpcm
         enable: (type:poly)
@@ -49,8 +58,33 @@ children:
       - type: CheckBox
         name: mgrm
         enable: (type:poly)
+      - type: CheckBox
+        name: mnrm
+        enable: (type:poly)
+    - type: Label
+      label: 선택지 번호 모형 (선다형 원자료)
+      children:
+      - type: CheckBox
+        name: mcnrm
+        enable: (type:choice)
+      - type: CheckBox
+        name: mc2
+        enable: (type:choice)
+      - type: CheckBox
+        name: mc3
+        enable: (type:choice)
+      - type: TextBox
+        name: key
+        format: string
+        width: largest
+        enable: (type:choice)
     - type: ComboBox
       name: report
+    - type: TextBox
+      name: ncycles
+      format: number
+    - type: CheckBox
+      name: moreIC
 - type: CollapseBox
   label: 표준오차·적합도
   collapsed: false
@@ -66,7 +100,31 @@ children:
     - type: CheckBox
       name: itemfit
     - type: CheckBox
+      name: itemfit2
+    - type: CheckBox
       name: m2
+- type: CollapseBox
+  label: 능력 추정·피험자 적합도
+  collapsed: true
+  stretchFactor: 1
+  children:
+  - type: LayoutBox
+    margin: large
+    children:
+    - type: ComboBox
+      name: thetaMethod
+    - type: CheckBox
+      name: thetaCmp
+    - type: CheckBox
+      name: plotTheta
+    - type: CheckBox
+      name: pfit
+    - type: TextBox
+      name: pfitCut
+      format: number
+      enable: (pfit || plotPfit)
+    - type: CheckBox
+      name: plotPfit
 - type: CollapseBox
   label: 그래프
   collapsed: false
@@ -79,6 +137,8 @@ children:
       name: plotTrace
     - type: CheckBox
       name: plotInfo
+    - type: CheckBox
+      name: plotEmp
     - type: CheckBox
       name: overlay
       enable: (plotTrace || plotInfo)
@@ -117,6 +177,8 @@ children:
       name: thetaOut
     - type: Output
       name: seOut
+    - type: Output
+      name: zhOut
 - type: CollapseBox
   label: 논문용 결과 (APA)
   collapsed: true

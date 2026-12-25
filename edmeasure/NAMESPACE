@@ -38,3 +38,9 @@ export(masteryOptions)
 
 export(distractorClass)
 export(distractorOptions)
+
+export(irtmultiClass)
+export(irtmultiOptions)
+
+export(irtexplainClass)
+export(irtexplainOptions)

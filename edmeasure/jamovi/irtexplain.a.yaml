@@ -1,0 +1,173 @@
+---
+name:  irtexplain
+title: 설명적 IRT
+menuGroup: EduMeasure
+
+version: '1.0.0'
+jas: '1.2'
+
+description:
+    main: >-
+        0/1 응답을 일반화 선형 혼합모형(lme4 glmer)으로 분석한다. Rasch 모형, 문항 특성으로 난이도를 설명하는 LLTM, 피험자 특성으로 능력을 설명하는 잠재 회귀 Rasch 모형, 문항 특성과 피험자 특성의 상호작용, 차별기능문항 모형을 추정하고 비교한다.
+    R:
+        dontrun: true
+        usage: |
+            irtexplain(data, ...)
+
+options:
+    - name: data
+      type: Data
+
+    - name: format
+      title: "자료 형태"
+      type: List
+      options:
+        - title: "넓은 형식 (한 행 = 한 사람)"
+          name: wide
+        - title: "긴 형식 (한 행 = 한 응답)"
+          name: long
+      default: wide
+
+    - name: items
+      title: "문항 (넓은 형식)"
+      type: Variables
+      suggested: [nominal, ordinal, continuous]
+      permitted: [numeric]
+      default: null
+
+    - name: resp
+      title: "응답 0/1 (긴 형식)"
+      type: Variable
+      suggested: [nominal, ordinal, continuous]
+      permitted: [numeric, factor]
+      default: null
+
+    - name: person
+      title: "피험자 번호 (긴 형식)"
+      type: Variable
+      suggested: [nominal, ordinal, continuous]
+      permitted: [numeric, factor, id]
+      default: null
+
+    - name: item
+      title: "문항 번호 (긴 형식)"
+      type: Variable
+      suggested: [nominal, ordinal, continuous]
+      permitted: [numeric, factor]
+      default: null
+
+    - name: iprops
+      title: "문항 특성 변수 (긴 형식)"
+      type: Variables
+      suggested: [nominal, ordinal, continuous]
+      permitted: [numeric, factor]
+      default: null
+
+    - name: covs
+      title: "피험자 특성 (공변인)"
+      type: Variables
+      suggested: [nominal, ordinal, continuous]
+      permitted: [numeric, factor]
+      default: null
+
+    - name: design
+      title: "문항 특성 (예: 제시 = 글,글,그림,그림; 단계 = 1,2,1,2)"
+      type: String
+      default: ""
+
+    - name: mRasch
+      title: "Rasch 모형 (문항 고정효과)"
+      type: Bool
+      default: true
+
+    - name: mLltm
+      title: "LLTM (문항 특성으로 난이도 설명)"
+      type: Bool
+      default: true
+
+    - name: mLltmE
+      title: "오차항이 있는 LLTM"
+      type: Bool
+      default: true
+
+    - name: mLr
+      title: "잠재 회귀 Rasch (피험자 특성으로 능력 설명)"
+      type: Bool
+      default: true
+
+    - name: mLrH
+      title: "집단마다 능력 분산을 다르게 (첫 범주형 공변인)"
+      type: Bool
+      default: false
+
+    - name: mInt
+      title: "문항 특성 × 피험자 특성 상호작용"
+      type: Bool
+      default: false
+
+    - name: mDif
+      title: "차별기능문항 (문항 × 집단, 모든 문항)"
+      type: Bool
+      default: false
+
+    - name: difItems
+      title: "DIF를 따로 검정할 문항 (예: item_07, item_12)"
+      type: String
+      default: ""
+
+    - name: est
+      title: "추정 방법"
+      type: List
+      options:
+        - title: "라플라스 근사 (glmer 기본값)"
+          name: laplace
+        - title: "빠른 근사 (nAGQ = 0)"
+          name: fast
+      default: laplace
+
+    - name: longHead
+      title: "긴 형식 자료의 처음 12행"
+      type: Bool
+      default: false
+
+    - name: cells
+      title: "수준별 예측 용이도"
+      type: Bool
+      default: true
+
+    - name: plotWright
+      title: "피험자·문항 지도"
+      type: Bool
+      default: true
+
+    - name: plotLltm
+      title: "Rasch 난이도와 LLTM 예측 난이도"
+      type: Bool
+      default: false
+
+    - name: plotInt
+      title: "상호작용 그래프"
+      type: Bool
+      default: false
+
+    - name: plotDif
+      title: "DIF 그래프"
+      type: Bool
+      default: false
+
+    - name: thetaOut
+      title: "능력 추정값 (Rasch, 넓은 형식)"
+      type: Output
+
+    - name: apaOut
+      title: "논문용 결과 (APA 표·그림·결과 기술)"
+      type: Bool
+      default: false
+
+    - name: apaNum
+      title: "표·그림 시작 번호"
+      type: Integer
+      min: 1
+      max: 99
+      default: 1
+...
