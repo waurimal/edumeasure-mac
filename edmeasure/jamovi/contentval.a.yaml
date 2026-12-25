@@ -1,0 +1,83 @@
+---
+name:  contentval
+title: 내용 타당도 지수 (CVR·CVI)
+menuGroup: EduMeasure
+
+version: '1.0.0'
+jas: '1.2'
+
+description:
+    main: >-
+        한 행에 문항 하나, 한 열에 전문가 한 명의 평정이 들어 있는 자료로 문항별 내용 타당도 지수(I-CVI)와
+        우연 일치를 보정한 카파(k*), 척도 수준의 S-CVI/Ave·S-CVI/UA, 내용 타당도 비율(CVR)을 구하고
+        전문가 수에 맞는 기준과 비교한다.
+    R:
+        dontrun: true
+        usage: |
+            contentval(data, rel = c("rel1", "rel2", "rel3", "rel4", "rel5"), item = "item")
+
+options:
+    - name: data
+      type: Data
+
+    - name: rel
+      title: 관련성 평정 → CVI (전문가마다 한 변수)
+      type: Variables
+      suggested: [ordinal, continuous]
+      permitted: [numeric]
+      default: null
+
+    - name: ess
+      title: 필수성 평정 → CVR (전문가마다 한 변수)
+      type: Variables
+      suggested: [ordinal, continuous]
+      permitted: [numeric]
+      default: null
+
+    - name: item
+      title: 문항 이름 (선택)
+      type: Variable
+      default: null
+
+    - name: relMin
+      title: '관련 있음으로 볼 최저 점수 (4점 척도: 3)'
+      type: Number
+      default: 3
+
+    - name: essMin
+      title: '필수적으로 볼 최저 점수 (3점 척도: 3)'
+      type: Number
+      default: 3
+
+    - name: crit
+      title: CVR 최솟값 기준
+      type: List
+      options:
+        - title: Lawshe (1975) 표
+          name: lawshe
+        - title: 정확 이항검정 (Ayre & Scally, 2014)
+          name: exact
+      default: lawshe
+
+    - name: kappa
+      title: 우연 일치를 보정한 카파 (k*)
+      type: Bool
+      default: true
+
+    - name: plot
+      title: 문항별 그래프
+      type: Bool
+      default: true
+
+    - name: apaOut
+      title: 논문용 결과 (APA 표·그림·결과 기술)
+      type: Bool
+      default: false
+
+    - name: apaNum
+      title: 표·그림 시작 번호
+      type: Integer
+      min: 1
+      max: 99
+      default: 1
+...

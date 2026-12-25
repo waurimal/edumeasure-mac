@@ -11,6 +11,7 @@ ok <- c(
   mirt2 = near(irtmulti(rd("ch12_math2d.csv"), f1 = i20[c(1:8, 17:20)], f2 = i20[9:20])$comp$asDF, 18080.61, .1),
   nlm = near(irtcompare(rd("ch11_options.csv"), items = sprintf("opt_%02d", 1:12), type = "choice", key = "2,4,1,3,2,1,4,3,3,2,4,1")$comp$asDF, 20440.31, .1),
   lltm = near(irtexplain(rd("ch13_explain.csv"), items = i20[1:12], covs = "support", design = des)$comp$asDF, 7688.07, .1),
+  cvi = near(do.call(contentval, list(data = rd("ch06_content.csv"), rel = paste0("rel", 1:7), item = "item"))$scale$asDF, .842857, .00001),
   irt = near(irtcompare(rd("ch10_irt_binary.csv"), items = sprintf("item_%02d", 1:20))$comp$asDF, 10817.01, .1),
   cfa = {
     d <- rd("ch08_burnout_cfa.csv")

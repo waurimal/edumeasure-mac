@@ -25,6 +25,45 @@
 .apaCI <- function(lo, hi, lead = FALSE) paste0("[", .apaN(lo, 2, lead), ", ", .apaN(hi, 2, lead), "]")
 .apaRowKeys <- function(tb) { k <- try(unlist(tb$rowKeys), silent = TRUE); if (inherits(k, "try-error")) character() else as.character(k) }
 
+# ================================================================ 내용 타당도 지수(CVR·CVI)
+.apaBuild_contentval <- function(cn, r, o) {
+    E <- new.env(); E$tabs <- list(); paras <- character(); figs <- list(); refs <- character()
+    iv <- if (length(o$rel) > 1) .apaDF(r$cvi) else NULL
+    rv <- if (length(o$ess) > 1) .apaDF(r$cvr) else NULL
+    if (is.null(iv) && is.null(rv)) return(.apaOut())
+    bad <- function(d) as.character(d$item[d$res %in% "수정·삭제 검토"])
+    f2 <- function(v) .apaN(v, 2, FALSE)
+    if (!is.null(iv)) {
+        refs <- c(refs, "lynn", "politBeck")
+        paras <- c(paras, paste0("검사 내용에 기초한 근거를 얻기 위해 전문가 ", .apaI(max(iv$n)), "명이 ", .apaI(nrow(iv)), "개 문항의 관련성을 평정하였다. ",
+            .apaN(o$relMin, if (o$relMin == round(o$relMin)) 0 else 1), "점 이상을 준 전문가의 비율을 문항별 내용 타당도 지수(I-CVI)로, 그 평균을 척도 수준의 지수(S-CVI/Ave)로 삼았다(Polit &amp; Beck, 2006). I-CVI의 기준은 ",
+            if (all(iv$n <= 5)) "1.00" else if (all(iv$n > 5)) ".78" else "평정한 전문가가 5명 이하인 문항은 1.00, 6명 이상인 문항은 .78", "로 하였다(Lynn, 1986)."))
+        drop <- if (isTRUE(o$kappa)) character() else c("k", "kw")
+        if (isTRUE(o$kappa)) refs <- c(refs, "politOwen")
+        .apaAdd(E, .apaTab(cn, r$cvi, "문항별 내용 타당도 지수", drop = drop, header = list(item = "문항", n = "전문가 수", a = "관련 있음", icvi = "I-CVI", k = "<i>k</i>*", kw = "<i>k</i>* 해석", crit = "기준", res = "판정"),
+            note = paste0("I-CVI = 관련 있다고 평정한 전문가의 비율.", if (isTRUE(o$kappa)) " <i>k</i>* = 우연 일치를 보정한 카파(Polit et al., 2007)." else "")))
+        b <- bad(iv); ave <- mean(iv$icvi)
+        paras <- c(paras, paste0("I-CVI의 범위는 ", .apaRange(iv$icvi, 2, FALSE), "이었고(", .apaTabNo(cn), "), ",
+            if (length(b)) paste0("기준에 미치지 못한 문항은 ", length(b), "개(", .apaList(.apaEsc(b)), ")였다") else "모든 문항이 기준을 충족하였다",
+            ". S-CVI/Ave는 ", f2(ave), "로 권장 기준 .90", if (.cvPass(ave, .90)) "을 충족하였다." else "에 미치지 못하였다.",
+            if (length(b) && length(b) < nrow(iv)) paste0(" 기준을 충족한 ", nrow(iv) - length(b), "개 문항만으로 계산한 S-CVI/Ave는 ", f2(mean(iv$icvi[!iv$item %in% b])), "였다.") else ""))
+    }
+    if (!is.null(rv)) {
+        refs <- c(refs, "lawshe", if (o$crit == "exact") "ayre")
+        cr <- sort(unique(rv$crit[!is.na(rv$crit)]))
+        .apaAdd(E, .apaTab(cn, r$cvr, "문항별 내용 타당도 비율", header = list(item = "문항", n = "전문가 수", a = "필수적", cvr = "CVR", crit = "최솟값", res = "판정"),
+            note = paste0("최솟값은 ", if (o$crit == "exact") "정확 이항검정(Ayre &amp; Scally, 2014)" else "Lawshe(1975)", "의 기준이다.")))
+        b <- bad(rv)
+        paras <- c(paras, paste0("문항의 필수성은 전문가 ", .apaI(max(rv$n)), "명의 평정으로 내용 타당도 비율(CVR; Lawshe, 1975)을 구하여 검토하였다. CVR의 범위는 ", .apaRange(rv$cvr, 2, FALSE), "이었다(", .apaTabNo(cn), "). ",
+            if (length(cr) == 0) "전문가가 5명보다 적어 최솟값 기준은 적용하지 않았다." else paste0("전문가 수에 따른 최솟값 ", paste(f2(cr), collapse = ", "),
+                if (o$crit == "exact") "(Ayre &amp; Scally, 2014)" else "", if (length(b)) paste0("에 미치지 못한 문항은 ", length(b), "개(", .apaList(.apaEsc(b)), ")였다.") else "을 모든 문항이 충족하였다.")))
+    }
+    paras <- c(paras, "[전문가의 전공·경력과 선정 이유, 전문가 의견에 따라 수정하거나 삭제한 문항과 그 까닭을 여기에 적는다.]")
+    st <- .apaImgState(r$plotImg)
+    if (!is.null(st)) figs[[1]] <- .apaFigState(".plot", st, cn$fig(), "문항별 내용 타당도 지표", note = "세로 표시는 기준, 빈 원은 기준에 미치지 못한 문항이다.")
+    .apaOut(E$tabs, figs, paras, refs)
+}
+
 # ================================================================ G 연구·D 연구
 .apaBuild_gstudy <- function(cn, r, o) {
     E <- new.env(); E$tabs <- list(); paras <- character(); figs <- list(); refs <- c("brennan", "shavelsonWebb")

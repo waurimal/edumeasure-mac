@@ -1,0 +1,142 @@
+---
+name:  contentval
+title: 내용 타당도 지수 (CVR·CVI)
+jrs:   '1.1'
+
+items:
+    - name: guide
+      title: ''
+      type: Html
+      visible: false
+
+    - name: scale
+      title: 척도 수준 요약
+      type: Table
+      rows: 0
+      clearWith: [rel, ess, item, relMin, essMin, crit]
+      columns:
+        - name: idx
+          title: 지표
+          type: text
+        - name: val
+          title: 값
+          type: number
+          format: zto
+        - name: crit
+          title: 기준
+          type: text
+        - name: res
+          title: 판정
+          type: text
+
+    - name: cvi
+      title: 문항별 내용 타당도 지수 (I-CVI)
+      type: Table
+      rows: 0
+      visible: (rel)
+      clearWith: [rel, item, relMin]
+      columns:
+        - name: item
+          title: 문항
+          type: text
+        - name: n
+          title: 전문가 수
+          type: integer
+        - name: a
+          title: 관련 있음
+          type: integer
+        - name: icvi
+          title: I-CVI
+          type: number
+          format: zto
+        - name: k
+          title: k*
+          type: number
+          format: zto
+          visible: (kappa)
+        - name: kw
+          title: k* 해석
+          type: text
+          visible: (kappa)
+        - name: crit
+          title: 기준
+          type: number
+          format: zto
+        - name: res
+          title: 판정
+          type: text
+
+    - name: cvr
+      title: 문항별 내용 타당도 비율 (CVR)
+      type: Table
+      rows: 0
+      visible: (ess)
+      clearWith: [ess, item, essMin, crit]
+      columns:
+        - name: item
+          title: 문항
+          type: text
+        - name: n
+          title: 전문가 수
+          type: integer
+        - name: a
+          title: 필수적
+          type: integer
+        - name: cvr
+          title: CVR
+          type: number
+          format: zto
+        - name: crit
+          title: 최솟값
+          type: number
+          format: zto
+        - name: res
+          title: 판정
+          type: text
+
+    - name: plotImg
+      title: 문항별 CVI·CVR
+      type: Image
+      width: 600
+      height: 400
+      renderFun: .plot
+      visible: (plot)
+      clearWith: [rel, ess, item, relMin, essMin, crit]
+
+    - name: apa
+      title: 논문용 결과 (APA 양식)
+      type: Group
+      visible: (apaOut)
+      items:
+        - name: tabs
+          title: ''
+          type: Html
+        - name: cap1
+          title: ''
+          type: Html
+        - name: fig1
+          title: ''
+          type: Image
+          width: 560
+          height: 420
+          renderFun: .plotApa
+        - name: note1
+          title: ''
+          type: Html
+        - name: cap2
+          title: ''
+          type: Html
+        - name: fig2
+          title: ''
+          type: Image
+          width: 560
+          height: 420
+          renderFun: .plotApa
+        - name: note2
+          title: ''
+          type: Html
+        - name: text
+          title: ''
+          type: Html
+
+...

@@ -184,6 +184,11 @@
 
 # 참고문헌 목록(APA) — 키는 아래 .APA_REFS
 .APA_REFS <- list(
+    lawshe = "Lawshe, C. H. (1975). A quantitative approach to content validity. <i>Personnel Psychology, 28</i>(4), 563–575. https://doi.org/10.1111/j.1744-6570.1975.tb01393.x",
+    lynn = "Lynn, M. R. (1986). Determination and quantification of content validity. <i>Nursing Research, 35</i>(6), 382–385.",
+    politBeck = "Polit, D. F., &amp; Beck, C. T. (2006). The content validity index: Are you sure you know what’s being reported? Critique and recommendations. <i>Research in Nursing &amp; Health, 29</i>(5), 489–497. https://doi.org/10.1002/nur.20147",
+    politOwen = "Polit, D. F., Beck, C. T., &amp; Owen, S. V. (2007). Is the CVI an acceptable indicator of content validity? Appraisal and recommendations. <i>Research in Nursing &amp; Health, 30</i>(4), 459–467. https://doi.org/10.1002/nur.20199",
+    ayre = "Ayre, C., &amp; Scally, A. J. (2014). Critical values for Lawshe’s content validity ratio: Revisiting the original methods of calculation. <i>Measurement and Evaluation in Counseling and Development, 47</i>(1), 79–86. https://doi.org/10.1177/0748175613513808",
     bates = "Bates, D., Mächler, M., Bolker, B., &amp; Walker, S. (2015). Fitting linear mixed-effects models using lme4. <i>Journal of Statistical Software, 67</i>(1), 1–48. https://doi.org/10.18637/jss.v067.i01",
     deboeck = "De Boeck, P., &amp; Wilson, M. (Eds.). (2004). <i>Explanatory item response models: A generalized linear and nonlinear approach</i>. Springer. https://doi.org/10.1007/978-1-4757-3990-9",
     reckase = "Reckase, M. D. (2009). <i>Multidimensional item response theory</i>. Springer. https://doi.org/10.1007/978-0-387-89976-3",
