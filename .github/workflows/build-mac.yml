@@ -7,9 +7,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        jamovi: ['2.7.41.0']
+        jamovi: ['28.21.0.0', '2.7.41.0']
         chip:
           - { os: macos-26, arch: arm64 }
+          - { os: macos-15-intel, arch: x64 }
     runs-on: ${{ matrix.chip.os }}
     timeout-minutes: 90
     steps:
